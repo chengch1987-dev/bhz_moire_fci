@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# environments
+.venv/
+.env/
+
+# generated data and figures
+data/raw/*
+data/processed/*
+figures/**/*.png
+figures/**/*.pdf
+figures/**/*.svg
+
+# keep folder placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!figures/single_particle/.gitkeep
+!figures/ed/.gitkeep
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,10 @@
+[project]
+name = "bhzmoire"
+version = "0.0.1"
+description = "Single-particle and projected-ED tools for moire BHZ fractional topology"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
