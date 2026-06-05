@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.14)
+
+project(bhz_moire_fci_ed_cpp LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(ed_basis
+    src/Basis.cpp
+    src/MomentumSector.cpp
+)
+
+target_include_directories(ed_basis
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+enable_testing()
+
+add_executable(test_orbital tests/test_orbital.cpp)
+target_link_libraries(test_orbital PRIVATE ed_basis)
+add_test(NAME test_orbital COMMAND test_orbital)
+
+add_executable(test_basis tests/test_basis.cpp)
+target_link_libraries(test_basis PRIVATE ed_basis)
+add_test(NAME test_basis COMMAND test_basis)
+
+add_executable(test_momentum_sector tests/test_momentum_sector.cpp)
+target_link_libraries(test_momentum_sector PRIVATE ed_basis)
+add_test(NAME test_momentum_sector COMMAND test_momentum_sector)
