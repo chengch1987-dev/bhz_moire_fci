@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <cstdint>
+#include <stdexcept>
 
 namespace {
 
@@ -200,6 +201,8 @@ void test_two_body() {
     const OpResult result = apply_two_body(state, 1, 2, 3, 0);
     assert(result.valid);
     assert(result.state == ((uint64_t{1} << 1) | (uint64_t{1} << 2)));
+    // c_0 gives +, c_3 on {3} gives +, c_2^dag on empty gives +,
+    // c_1^dag on {2} gives +, so the total sign is +1.
     assert(result.sign == 1);
 
     const OpResult invalid = apply_two_body(state, 1, 2, 2, 0);
@@ -228,6 +231,94 @@ void test_two_body() {
     }
 }
 
+void test_invalid_orbitals() {
+    const uint64_t state = 0b10110;
+
+    try {
+        (void)is_occupied(state, -1);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)is_occupied(state, 64);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)count_occupied_below(state, -1);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)count_occupied_below(state, 64);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)fermion_parity(state, -1);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)fermion_parity(state, 64);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)annihilate(state, -1);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)annihilate(state, 64);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)create(state, -1);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)create(state, 64);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)apply_two_body(state, -1, 2, 3, 0);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)apply_two_body(state, 1, 64, 3, 0);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)apply_two_body(state, 1, 2, -1, 0);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+
+    try {
+        (void)apply_two_body(state, 1, 2, 3, 64);
+        assert(false);
+    } catch (const std::invalid_argument&) {
+    }
+}
+
 }  // namespace
 
 int main() {
@@ -236,5 +327,6 @@ int main() {
     test_creation_annihilation();
     test_canonical_anticommutation();
     test_two_body();
+    test_invalid_orbitals();
     return 0;
 }

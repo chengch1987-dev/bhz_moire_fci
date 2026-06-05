@@ -6,7 +6,7 @@ namespace {
 
 void validate_orbital(int orbital) {
     if (orbital < 0 || orbital >= 64) {
-        throw std::out_of_range("fermion orbital index must be in [0, 63]");
+        throw std::invalid_argument("fermion orbital index must be in [0, 63]");
     }
 }
 
@@ -58,6 +58,11 @@ OpResult create(uint64_t state, int orbital) {
 }
 
 OpResult apply_two_body(uint64_t state, int a, int b, int c, int d) {
+    validate_orbital(a);
+    validate_orbital(b);
+    validate_orbital(c);
+    validate_orbital(d);
+
     const OpResult first = annihilate(state, d);
     if (!first.valid) {
         return {false, first.state, 0};
