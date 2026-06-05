@@ -13,8 +13,16 @@ idx = k1 + N1 * k2
 The currently implemented symmetries are fixed particle number `Ne` and total
 momentum sectors `(K1, K2)`.
 
-No Hamiltonian construction, interaction projection, form factors, matrix
-assembly, or diagonalization backend is implemented yet.
+## Current ED Components
+
+- Orbital indexing
+- Fixed-`Ne` basis
+- Momentum sectors
+- Fermion operators
+- Sparse triplet matrix builder
+
+No Hamiltonian, diagonalization backend, projected form factors, or FCI spectra
+are implemented yet.
 
 ## Build and Test
 

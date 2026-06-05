@@ -10,6 +10,7 @@ add_library(ed_basis
     src/Basis.cpp
     src/FermionOps.cpp
     src/MomentumSector.cpp
+    src/SparseMatrixBuilder.cpp
 )
 
 target_include_directories(ed_basis
@@ -34,3 +35,7 @@ add_test(NAME test_momentum_sector COMMAND test_momentum_sector)
 add_executable(test_fermion_ops tests/test_fermion_ops.cpp)
 target_link_libraries(test_fermion_ops PRIVATE ed_basis)
 add_test(NAME test_fermion_ops COMMAND test_fermion_ops)
+
+add_executable(test_sparse_matrix_builder tests/test_sparse_matrix_builder.cpp)
+target_link_libraries(test_sparse_matrix_builder PRIVATE ed_basis)
+add_test(NAME test_sparse_matrix_builder COMMAND test_sparse_matrix_builder)
