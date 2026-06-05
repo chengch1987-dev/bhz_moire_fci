@@ -10,6 +10,7 @@ add_library(ed_basis
     src/Basis.cpp
     src/FermionOps.cpp
     src/MomentumSector.cpp
+    src/SectorHamiltonianBuilder.cpp
     src/SparseMatrixBuilder.cpp
 )
 
@@ -39,3 +40,7 @@ add_test(NAME test_fermion_ops COMMAND test_fermion_ops)
 add_executable(test_sparse_matrix_builder tests/test_sparse_matrix_builder.cpp)
 target_link_libraries(test_sparse_matrix_builder PRIVATE ed_basis)
 add_test(NAME test_sparse_matrix_builder COMMAND test_sparse_matrix_builder)
+
+add_executable(test_sector_hamiltonian_builder tests/test_sector_hamiltonian_builder.cpp)
+target_link_libraries(test_sector_hamiltonian_builder PRIVATE ed_basis)
+add_test(NAME test_sector_hamiltonian_builder COMMAND test_sector_hamiltonian_builder)

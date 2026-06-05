@@ -20,9 +20,14 @@ momentum sectors `(K1, K2)`.
 - Momentum sectors
 - Fermion operators
 - Sparse triplet matrix builder
+- Artificial one-body and two-body term matrix construction inside a fixed
+  momentum sector
 
 No Hamiltonian, diagonalization backend, projected form factors, or FCI spectra
 are implemented yet.
+
+ED-3B is a generic algebra test layer for explicitly supplied one-body and
+two-body terms. It is not the projected FCI Hamiltonian.
 
 ## Build and Test
 
