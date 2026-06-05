@@ -2,12 +2,16 @@ cmake_minimum_required(VERSION 3.14)
 
 project(bhz_moire_fci_ed_cpp LANGUAGES CXX)
 
+find_package(Eigen3 REQUIRED)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(ed_basis
     src/Basis.cpp
+    src/DenseDiagonalization.cpp
+    src/DispersionInput.cpp
     src/FermionOps.cpp
     src/MomentumSector.cpp
     src/SectorHamiltonianBuilder.cpp
@@ -18,6 +22,7 @@ target_include_directories(ed_basis
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+target_link_libraries(ed_basis PUBLIC Eigen3::Eigen)
 
 enable_testing()
 
@@ -44,3 +49,12 @@ add_test(NAME test_sparse_matrix_builder COMMAND test_sparse_matrix_builder)
 add_executable(test_sector_hamiltonian_builder tests/test_sector_hamiltonian_builder.cpp)
 target_link_libraries(test_sector_hamiltonian_builder PRIVATE ed_basis)
 add_test(NAME test_sector_hamiltonian_builder COMMAND test_sector_hamiltonian_builder)
+
+add_executable(test_dense_diagonalization tests/test_dense_diagonalization.cpp)
+target_link_libraries(test_dense_diagonalization PRIVATE ed_basis)
+add_test(NAME test_dense_diagonalization COMMAND test_dense_diagonalization)
+
+add_executable(test_noninteracting_qwz_dispersion tests/test_noninteracting_qwz_dispersion.cpp)
+target_link_libraries(test_noninteracting_qwz_dispersion PRIVATE ed_basis)
+target_compile_definitions(test_noninteracting_qwz_dispersion PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+add_test(NAME test_noninteracting_qwz_dispersion COMMAND test_noninteracting_qwz_dispersion)
