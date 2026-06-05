@@ -8,6 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(ed_basis
     src/Basis.cpp
+    src/FermionOps.cpp
     src/MomentumSector.cpp
 )
 
@@ -29,3 +30,7 @@ add_test(NAME test_basis COMMAND test_basis)
 add_executable(test_momentum_sector tests/test_momentum_sector.cpp)
 target_link_libraries(test_momentum_sector PRIVATE ed_basis)
 add_test(NAME test_momentum_sector COMMAND test_momentum_sector)
+
+add_executable(test_fermion_ops tests/test_fermion_ops.cpp)
+target_link_libraries(test_fermion_ops PRIVATE ed_basis)
+add_test(NAME test_fermion_ops COMMAND test_fermion_ops)
