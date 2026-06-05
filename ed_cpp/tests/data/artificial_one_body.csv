@@ -1,0 +1,6 @@
+# artificial one-body terms for ED-6A tests
+a,b,re,im
+0,0,1.25,0
+1,1,-0.5,0
+2,3,0.75,-0.25
+3,2,0.75,0.25

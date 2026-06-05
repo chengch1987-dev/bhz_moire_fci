@@ -13,6 +13,7 @@ add_library(ed_basis
     src/DenseDiagonalization.cpp
     src/DispersionInput.cpp
     src/FermionOps.cpp
+    src/HamiltonianTermInput.cpp
     src/MomentumSector.cpp
     src/SectorHamiltonianBuilder.cpp
     src/SparseMatrixBuilder.cpp
@@ -58,3 +59,8 @@ add_executable(test_noninteracting_qwz_dispersion tests/test_noninteracting_qwz_
 target_link_libraries(test_noninteracting_qwz_dispersion PRIVATE ed_basis)
 target_compile_definitions(test_noninteracting_qwz_dispersion PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
 add_test(NAME test_noninteracting_qwz_dispersion COMMAND test_noninteracting_qwz_dispersion)
+
+add_executable(test_hamiltonian_term_input tests/test_hamiltonian_term_input.cpp)
+target_link_libraries(test_hamiltonian_term_input PRIVATE ed_basis)
+target_compile_definitions(test_hamiltonian_term_input PRIVATE ED_CPP_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
+add_test(NAME test_hamiltonian_term_input COMMAND test_hamiltonian_term_input)
