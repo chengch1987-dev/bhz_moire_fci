@@ -30,6 +30,7 @@ add_library(ed_basis
     src/DispersionInput.cpp
     src/FermionOps.cpp
     src/HamiltonianTermInput.cpp
+    src/ManyBodyChern.cpp
     src/MomentumSector.cpp
     src/OperatorApply.cpp
     src/SectorHamiltonianBuilder.cpp
@@ -107,6 +108,13 @@ target_link_libraries(run_spectrum PRIVATE ed_basis)
 
 add_executable(run_structure_factor apps/run_structure_factor.cpp)
 target_link_libraries(run_structure_factor PRIVATE ed_basis)
+
+add_executable(run_manybody_chern apps/run_manybody_chern.cpp)
+target_link_libraries(run_manybody_chern PRIVATE ed_basis)
+
+add_executable(test_manybody_chern_helpers tests/test_manybody_chern_helpers.cpp)
+target_link_libraries(test_manybody_chern_helpers PRIVATE ed_basis)
+add_test(NAME test_manybody_chern_helpers COMMAND test_manybody_chern_helpers)
 
 add_executable(test_density_operator_input tests/test_density_operator_input.cpp)
 target_link_libraries(test_density_operator_input PRIVATE ed_basis)
