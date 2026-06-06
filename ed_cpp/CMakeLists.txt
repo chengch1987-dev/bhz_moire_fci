@@ -4,6 +4,20 @@ project(bhz_moire_fci_ed_cpp LANGUAGES CXX)
 
 find_package(Eigen3 REQUIRED)
 
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../external/spectra/include/Spectra/HermEigsSolver.h")
+    set(ED_SPECTRA_DEFAULT ON)
+else()
+    set(ED_SPECTRA_DEFAULT OFF)
+endif()
+option(ED_USE_SPECTRA "Build Spectra sparse eigensolver backend" ${ED_SPECTRA_DEFAULT})
+
+if(ED_USE_SPECTRA)
+    set(ED_SPECTRA_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../external/spectra/include")
+    if(NOT EXISTS "${ED_SPECTRA_INCLUDE_DIR}/Spectra/HermEigsSolver.h")
+        message(FATAL_ERROR "ED_USE_SPECTRA=ON but Spectra headers were not found under external/spectra/include")
+    endif()
+endif()
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -17,6 +31,8 @@ add_library(ed_basis
     src/HamiltonianTermInput.cpp
     src/MomentumSector.cpp
     src/SectorHamiltonianBuilder.cpp
+    src/SparseDiagonalization.cpp
+    src/SparseEigenMatrix.cpp
     src/SparseMatrixBuilder.cpp
 )
 
@@ -25,6 +41,10 @@ target_include_directories(ed_basis
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 target_link_libraries(ed_basis PUBLIC Eigen3::Eigen)
+if(ED_USE_SPECTRA)
+    target_include_directories(ed_basis PUBLIC ${ED_SPECTRA_INCLUDE_DIR})
+    target_compile_definitions(ed_basis PUBLIC ED_USE_SPECTRA=1)
+endif()
 
 enable_testing()
 
@@ -78,3 +98,13 @@ add_test(NAME test_dense_spectrum_runner_helpers COMMAND test_dense_spectrum_run
 
 add_executable(run_dense_spectrum apps/run_dense_spectrum.cpp)
 target_link_libraries(run_dense_spectrum PRIVATE ed_basis)
+
+add_executable(run_spectrum apps/run_dense_spectrum.cpp)
+target_link_libraries(run_spectrum PRIVATE ed_basis)
+
+if(ED_USE_SPECTRA)
+    add_executable(test_sparse_diagonalization tests/test_sparse_diagonalization.cpp)
+    target_link_libraries(test_sparse_diagonalization PRIVATE ed_basis)
+    target_compile_definitions(test_sparse_diagonalization PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+    add_test(NAME test_sparse_diagonalization COMMAND test_sparse_diagonalization)
+endif()

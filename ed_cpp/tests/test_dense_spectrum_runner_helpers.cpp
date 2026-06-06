@@ -15,10 +15,10 @@ std::string repo_path(const std::string& relative) {
 
 void test_gap_diagnostic() {
     std::vector<SpectrumLevel> levels = {
-        {1, 1, 1, 1, 0, 0, 1, 0, 1.0, 0.0, false},
-        {1, 1, 1, 1, 0, 0, 1, 1, 1.1, 0.0, false},
-        {1, 1, 1, 1, 0, 0, 1, 2, 1.4, 0.0, false},
-        {1, 1, 1, 1, 0, 0, 1, 3, 2.0, 0.0, false},
+        {1, 1, 1, 1, 0, 0, 1, 0, 1.0, 0.0, false, "dense", 1, 0},
+        {1, 1, 1, 1, 0, 0, 1, 1, 1.1, 0.0, false, "dense", 1, 0},
+        {1, 1, 1, 1, 0, 0, 1, 2, 1.4, 0.0, false, "dense", 1, 0},
+        {1, 1, 1, 1, 0, 0, 1, 3, 2.0, 0.0, false, "dense", 1, 0},
     };
     const auto gap = three_state_gap_diagnostic(levels);
     assert(std::abs(gap.ground_manifold_width - 0.4) < 1e-12);
@@ -28,9 +28,9 @@ void test_gap_diagnostic() {
 
 void test_summary_sorting_and_csv_writer() {
     std::vector<SpectrumLevel> levels = {
-        {2, 2, 1, 4, 1, 0, 2, 0, 3.0, 1e-14, false},
-        {2, 2, 1, 4, 0, 0, 2, 0, 1.0, 2e-14, false},
-        {2, 2, 1, 4, 0, 1, 2, 0, 2.0, 3e-14, false},
+        {2, 2, 1, 4, 1, 0, 2, 0, 3.0, 1e-14, false, "dense", 1, 0},
+        {2, 2, 1, 4, 0, 0, 2, 0, 1.0, 2e-14, false, "dense", 1, 0},
+        {2, 2, 1, 4, 0, 1, 2, 0, 2.0, 3e-14, false, "dense", 1, 0},
     };
     const auto summary = summarize_spectrum(2, 2, 1, levels);
     assert(summary.sorted_levels[0].energy == 1.0);

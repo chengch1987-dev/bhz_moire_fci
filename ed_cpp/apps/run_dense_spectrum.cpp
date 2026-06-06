@@ -7,6 +7,7 @@
 namespace {
 
 struct Args {
+    SpectrumSolver solver = SpectrumSolver::Dense;
     int N1 = -1;
     int N2 = -1;
     int Ne = -1;
@@ -15,6 +16,9 @@ struct Args {
     std::string output;
     int num_eigs_per_sector = 10;
     int max_sector_dim = 5000;
+    int ncv = 40;
+    int max_iter = 2000;
+    double tol = 1e-10;
 };
 
 int parse_int_arg(const std::string& value, const std::string& name) {
@@ -22,6 +26,14 @@ int parse_int_arg(const std::string& value, const std::string& name) {
         return std::stoi(value);
     } catch (const std::exception&) {
         throw std::invalid_argument("invalid integer for " + name + ": " + value);
+    }
+}
+
+double parse_double_arg(const std::string& value, const std::string& name) {
+    try {
+        return std::stod(value);
+    } catch (const std::exception&) {
+        throw std::invalid_argument("invalid floating-point value for " + name + ": " + value);
     }
 }
 
@@ -35,6 +47,14 @@ Args parse_args(int argc, char** argv) {
         const std::string value = argv[++i];
         if (key == "--N1") {
             args.N1 = parse_int_arg(value, key);
+        } else if (key == "--solver") {
+            if (value == "dense") {
+                args.solver = SpectrumSolver::Dense;
+            } else if (value == "sparse") {
+                args.solver = SpectrumSolver::Sparse;
+            } else {
+                throw std::invalid_argument("--solver must be dense or sparse");
+            }
         } else if (key == "--N2") {
             args.N2 = parse_int_arg(value, key);
         } else if (key == "--Ne") {
@@ -49,6 +69,12 @@ Args parse_args(int argc, char** argv) {
             args.num_eigs_per_sector = parse_int_arg(value, key);
         } else if (key == "--max-sector-dim") {
             args.max_sector_dim = parse_int_arg(value, key);
+        } else if (key == "--ncv") {
+            args.ncv = parse_int_arg(value, key);
+        } else if (key == "--max-iter") {
+            args.max_iter = parse_int_arg(value, key);
+        } else if (key == "--tol") {
+            args.tol = parse_double_arg(value, key);
         } else {
             throw std::invalid_argument("unknown argument: " + key);
         }
@@ -64,16 +90,20 @@ Args parse_args(int argc, char** argv) {
 int main(int argc, char** argv) {
     try {
         const Args args = parse_args(argc, argv);
-        const auto levels = run_dense_spectrum(
+        const auto levels = run_spectrum(
+            args.solver,
             args.N1,
             args.N2,
             args.Ne,
             args.one_body,
             args.two_body,
             args.num_eigs_per_sector,
-            args.max_sector_dim
+            args.max_sector_dim,
+            args.ncv,
+            args.max_iter,
+            args.tol
         );
-        const auto summary = summarize_spectrum(args.N1, args.N2, args.Ne, levels);
+        const auto summary = summarize_spectrum(args.N1, args.N2, args.Ne, levels, args.solver, args.num_eigs_per_sector, args.ncv, args.max_iter, args.tol);
         write_spectrum_csv(args.output, levels);
         write_spectrum_summary(summary_path_for_csv(args.output), summary);
         std::cout << "wrote " << args.output << "\n";

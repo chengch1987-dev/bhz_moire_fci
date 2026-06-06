@@ -27,6 +27,7 @@ momentum sectors `(K1, K2)`.
 - Generic CSV import for one-body and two-body Hamiltonian terms
 - Python-exported projected QWZ one-band interaction import sanity check
 - Dense low-energy spectrum runner for tiny projected one-band benchmarks
+- Optional Spectra sparse iterative eigensolver backend for validation spectra
 
 No production sparse diagonalization backend, flux insertion, many-body Chern
 number, structure factor, entanglement spectrum, or FCI diagnostics are
@@ -53,6 +54,10 @@ projected-interaction plumbing test, but no FCI claim is made yet.
 
 ED-7A adds a dense spectrum runner for small projected one-band toy systems.
 It is a tiny dense-ED benchmark only, not a production solver or an FCI claim.
+
+ED-7B adds an optional Eigen sparse matrix plus Spectra iterative eigensolver
+backend. It is used for small validation spectra such as the `3x6, Ne=6`
+toy case, but it is still not a PETSc/SLEPc pipeline or an FCI claim.
 
 ## Build and Test
 
