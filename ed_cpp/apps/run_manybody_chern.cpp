@@ -2,8 +2,10 @@
 #include "HamiltonianTermInput.hpp"
 #include "ManyBodyChern.hpp"
 #include "MomentumSector.hpp"
+#include "PhysicalManyBodyOverlap.hpp"
 #include "SectorHamiltonianBuilder.hpp"
 #include "SparseDiagonalization.hpp"
+#include "TwistOrbitalOverlapInput.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -31,6 +33,8 @@ struct Args {
     int ncv = 40;
     int max_iter = 3000;
     double tol = 1e-10;
+    std::string overlap_mode = "coefficient";
+    std::string orbital_overlap_csv;
 };
 
 struct ManifestRow {
@@ -108,6 +112,10 @@ Args parse_args(int argc, char** argv) {
             args.max_iter = parse_int_arg(value, key);
         } else if (key == "--tol") {
             args.tol = parse_double_arg(value, key);
+        } else if (key == "--overlap-mode") {
+            args.overlap_mode = value;
+        } else if (key == "--orbital-overlap-csv") {
+            args.orbital_overlap_csv = value;
         } else {
             throw std::invalid_argument("unknown argument: " + key);
         }
@@ -115,6 +123,12 @@ Args parse_args(int argc, char** argv) {
     if (args.N1 <= 0 || args.N2 <= 0 || args.Ne < 0 || args.manifest.empty() || args.output_prefix.empty() ||
         args.manifold_size <= 0 || args.num_eigs_per_sector <= 0) {
         throw std::invalid_argument("required args: --N1 --N2 --Ne --manifest --manifold-size --output-prefix");
+    }
+    if (args.overlap_mode != "coefficient" && args.overlap_mode != "physical") {
+        throw std::invalid_argument("--overlap-mode must be coefficient or physical");
+    }
+    if (args.overlap_mode == "physical" && args.orbital_overlap_csv.empty()) {
+        throw std::invalid_argument("--overlap-mode physical requires --orbital-overlap-csv");
     }
     return args;
 }
@@ -316,13 +330,21 @@ void write_report(
     std::ofstream output(path);
     output << std::setprecision(17);
     output << "# Many-Body Non-Abelian Chern Diagnostic\n\n";
-    output << "This is a coefficient-basis non-Abelian Chern calculation using the fixed occupation-label ED basis. It does not yet include a separate correction for twist-dependent single-particle orbital overlaps.\n\n";
+    if (args.overlap_mode == "physical") {
+        output << "This is the physical-overlap-corrected non-Abelian FHS many-body Chern number on the twist-angle torus.\n\n";
+    } else {
+        output << "This is a coefficient-basis non-Abelian Chern calculation using the fixed occupation-label ED basis. It does not yet include a separate correction for twist-dependent single-particle orbital overlaps.\n\n";
+    }
     output << "## Parameters\n\n";
     output << "- N1=" << args.N1 << ", N2=" << args.N2 << ", Ne=" << args.Ne << "\n";
     output << "- Ntheta=" << Ntheta << "\n";
     output << "- manifold_size=" << args.manifold_size << "\n";
+    output << "- overlap_mode=" << args.overlap_mode << "\n";
     output << "- num_eigs_per_sector=" << args.num_eigs_per_sector << ", ncv=" << args.ncv << ", max_iter=" << args.max_iter << ", tol=" << args.tol << "\n\n";
     output << "## Chern Diagnostic\n\n";
+    if (args.overlap_mode == "physical") {
+        output << "- physical Chern number: " << chern << "\n";
+    }
     output << "- computed Chern number: " << chern << "\n";
     output << "- nearest integer: " << nearest << "\n";
     output << "- deviation from nearest integer: " << deviation << "\n";
@@ -353,6 +375,15 @@ int main(int argc, char** argv) {
 
         const FullBasis basis(args.N1, args.N2, args.Ne);
         const auto full_index = build_full_basis_index(basis);
+        std::vector<uint64_t> full_basis_states;
+        full_basis_states.reserve(basis.states().size());
+        for (const auto& info : basis.states()) {
+            full_basis_states.push_back(info.state);
+        }
+        TwistOrbitalOverlapInput orbital_overlaps;
+        if (args.overlap_mode == "physical") {
+            orbital_overlaps = TwistOrbitalOverlapInput::read_csv(args.orbital_overlap_csv, Ntheta, args.N1 * args.N2);
+        }
         std::vector<MomentumSector> sectors;
         sectors.reserve(static_cast<size_t>(args.N1 * args.N2));
         for (int K2 = 0; K2 < args.N2; ++K2) {
@@ -381,8 +412,25 @@ int main(int argc, char** argv) {
                 const size_t idx = grid_index(i, j, Ntheta);
                 const size_t idx_e1 = grid_index((i + 1) % Ntheta, j, Ntheta);
                 const size_t idx_e2 = grid_index(i, (j + 1) % Ntheta, Ntheta);
-                links1[idx] = determinant_link(manifolds[idx], manifolds[idx_e1]);
-                links2[idx] = determinant_link(manifolds[idx], manifolds[idx_e2]);
+                if (args.overlap_mode == "physical") {
+                    links1[idx] = physical_determinant_link(
+                        manifolds[idx],
+                        manifolds[idx_e1],
+                        full_basis_states,
+                        full_index,
+                        orbital_overlaps.terms_for_link(i, j, 1)
+                    );
+                    links2[idx] = physical_determinant_link(
+                        manifolds[idx],
+                        manifolds[idx_e2],
+                        full_basis_states,
+                        full_index,
+                        orbital_overlaps.terms_for_link(i, j, 2)
+                    );
+                } else {
+                    links1[idx] = determinant_link(manifolds[idx], manifolds[idx_e1]);
+                    links2[idx] = determinant_link(manifolds[idx], manifolds[idx_e2]);
+                }
                 min_abs_link_det = std::min(min_abs_link_det, links1[idx].abs_det);
                 min_abs_link_det = std::min(min_abs_link_det, links2[idx].abs_det);
             }

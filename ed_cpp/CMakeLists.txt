@@ -33,11 +33,13 @@ add_library(ed_basis
     src/ManyBodyChern.cpp
     src/MomentumSector.cpp
     src/OperatorApply.cpp
+    src/PhysicalManyBodyOverlap.cpp
     src/SectorHamiltonianBuilder.cpp
     src/SparseDiagonalization.cpp
     src/SparseEigenMatrix.cpp
     src/SparseMatrixBuilder.cpp
     src/StructureFactor.cpp
+    src/TwistOrbitalOverlapInput.cpp
 )
 
 target_include_directories(ed_basis
@@ -115,6 +117,14 @@ target_link_libraries(run_manybody_chern PRIVATE ed_basis)
 add_executable(test_manybody_chern_helpers tests/test_manybody_chern_helpers.cpp)
 target_link_libraries(test_manybody_chern_helpers PRIVATE ed_basis)
 add_test(NAME test_manybody_chern_helpers COMMAND test_manybody_chern_helpers)
+
+add_executable(test_twist_orbital_overlap_input tests/test_twist_orbital_overlap_input.cpp)
+target_link_libraries(test_twist_orbital_overlap_input PRIVATE ed_basis)
+add_test(NAME test_twist_orbital_overlap_input COMMAND test_twist_orbital_overlap_input)
+
+add_executable(test_physical_manybody_overlap tests/test_physical_manybody_overlap.cpp)
+target_link_libraries(test_physical_manybody_overlap PRIVATE ed_basis)
+add_test(NAME test_physical_manybody_overlap COMMAND test_physical_manybody_overlap)
 
 add_executable(test_density_operator_input tests/test_density_operator_input.cpp)
 target_link_libraries(test_density_operator_input PRIVATE ed_basis)
