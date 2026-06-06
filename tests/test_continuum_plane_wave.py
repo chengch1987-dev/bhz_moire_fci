@@ -5,6 +5,12 @@ from __future__ import annotations
 import numpy as np
 
 from bhzmoire.continuum_bhz import ContinuumBHZParams, bhz_block
+from bhzmoire.continuum_geometry import (
+    diagonalize_miniband_mesh,
+    fhs_chern_from_band_vectors,
+    miniband_topology_geometry_diagnostics,
+    quantum_geometry_from_band_vectors,
+)
 from bhzmoire.continuum_plane_wave import (
     diagonalize_plane_wave_hamiltonian,
     folded_bhz_eigenvalues,
@@ -87,3 +93,59 @@ def test_plane_wave_hamiltonian_is_hermitian_and_eigenvalues_are_real():
     np.testing.assert_allclose(ham, ham.conj().T, atol=1e-14)
     values = np.linalg.eigvalsh(ham)
     np.testing.assert_allclose(values.imag if np.iscomplexobj(values) else 0.0, 0.0, atol=1e-14)
+
+
+def test_continuum_miniband_mesh_shapes_are_expected():
+    mesh = diagonalize_miniband_mesh(Nk=4, params=sample_params(), LM=25.0, Gcut=1, V0=1.0)
+    assert mesh.momenta.shape == (4, 4, 2)
+    assert mesh.eigenvalues.shape == (4, 4, 18)
+    assert mesh.eigenvectors.shape == (4, 4, 18, 18)
+
+
+def test_fhs_chern_is_gauge_invariant_and_integer_for_sample_band():
+    mesh = diagonalize_miniband_mesh(Nk=5, params=sample_params(), LM=25.0, Gcut=0, V0=0.0)
+    vectors = mesh.eigenvectors[:, :, :, 0]
+    chern, phases = fhs_chern_from_band_vectors(vectors)
+
+    rng = np.random.default_rng(1234)
+    phase = np.exp(1j * rng.uniform(0.0, 2.0 * np.pi, size=vectors.shape[:2]))
+    gauge_rotated = vectors * phase[..., None]
+    rotated_chern, rotated_phases = fhs_chern_from_band_vectors(gauge_rotated)
+
+    assert abs(chern - np.rint(chern)) < 1e-12
+    np.testing.assert_allclose(rotated_chern, chern, atol=1e-12)
+    np.testing.assert_allclose(rotated_phases, phases, atol=1e-12)
+
+
+def test_projector_geometry_is_gauge_invariant():
+    mesh = diagonalize_miniband_mesh(Nk=5, params=sample_params(), LM=25.0, Gcut=0, V0=0.0)
+    vectors = mesh.eigenvectors[:, :, :, 0]
+    geometry = quantum_geometry_from_band_vectors(vectors, LM=25.0)
+
+    rng = np.random.default_rng(5678)
+    phase = np.exp(1j * rng.uniform(0.0, 2.0 * np.pi, size=vectors.shape[:2]))
+    rotated_geometry = quantum_geometry_from_band_vectors(vectors * phase[..., None], LM=25.0)
+
+    for key in ("berry_curvature", "metric_trace", "ideal_violation"):
+        assert geometry[key].shape == (5, 5)
+        np.testing.assert_allclose(rotated_geometry[key], geometry[key], atol=1e-10)
+
+
+def test_miniband_topology_geometry_diagnostics_have_required_scalars_and_sheets():
+    mesh = diagonalize_miniband_mesh(Nk=4, params=sample_params(), LM=25.0, Gcut=1, V0=1.0)
+    diagnostics = miniband_topology_geometry_diagnostics(mesh, band=0, LM=25.0)
+
+    for key in (
+        "chern",
+        "bandwidth",
+        "direct_gap",
+        "indirect_gap",
+        "flatness_ratio",
+    ):
+        assert np.isfinite(diagnostics[key])
+    assert np.isfinite(diagnostics["berry_curvature_rel_fluctuation"]) or np.isinf(
+        diagnostics["berry_curvature_rel_fluctuation"]
+    )
+    for key in ("berry_curvature", "metric_trace", "ideal_violation"):
+        assert diagnostics[key].shape == (4, 4)
+        assert np.all(np.isfinite(diagnostics[key]))
