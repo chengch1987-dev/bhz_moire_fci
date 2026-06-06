@@ -1,0 +1,12 @@
+# model=qwz_projected_oneband
+# m=-1.3
+# aM=8
+# V0=0.84999999999999998
+# band=83
+# N1=3
+# N2=5
+# Ne=5
+# index_convention=idx=k1+N1*k2
+# momentum_convention=kx=2*pi*k1/(N1*aM),ky=2*pi*k2/(N2*aM)
+# convention=amp*d_a^dagger*d_b
+a,b,re,im

@@ -42,7 +42,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--aM", type=int, default=DEFAULT_AM)
     parser.add_argument("--V0", type=float, default=DEFAULT_V0)
     parser.add_argument("--band", type=int, default=DEFAULT_BAND)
-    parser.add_argument("--interaction", choices=["gaussian"], default="gaussian")
+    parser.add_argument("--interaction", choices=["gaussian", "constant"], default="gaussian")
     parser.add_argument("--strength", type=float, default=DEFAULT_STRENGTH)
     parser.add_argument("--alpha", type=float, default=DEFAULT_ALPHA)
     parser.add_argument("--output-prefix", type=Path, required=True)
@@ -181,6 +181,26 @@ def gaussian_interaction(q1: int, q2: int, *, N1: int, N2: int, aM: int, strengt
     return float(strength * np.exp(-alpha * (qx * qx + qy * qy)))
 
 
+def interaction_value(
+    interaction: str,
+    q1: int,
+    q2: int,
+    *,
+    N1: int,
+    N2: int,
+    aM: int,
+    strength: float,
+    alpha: float,
+) -> float:
+    if q1 == 0 and q2 == 0:
+        return 0.0
+    if interaction == "constant":
+        return float(strength)
+    if interaction == "gaussian":
+        return gaussian_interaction(q1, q2, N1=N1, N2=N2, aM=aM, strength=strength, alpha=alpha)
+    raise ValueError(f"Unsupported interaction: {interaction}")
+
+
 def build_export(
     *,
     N1: int,
@@ -196,7 +216,7 @@ def build_export(
     include_dispersion: bool = True,
     drop_tolerance: float = DEFAULT_DROP_TOLERANCE,
 ) -> ExportResult:
-    if interaction != "gaussian":
+    if interaction not in {"gaussian", "constant"}:
         raise ValueError(f"Unsupported interaction: {interaction}")
     if drop_tolerance < 0.0:
         raise ValueError("drop_tolerance must be nonnegative")
@@ -232,7 +252,16 @@ def build_export(
                         for q2 in range(N2):
                             q1s = wrapped_transfer(q1, N1)
                             q2s = wrapped_transfer(q2, N2)
-                            Vq = gaussian_interaction(q1, q2, N1=N1, N2=N2, aM=aM, strength=strength, alpha=alpha)
+                            Vq = interaction_value(
+                                interaction,
+                                q1,
+                                q2,
+                                N1=N1,
+                                N2=N2,
+                                aM=aM,
+                                strength=strength,
+                                alpha=alpha,
+                            )
                             if Vq == 0.0:
                                 q0_removed += 1
                                 continue
