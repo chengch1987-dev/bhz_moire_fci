@@ -120,6 +120,47 @@ def quantum_geometry_from_band_vectors(vectors: np.ndarray, LM: float) -> dict[s
     }
 
 
+def boundary_geometry_diagnostics(metric_trace: np.ndarray, ideal_violation: np.ndarray) -> dict[str, float | bool]:
+    """Return max geometry diagnostics split by periodic-boundary links.
+
+    The finite-difference geometry sheets store forward links from each mesh
+    point. Entries with ``ix=Nk-1`` or ``iy=Nk-1`` include the periodic boundary
+    link in at least one direction. The remaining ``(Nk-1)x(Nk-1)`` block is
+    treated as the interior for this diagnostic.
+    """
+
+    metric = np.asarray(metric_trace, dtype=float)
+    ideal = np.asarray(ideal_violation, dtype=float)
+    if metric.shape != ideal.shape or metric.ndim != 2:
+        raise ValueError(f"Expected matching 2D sheets, got {metric.shape} and {ideal.shape}.")
+    nkx, nky = metric.shape
+    boundary_mask = np.zeros((nkx, nky), dtype=bool)
+    boundary_mask[-1, :] = True
+    boundary_mask[:, -1] = True
+    interior_mask = ~boundary_mask
+
+    def split_max(values: np.ndarray) -> tuple[float, float, float, bool]:
+        max_value = float(np.max(values))
+        boundary_max = float(np.max(values[boundary_mask]))
+        interior_max = float(np.max(values[interior_mask])) if np.any(interior_mask) else float("nan")
+        max_index = np.unravel_index(int(np.argmax(values)), values.shape)
+        max_on_boundary = bool(boundary_mask[max_index])
+        return max_value, boundary_max, interior_max, max_on_boundary
+
+    metric_max, metric_boundary, metric_interior, metric_on_boundary = split_max(metric)
+    ideal_max, ideal_boundary, ideal_interior, ideal_on_boundary = split_max(ideal)
+    return {
+        "max_metric_trace": metric_max,
+        "boundary_max_metric_trace": metric_boundary,
+        "interior_max_metric_trace": metric_interior,
+        "max_metric_trace_on_boundary": metric_on_boundary,
+        "max_ideal_violation": ideal_max,
+        "boundary_max_ideal_violation": ideal_boundary,
+        "interior_max_ideal_violation": ideal_interior,
+        "max_ideal_violation_on_boundary": ideal_on_boundary,
+    }
+
+
 def band_gap_diagnostics(eigenvalues: np.ndarray, band: int) -> dict[str, float]:
     """Return bandwidth and neighboring direct/indirect gaps for one band."""
 
@@ -171,8 +212,10 @@ def miniband_topology_geometry_diagnostics(
     curvature_mean = float(np.mean(curvature))
     curvature_std = float(np.std(curvature))
     curvature_rel = curvature_std / abs(curvature_mean) if abs(curvature_mean) > 1e-14 else float("inf")
+    boundary_diagnostics = boundary_geometry_diagnostics(metric, violation)
     return {
         **gaps,
+        **boundary_diagnostics,
         "chern": chern,
         "chern_nearest_integer": float(np.rint(chern)),
         "chern_deviation": float(chern - np.rint(chern)),
