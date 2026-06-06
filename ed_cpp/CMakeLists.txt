@@ -26,14 +26,17 @@ add_library(ed_basis
     src/Basis.cpp
     src/DenseDiagonalization.cpp
     src/DenseSpectrumRunner.cpp
+    src/DensityOperatorInput.cpp
     src/DispersionInput.cpp
     src/FermionOps.cpp
     src/HamiltonianTermInput.cpp
     src/MomentumSector.cpp
+    src/OperatorApply.cpp
     src/SectorHamiltonianBuilder.cpp
     src/SparseDiagonalization.cpp
     src/SparseEigenMatrix.cpp
     src/SparseMatrixBuilder.cpp
+    src/StructureFactor.cpp
 )
 
 target_include_directories(ed_basis
@@ -101,6 +104,23 @@ target_link_libraries(run_dense_spectrum PRIVATE ed_basis)
 
 add_executable(run_spectrum apps/run_dense_spectrum.cpp)
 target_link_libraries(run_spectrum PRIVATE ed_basis)
+
+add_executable(run_structure_factor apps/run_structure_factor.cpp)
+target_link_libraries(run_structure_factor PRIVATE ed_basis)
+
+add_executable(test_density_operator_input tests/test_density_operator_input.cpp)
+target_link_libraries(test_density_operator_input PRIVATE ed_basis)
+target_compile_definitions(test_density_operator_input PRIVATE ED_CPP_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
+add_test(NAME test_density_operator_input COMMAND test_density_operator_input)
+
+add_executable(test_operator_apply tests/test_operator_apply.cpp)
+target_link_libraries(test_operator_apply PRIVATE ed_basis)
+add_test(NAME test_operator_apply COMMAND test_operator_apply)
+
+add_executable(test_structure_factor tests/test_structure_factor.cpp)
+target_link_libraries(test_structure_factor PRIVATE ed_basis)
+target_compile_definitions(test_structure_factor PRIVATE ED_CPP_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
+add_test(NAME test_structure_factor COMMAND test_structure_factor)
 
 if(ED_USE_SPECTRA)
     add_executable(test_sparse_diagonalization tests/test_sparse_diagonalization.cpp)

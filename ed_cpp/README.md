@@ -28,10 +28,11 @@ momentum sectors `(K1, K2)`.
 - Python-exported projected QWZ one-band interaction import sanity check
 - Dense low-energy spectrum runner for tiny projected one-band benchmarks
 - Optional Spectra sparse iterative eigensolver backend for validation spectra
+- Projected-density CSV import and structure-factor diagnostics for selected
+  sparse eigenvectors
 
-No production sparse diagonalization backend, flux insertion, many-body Chern
-number, structure factor, entanglement spectrum, or FCI diagnostics are
-implemented yet.
+No flux insertion, many-body Chern number, entanglement spectrum, PETSc/SLEPc
+pipeline, or FCI claim is implemented yet.
 
 ED-3B is a generic algebra test layer for explicitly supplied one-body and
 two-body terms. It is not the projected FCI Hamiltonian.
@@ -58,6 +59,10 @@ It is a tiny dense-ED benchmark only, not a production solver or an FCI claim.
 ED-7B adds an optional Eigen sparse matrix plus Spectra iterative eigensolver
 backend. It is used for small validation spectra such as the `3x6, Ne=6`
 toy case, but it is still not a PETSc/SLEPc pipeline or an FCI claim.
+
+ED-8A adds projected-density operator import and structure-factor diagnostics
+for selected low-energy eigenvectors. It reports `S(q)` as a diagnostic only;
+it does not label phases or make an FCI claim.
 
 ## Build and Test
 

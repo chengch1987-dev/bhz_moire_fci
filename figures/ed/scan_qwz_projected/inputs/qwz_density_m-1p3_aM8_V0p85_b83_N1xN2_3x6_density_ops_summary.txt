@@ -1,0 +1,16 @@
+model=qwz_projected_density
+m=-1.3
+aM=8
+V0=0.85
+band=83
+N1=3
+N2=6
+Norb=18
+q_vectors=17
+terms=306
+zero_q_excluded=true
+lambda_zero_q_error=4.440892098500626e-16
+form_factor_hermiticity_error=0.0
+lambda_abs_min=0.3635432282143862
+lambda_abs_max=0.9764000046697641
+lambda_abs_mean=0.7311856775840412
