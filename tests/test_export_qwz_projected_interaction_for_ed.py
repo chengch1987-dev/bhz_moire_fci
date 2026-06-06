@@ -86,3 +86,13 @@ def test_flatten_band_export_has_no_one_body_terms():
     assert result.one_body_terms == []
     assert result.summary["flatten_band"] is True
     assert result.summary["two_body_terms"] > 0
+
+
+def test_zero_twist_matches_default_export():
+    default = exporter.build_export(N1=2, N2=2, Ne=2, m=-1.0, aM=1, V0=0.0, band=0)
+    twisted_zero = exporter.build_export(N1=2, N2=2, Ne=2, m=-1.0, aM=1, V0=0.0, band=0, theta1=0.0, theta2=0.0)
+
+    assert np.allclose(default.energies, twisted_zero.energies)
+    assert np.allclose(default.form_factors, twisted_zero.form_factors)
+    assert default.one_body_terms == twisted_zero.one_body_terms
+    assert default.two_body_terms == twisted_zero.two_body_terms

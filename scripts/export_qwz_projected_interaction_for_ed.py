@@ -45,6 +45,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--interaction", choices=["gaussian", "constant"], default="gaussian")
     parser.add_argument("--strength", type=float, default=DEFAULT_STRENGTH)
     parser.add_argument("--alpha", type=float, default=DEFAULT_ALPHA)
+    parser.add_argument("--theta1", type=float, default=0.0)
+    parser.add_argument("--theta2", type=float, default=0.0)
     parser.add_argument("--output-prefix", type=Path, required=True)
     parser.add_argument("--drop-tolerance", type=float, default=DEFAULT_DROP_TOLERANCE)
     group = parser.add_mutually_exclusive_group()
@@ -58,7 +60,13 @@ def index(k1: int, k2: int, N1: int) -> int:
     return k1 + N1 * k2
 
 
-def reduced_momentum(k1: int, k2: int, N1: int, N2: int, aM: int) -> tuple[float, float]:
+def reduced_momentum(
+    k1: float,
+    k2: float,
+    N1: int,
+    N2: int,
+    aM: int,
+) -> tuple[float, float]:
     return 2.0 * np.pi * k1 / (N1 * aM), 2.0 * np.pi * k2 / (N2 * aM)
 
 
@@ -70,15 +78,19 @@ def compute_band_grid(
     aM: int,
     V0: float,
     band: int,
+    theta1: float = 0.0,
+    theta2: float = 0.0,
 ) -> tuple[np.ndarray, np.ndarray]:
     validate_inputs(N1=N1, N2=N2, aM=aM, band=band)
     dim = spin_up_qwz_supercell_dimension(aM)
     energies = np.empty((N1, N2), dtype=float)
     vectors = np.empty((N1, N2, dim), dtype=complex)
 
+    phi1 = theta1 / (2.0 * np.pi)
+    phi2 = theta2 / (2.0 * np.pi)
     for k1 in range(N1):
         for k2 in range(N2):
-            kx, ky = reduced_momentum(k1, k2, N1, N2, aM)
+            kx, ky = reduced_momentum(k1 + phi1, k2 + phi2, N1, N2, aM)
             values, eigvecs = scipy.linalg.eigh(
                 spin_up_qwz_supercell_hamiltonian(kx, ky, m, aM, V0),
                 subset_by_index=(band, band),
@@ -213,6 +225,8 @@ def build_export(
     interaction: str = "gaussian",
     strength: float = DEFAULT_STRENGTH,
     alpha: float = DEFAULT_ALPHA,
+    theta1: float = 0.0,
+    theta2: float = 0.0,
     include_dispersion: bool = True,
     drop_tolerance: float = DEFAULT_DROP_TOLERANCE,
 ) -> ExportResult:
@@ -223,7 +237,7 @@ def build_export(
     if Ne < 0 or Ne > N1 * N2:
         raise ValueError("Ne must satisfy 0 <= Ne <= N1*N2")
 
-    energies_grid, vectors = compute_band_grid(N1=N1, N2=N2, m=m, aM=aM, V0=V0, band=band)
+    energies_grid, vectors = compute_band_grid(N1=N1, N2=N2, m=m, aM=aM, V0=V0, band=band, theta1=theta1, theta2=theta2)
     sx, sy = supercell_sewing_matrices(aM)
     validate_form_factors(vectors, sx, sy)
     lambdas, lambdas_minus = signed_form_factor_grids(vectors, aM)
@@ -300,6 +314,10 @@ def build_export(
         "interaction": interaction,
         "strength": float(strength),
         "alpha": float(alpha),
+        "theta1": float(theta1),
+        "theta2": float(theta2),
+        "phi1": float(theta1 / (2.0 * np.pi)),
+        "phi2": float(theta2 / (2.0 * np.pi)),
         "include_dispersion": bool(include_dispersion),
         "flatten_band": bool(not include_dispersion),
         "bandwidth": float(np.max(energies) - np.min(energies)),
@@ -400,6 +418,8 @@ def main() -> None:
         interaction=args.interaction,
         strength=args.strength,
         alpha=args.alpha,
+        theta1=args.theta1,
+        theta2=args.theta2,
         include_dispersion=args.include_dispersion,
         drop_tolerance=args.drop_tolerance,
     )
@@ -409,11 +429,15 @@ def main() -> None:
         "aM": args.aM,
         "V0": f"{args.V0:.17g}",
         "band": args.band,
+        "theta1": f"{args.theta1:.17g}",
+        "theta2": f"{args.theta2:.17g}",
+        "phi1": f"{args.theta1 / (2.0 * np.pi):.17g}",
+        "phi2": f"{args.theta2 / (2.0 * np.pi):.17g}",
         "N1": args.N1,
         "N2": args.N2,
         "Ne": args.Ne,
         "index_convention": "idx=k1+N1*k2",
-        "momentum_convention": "kx=2*pi*k1/(N1*aM),ky=2*pi*k2/(N2*aM)",
+        "momentum_convention": "kx=2*pi*(k1+theta1/(2*pi))/(N1*aM),ky=2*pi*(k2+theta2/(2*pi))/(N2*aM)",
     }
     write_outputs(args.output_prefix, result, metadata=metadata)
 
