@@ -11,6 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(ed_basis
     src/Basis.cpp
     src/DenseDiagonalization.cpp
+    src/DenseSpectrumRunner.cpp
     src/DispersionInput.cpp
     src/FermionOps.cpp
     src/HamiltonianTermInput.cpp
@@ -64,3 +65,16 @@ add_executable(test_hamiltonian_term_input tests/test_hamiltonian_term_input.cpp
 target_link_libraries(test_hamiltonian_term_input PRIVATE ed_basis)
 target_compile_definitions(test_hamiltonian_term_input PRIVATE ED_CPP_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
 add_test(NAME test_hamiltonian_term_input COMMAND test_hamiltonian_term_input)
+
+add_executable(test_imported_qwz_projected_interaction tests/test_imported_qwz_projected_interaction.cpp)
+target_link_libraries(test_imported_qwz_projected_interaction PRIVATE ed_basis)
+target_compile_definitions(test_imported_qwz_projected_interaction PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+add_test(NAME test_imported_qwz_projected_interaction COMMAND test_imported_qwz_projected_interaction)
+
+add_executable(test_dense_spectrum_runner_helpers tests/test_dense_spectrum_runner_helpers.cpp)
+target_link_libraries(test_dense_spectrum_runner_helpers PRIVATE ed_basis)
+target_compile_definitions(test_dense_spectrum_runner_helpers PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+add_test(NAME test_dense_spectrum_runner_helpers COMMAND test_dense_spectrum_runner_helpers)
+
+add_executable(run_dense_spectrum apps/run_dense_spectrum.cpp)
+target_link_libraries(run_dense_spectrum PRIVATE ed_basis)

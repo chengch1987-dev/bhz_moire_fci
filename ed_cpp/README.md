@@ -25,9 +25,12 @@ momentum sectors `(K1, K2)`.
 - Eigen dense diagonalization backend for small validation matrices
 - QWZ one-band noninteracting dispersion import and ED consistency check
 - Generic CSV import for one-body and two-body Hamiltonian terms
+- Python-exported projected QWZ one-band interaction import sanity check
+- Dense low-energy spectrum runner for tiny projected one-band benchmarks
 
-No projected form factors, production sparse diagonalization backend, or FCI
-spectra are implemented yet.
+No production sparse diagonalization backend, flux insertion, many-body Chern
+number, structure factor, entanglement spectrum, or FCI diagnostics are
+implemented yet.
 
 ED-3B is a generic algebra test layer for explicitly supplied one-body and
 two-body terms. It is not the projected FCI Hamiltonian.
@@ -43,6 +46,13 @@ noninteracting and does not test projected form factors or FCI physics.
 ED-6A adds CSV import for generic one-body and two-body terms. This prepares
 the C++ ED code to consume Python-exported projected-band Hamiltonians, but it
 is still not a QWZ projected interaction implementation.
+
+ED-6B adds Python export of projected QWZ one-band interaction terms and a C++
+import/Hermiticity/diagonalization sanity check. This is the first real
+projected-interaction plumbing test, but no FCI claim is made yet.
+
+ED-7A adds a dense spectrum runner for small projected one-band toy systems.
+It is a tiny dense-ED benchmark only, not a production solver or an FCI claim.
 
 ## Build and Test
 
