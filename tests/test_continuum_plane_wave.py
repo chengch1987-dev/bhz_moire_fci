@@ -15,6 +15,7 @@ from bhzmoire.continuum_plane_wave import (
     diagonalize_plane_wave_hamiltonian,
     folded_bhz_eigenvalues,
     generate_g_vectors,
+    moire_reciprocal_vectors,
     plane_wave_dimension,
     plane_wave_hamiltonian,
     scalar_potential_fourier,
@@ -34,6 +35,17 @@ def test_square_moire_reciprocal_vectors_have_expected_units():
     g1, g2 = square_moire_reciprocal_vectors(20.0)
     np.testing.assert_allclose(g1, [2.0 * np.pi / 20.0, 0.0])
     np.testing.assert_allclose(g2, [0.0, 2.0 * np.pi / 20.0])
+    generic_g1, generic_g2 = moire_reciprocal_vectors(20.0, lattice_type="square")
+    np.testing.assert_allclose(g1, generic_g1)
+    np.testing.assert_allclose(g2, generic_g2)
+
+
+def test_triangular_reciprocal_vectors_have_expected_geometry():
+    b1, b2 = moire_reciprocal_vectors(30.0, lattice_type="triangular")
+    expected_length = 4.0 * np.pi / (np.sqrt(3.0) * 30.0)
+    np.testing.assert_allclose(np.linalg.norm(b1), expected_length)
+    np.testing.assert_allclose(np.linalg.norm(b2), expected_length)
+    np.testing.assert_allclose(np.dot(b1, b2) / (np.linalg.norm(b1) * np.linalg.norm(b2)), -0.5)
 
 
 def test_plane_wave_dimension_is_two_times_number_of_g_vectors():
@@ -50,6 +62,34 @@ def test_zero_potential_plane_wave_hamiltonian_is_block_diagonal_in_g():
     ky = -0.021
     indices, vectors = generate_g_vectors(Gcut, LM)
     ham = plane_wave_hamiltonian(kx, ky, params, LM, Gcut, V0=0.0)
+
+    for row, vector in enumerate(vectors):
+        for col in range(len(indices)):
+            block = ham[block_slice(row), block_slice(col)]
+            if row == col:
+                expected = bhz_block(kx + vector[0], ky + vector[1], params)
+            else:
+                expected = np.zeros((2, 2), dtype=complex)
+            np.testing.assert_allclose(block, expected, atol=1e-14)
+
+
+def test_zero_potential_triangular_hamiltonian_is_block_diagonal_in_g():
+    params = sample_params()
+    LM = 30.0
+    Gcut = 1
+    kx = 0.013
+    ky = -0.021
+    indices, vectors = generate_g_vectors(Gcut, LM, lattice_type="triangular")
+    ham = plane_wave_hamiltonian(
+        kx,
+        ky,
+        params,
+        LM,
+        Gcut,
+        V0=0.0,
+        lattice_type="triangular",
+        potential_type="triangular_one_shell",
+    )
 
     for row, vector in enumerate(vectors):
         for col in range(len(indices)):
@@ -87,12 +127,61 @@ def test_scalar_potential_couples_only_first_reciprocal_shell():
             np.testing.assert_allclose(block, expected, atol=1e-14)
 
 
+def test_triangular_first_shell_potential_has_six_fourier_components():
+    V0 = 2.5
+    phi = 0.37
+    nonzero = []
+    for n1 in range(-2, 3):
+        for n2 in range(-2, 3):
+            value = scalar_potential_fourier((n1, n2), V0, potential_type="triangular_one_shell", phi=phi)
+            if abs(value) > 0.0:
+                nonzero.append((n1, n2, value))
+    assert {(n1, n2) for n1, n2, _value in nonzero} == {(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)}
+    for n1, n2, value in nonzero:
+        conjugate = scalar_potential_fourier((-n1, -n2), V0, potential_type="triangular_one_shell", phi=phi)
+        np.testing.assert_allclose(value, np.conj(conjugate))
+
+
 def test_plane_wave_hamiltonian_is_hermitian_and_eigenvalues_are_real():
     params = sample_params()
     ham = plane_wave_hamiltonian(0.031, 0.027, params, LM=28.0, Gcut=1, V0=1.7)
     np.testing.assert_allclose(ham, ham.conj().T, atol=1e-14)
     values = np.linalg.eigvalsh(ham)
     np.testing.assert_allclose(values.imag if np.iscomplexobj(values) else 0.0, 0.0, atol=1e-14)
+
+
+def test_triangular_plane_wave_hamiltonian_is_hermitian_and_eigenvalues_are_real():
+    params = sample_params()
+    ham = plane_wave_hamiltonian(
+        0.031,
+        0.027,
+        params,
+        LM=28.0,
+        Gcut=1,
+        V0=1.7,
+        lattice_type="triangular",
+        potential_type="triangular_one_shell",
+        phi=0.41,
+    )
+    np.testing.assert_allclose(ham, ham.conj().T, atol=1e-14)
+    values = np.linalg.eigvalsh(ham)
+    np.testing.assert_allclose(values.imag if np.iscomplexobj(values) else 0.0, 0.0, atol=1e-14)
+
+
+def test_square_generic_hamiltonian_matches_original_defaults():
+    params = sample_params()
+    original = plane_wave_hamiltonian(0.019, -0.023, params, LM=25.0, Gcut=1, V0=2.0)
+    generic = plane_wave_hamiltonian(
+        0.019,
+        -0.023,
+        params,
+        LM=25.0,
+        Gcut=1,
+        V0=2.0,
+        lattice_type="square",
+        potential_type="square_one_shell",
+    )
+    np.testing.assert_allclose(generic, original, atol=1e-14)
 
 
 def test_continuum_miniband_mesh_shapes_are_expected():

@@ -30,17 +30,30 @@ def diagonalize_miniband_mesh(
     LM: float,
     Gcut: int,
     V0: float,
+    lattice_type: str = "square",
+    potential_type: str = "square_one_shell",
+    phi: float = 0.0,
 ) -> ContinuumMinibandMesh:
     """Return plane-wave miniband eigenpairs on a uniform moire-BZ mesh."""
 
-    mesh = uniform_moire_bz_mesh(Nk, LM)
+    mesh = uniform_moire_bz_mesh(Nk, LM, lattice_type=lattice_type)
     dim = plane_wave_dimension(Gcut)
     eigenvalues = np.empty((Nk, Nk, dim), dtype=float)
     eigenvectors = np.empty((Nk, Nk, dim, dim), dtype=complex)
     for ix in range(Nk):
         for iy in range(Nk):
             kx, ky = mesh[ix, iy]
-            values, vectors = diagonalize_plane_wave_hamiltonian(float(kx), float(ky), params, LM, Gcut, V0)
+            values, vectors = diagonalize_plane_wave_hamiltonian(
+                float(kx),
+                float(ky),
+                params,
+                LM,
+                Gcut,
+                V0,
+                lattice_type=lattice_type,
+                potential_type=potential_type,
+                phi=phi,
+            )
             eigenvalues[ix, iy] = values
             eigenvectors[ix, iy] = vectors
     return ContinuumMinibandMesh(momenta=mesh, eigenvalues=eigenvalues, eigenvectors=eigenvectors)
