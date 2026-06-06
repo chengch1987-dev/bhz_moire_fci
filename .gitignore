@@ -4,6 +4,10 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
+# build directories
+build/
+ed_cpp/build/
+
 # environments
 .venv/
 .env/
