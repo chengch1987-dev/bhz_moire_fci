@@ -172,6 +172,11 @@ target_link_libraries(test_spinful_lambda0_realdata PRIVATE ed_basis)
 target_compile_definitions(test_spinful_lambda0_realdata PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
 add_test(NAME test_spinful_lambda0_realdata COMMAND test_spinful_lambda0_realdata)
 
+add_executable(test_spinful_lambda_small tests/test_spinful_lambda_small.cpp)
+target_link_libraries(test_spinful_lambda_small PRIVATE ed_basis)
+target_compile_definitions(test_spinful_lambda_small PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+add_test(NAME test_spinful_lambda_small COMMAND test_spinful_lambda_small)
+
 add_executable(test_fermion_ops tests/test_fermion_ops.cpp)
 target_link_libraries(test_fermion_ops PRIVATE ed_basis)
 add_test(NAME test_fermion_ops COMMAND test_fermion_ops)
@@ -223,6 +228,10 @@ target_link_libraries(run_manybody_chern PRIVATE ed_basis)
 add_executable(export_interspin_direct_matrix apps/export_interspin_direct_matrix.cpp)
 target_link_libraries(export_interspin_direct_matrix PRIVATE ed_basis)
 target_compile_definitions(export_interspin_direct_matrix PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+
+add_executable(scan_spinful_lambda_small apps/scan_spinful_lambda_small.cpp)
+target_link_libraries(scan_spinful_lambda_small PRIVATE ed_basis)
+target_compile_definitions(scan_spinful_lambda_small PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_executable(test_manybody_chern_helpers tests/test_manybody_chern_helpers.cpp)
 target_link_libraries(test_manybody_chern_helpers PRIVATE ed_basis)
