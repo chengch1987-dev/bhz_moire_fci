@@ -1,0 +1,219 @@
+Exact spin-up QWZ supercell Chern-flatness scan.
+FHS Chern numbers use reduced-zone boundary sewing. No-sewing Chern is diagnostic only.
+
+isolated C=0 bands: 816
+isolated C=+/-1 bands: 105
+non-isolated C=+/-1 bands: 346
+
+[All isolated C=+/-1 sorted by Delta/W]
+mm1_aM10_V00p4_band33 C=-1 W=5.687859e-03 Delta=1.808061e-02 Delta/W=3.178808e+00 no_sewing=+1.000000
+mm1_aM8_V00p8_band22 C=+1 W=5.933678e-03 Delta=1.405253e-02 Delta/W=2.368267e+00 no_sewing=+1.000000
+mm1p5_aM6_V00p8_band24 C=-1 W=5.102644e-02 Delta=7.281511e-02 Delta/W=1.427008e+00 no_sewing=+1.000000
+mm0p5_aM6_V00p4_band7 C=-1 W=1.143883e-02 Delta=1.546388e-02 Delta/W=1.351876e+00 no_sewing=+1.000000
+mm1p5_aM10_V00p8_band31 C=-1 W=3.866351e-03 Delta=5.087649e-03 Delta/W=1.315879e+00 no_sewing=+1.000000
+mm1_aM6_V00p4_band24 C=-1 W=3.032292e-02 Delta=3.452043e-02 Delta/W=1.138427e+00 no_sewing=-1.000000
+mm1p5_aM12_V00p8_band36 C=+1 W=1.891255e-03 Delta=2.141599e-03 Delta/W=1.132369e+00 no_sewing=+1.000000
+mm1_aM8_V00p8_band13 C=+1 W=1.065402e-03 Delta=1.133144e-03 Delta/W=1.063584e+00 no_sewing=+1.000000
+mm1_aM10_V00p8_band22 C=+1 W=6.835626e-03 Delta=7.239449e-03 Delta/W=1.059076e+00 no_sewing=+1.000000
+mm1_aM10_V00p8_band23 C=-1 W=7.073344e-03 Delta=7.239449e-03 Delta/W=1.023483e+00 no_sewing=-1.000000
+mm1_aM10_V00p8_band35 C=-1 W=1.059669e-02 Delta=1.037114e-02 Delta/W=9.787153e-01 no_sewing=-1.000000
+mm1p5_aM10_V00p8_band27 C=-1 W=7.908748e-03 Delta=7.570418e-03 Delta/W=9.572209e-01 no_sewing=-1.000000
+mm1p5_aM6_V00p8_band23 C=+1 W=7.985936e-02 Delta=7.456664e-02 Delta/W=9.337245e-01 no_sewing=-0.000000
+mm0p5_aM6_V00p8_band29 C=+1 W=1.216753e-01 Delta=1.017797e-01 Delta/W=8.364860e-01 no_sewing=-1.000000
+mm0p5_aM8_V00p4_band21 C=-1 W=3.090230e-02 Delta=2.512422e-02 Delta/W=8.130209e-01 no_sewing=-1.000000
+mm1p5_aM6_V00p8_band18 C=-1 W=1.309601e-02 Delta=1.013924e-02 Delta/W=7.742233e-01 no_sewing=+1.000000
+mm1p5_aM8_V00p8_band20 C=+1 W=4.959434e-03 Delta=3.812365e-03 Delta/W=7.687098e-01 no_sewing=+1.000000
+mm0p5_aM6_V00p8_band25 C=+1 W=5.700196e-03 Delta=4.169012e-03 Delta/W=7.313805e-01 no_sewing=+1.000000
+mm0p5_aM8_V00p4_band15 C=-1 W=1.405907e-02 Delta=9.606971e-03 Delta/W=6.833293e-01 no_sewing=-1.000000
+mm0p5_aM10_V00p8_band32 C=+1 W=6.163681e-03 Delta=4.134135e-03 Delta/W=6.707250e-01 no_sewing=+1.000000
+mm1_aM16_V00p8_band38 C=+1 W=1.619773e-04 Delta=1.084430e-04 Delta/W=6.694953e-01 no_sewing=+1.000000
+mm1_aM16_V00p8_band39 C=-1 W=1.703083e-04 Delta=1.084430e-04 Delta/W=6.367453e-01 no_sewing=-1.000000
+mm1p5_aM6_V00p8_band17 C=+1 W=1.170652e-01 Delta=7.449211e-02 Delta/W=6.363299e-01 no_sewing=-1.000000
+mm1p5_aM8_V00p8_band30 C=+1 W=4.645881e-02 Delta=2.906205e-02 Delta/W=6.255445e-01 no_sewing=+1.000000
+mm1_aM12_V00p4_band31 C=-1 W=1.078711e-02 Delta=6.532098e-03 Delta/W=6.055464e-01 no_sewing=-1.000000
+mm0p5_aM10_V00p4_band17 C=-1 W=3.296214e-03 Delta=1.891390e-03 Delta/W=5.738067e-01 no_sewing=+1.000000
+mm1p5_aM10_V00p8_band28 C=+1 W=1.332015e-02 Delta=7.570418e-03 Delta/W=5.683434e-01 no_sewing=+1.000000
+mm1_aM12_V00p4_band34 C=-1 W=4.442283e-03 Delta=2.389375e-03 Delta/W=5.378710e-01 no_sewing=-1.000000
+mm1_aM6_V00p4_band36 C=+1 W=9.462456e-03 Delta=4.885185e-03 Delta/W=5.162703e-01 no_sewing=+1.000000
+mm1_aM6_V00p4_band35 C=-1 W=9.462456e-03 Delta=4.885185e-03 Delta/W=5.162703e-01 no_sewing=-1.000000
+mm0p5_aM8_V00p2_band19 C=-1 W=1.057869e-02 Delta=5.403521e-03 Delta/W=5.107930e-01 no_sewing=-1.000000
+mm1_aM12_V00p8_band38 C=-1 W=2.021042e-02 Delta=1.003419e-02 Delta/W=4.964858e-01 no_sewing=-1.000000
+mm1p5_aM10_V00p8_band19 C=-1 W=6.189258e-04 Delta=2.780471e-04 Delta/W=4.492414e-01 no_sewing=-1.000000
+mm1_aM8_V00p8_band18 C=+1 W=1.071801e-02 Delta=4.539731e-03 Delta/W=4.235609e-01 no_sewing=-1.000000
+mm1_aM8_V00p8_band19 C=-1 W=1.094700e-02 Delta=4.539731e-03 Delta/W=4.147009e-01 no_sewing=-1.000000
+mm1p5_aM10_V00p8_band32 C=+1 W=1.237451e-02 Delta=5.087649e-03 Delta/W=4.111395e-01 no_sewing=+1.000000
+mm1_aM6_V00p8_band8 C=-1 W=2.744914e-02 Delta=1.064687e-02 Delta/W=3.878762e-01 no_sewing=+1.000000
+mm1_aM6_V00p8_band9 C=+1 W=2.776834e-02 Delta=1.064687e-02 Delta/W=3.834176e-01 no_sewing=+1.000000
+mm0p5_aM8_V00p8_band29 C=+1 W=7.969463e-02 Delta=2.952066e-02 Delta/W=3.704222e-01 no_sewing=+1.000000
+mm1p5_aM12_V00p8_band37 C=-1 W=5.785681e-03 Delta=2.141599e-03 Delta/W=3.701550e-01 no_sewing=-1.000000
+mm0p5_aM6_V00p8_band30 C=-1 W=1.439372e-01 Delta=4.953319e-02 Delta/W=3.441306e-01 no_sewing=-1.000000
+mm0p5_aM8_V00p8_band37 C=+1 W=1.694472e-02 Delta=5.756868e-03 Delta/W=3.397440e-01 no_sewing=+3.000000
+mm0p5_aM8_V00p4_band8 C=+1 W=1.056588e-02 Delta=3.571710e-03 Delta/W=3.380420e-01 no_sewing=-1.000000
+mm1p5_aM6_V00p4_band18 C=+1 W=6.343971e-02 Delta=2.143131e-02 Delta/W=3.378216e-01 no_sewing=+1.000000
+mm0p5_aM10_V00p8_band31 C=-1 W=1.278566e-02 Delta=4.134135e-03 Delta/W=3.233415e-01 no_sewing=-1.000000
+mm1p5_aM8_V00p8_band37 C=-1 W=1.902119e-02 Delta=6.102564e-03 Delta/W=3.208298e-01 no_sewing=+0.000000
+mm0p5_aM6_V00p8_band16 C=-1 W=2.423444e-02 Delta=7.656791e-03 Delta/W=3.159467e-01 no_sewing=-1.000000
+mm0p5_aM8_V00p8_band18 C=-1 W=8.012423e-03 Delta=2.436360e-03 Delta/W=3.040728e-01 no_sewing=-1.000000
+mm0p5_aM10_V00p4_band21 C=-1 W=4.675486e-02 Delta=1.392659e-02 Delta/W=2.978639e-01 no_sewing=-1.000000
+mm0p5_aM6_V00p8_band17 C=+1 W=2.602167e-02 Delta=7.656791e-03 Delta/W=2.942467e-01 no_sewing=+1.000000
+mm0p5_aM8_V00p8_band22 C=+1 W=2.036939e-02 Delta=5.866283e-03 Delta/W=2.879951e-01 no_sewing=+1.000000
+mm0p5_aM12_V00p4_band22 C=+1 W=6.823874e-03 Delta=1.959108e-03 Delta/W=2.870962e-01 no_sewing=+1.000000
+mm0p5_aM6_V00p8_band15 C=+1 W=1.235185e-01 Delta=3.511103e-02 Delta/W=2.842573e-01 no_sewing=-0.000000
+mm0p5_aM8_V00p8_band34 C=+1 W=1.543948e-02 Delta=4.354872e-03 Delta/W=2.820608e-01 no_sewing=-0.000000
+mm0p5_aM10_V00p4_band23 C=+1 W=2.496138e-02 Delta=6.924950e-03 Delta/W=2.774266e-01 no_sewing=+1.000000
+mm1p5_aM8_V00p8_band21 C=-1 W=1.438492e-02 Delta=3.812365e-03 Delta/W=2.650251e-01 no_sewing=-1.000000
+mm1_aM10_V00p4_band32 C=-1 W=3.095915e-02 Delta=8.055154e-03 Delta/W=2.601866e-01 no_sewing=-1.000000
+mm1_aM6_V00p8_band13 C=+1 W=5.967077e-02 Delta=1.528734e-02 Delta/W=2.561947e-01 no_sewing=+1.000000
+mm0p5_aM6_V00p4_band3 C=-1 W=1.618238e-02 Delta=4.076352e-03 Delta/W=2.519007e-01 no_sewing=-1.000000
+mm0p5_aM6_V00p8_band12 C=-1 W=5.547002e-02 Delta=1.378298e-02 Delta/W=2.484762e-01 no_sewing=-1.000000
+mm0p5_aM10_V00p2_band14 C=+1 W=8.963636e-03 Delta=2.138322e-03 Delta/W=2.385552e-01 no_sewing=+1.000000
+mm0p5_aM10_V00p4_band24 C=-1 W=1.377996e-02 Delta=3.218147e-03 Delta/W=2.335381e-01 no_sewing=-1.000000
+mm0p5_aM8_V00p8_band35 C=-1 W=1.869229e-02 Delta=4.354872e-03 Delta/W=2.329769e-01 no_sewing=-2.000000
+mm1_aM8_V00p8_band28 C=-1 W=5.877544e-02 Delta=1.354619e-02 Delta/W=2.304736e-01 no_sewing=+1.000000
+mm0p5_aM6_V00p8_band28 C=+1 W=6.739001e-02 Delta=1.522292e-02 Delta/W=2.258928e-01 no_sewing=+1.000000
+mm1p5_aM6_V00p8_band15 C=-1 W=3.881048e-02 Delta=8.215110e-03 Delta/W=2.116725e-01 no_sewing=+1.000000
+mm0p5_aM6_V00p4_band4 C=+1 W=1.963939e-02 Delta=4.076352e-03 Delta/W=2.075600e-01 no_sewing=+1.000000
+mm1p5_aM8_V00p8_band26 C=-1 W=2.684782e-02 Delta=5.515288e-03 Delta/W=2.054278e-01 no_sewing=+1.000000
+mm1p5_aM6_V00p4_band29 C=-1 W=4.362831e-02 Delta=8.815009e-03 Delta/W=2.020479e-01 no_sewing=-3.000000
+mm1p5_aM6_V00p4_band15 C=-1 W=4.071463e-02 Delta=7.402035e-03 Delta/W=1.818029e-01 no_sewing=+1.000000
+mm1_aM8_V00p4_band29 C=-1 W=4.535489e-02 Delta=8.182505e-03 Delta/W=1.804106e-01 no_sewing=+1.000000
+mm0p5_aM8_V00p8_band36 C=-1 W=3.335925e-02 Delta=5.756868e-03 Delta/W=1.725719e-01 no_sewing=-2.000000
+mm1_aM10_V00p4_band24 C=-1 W=1.134645e-02 Delta=1.945433e-03 Delta/W=1.714574e-01 no_sewing=-1.000000
+mm1p5_aM6_V00p8_band20 C=+1 W=6.733068e-03 Delta=1.140017e-03 Delta/W=1.693162e-01 no_sewing=-1.000000
+mm1_aM8_V00p4_band36 C=-1 W=4.078451e-02 Delta=6.672580e-03 Delta/W=1.636057e-01 no_sewing=+3.000000
+mm0p5_aM8_V00p4_band23 C=+1 W=1.886913e-02 Delta=2.981765e-03 Delta/W=1.580234e-01 no_sewing=+1.000000
+mm1_aM12_V00p8_band36 C=+1 W=1.196414e-02 Delta=1.840352e-03 Delta/W=1.538223e-01 no_sewing=-1.000000
+mm0p5_aM8_V00p8_band23 C=-1 W=3.824953e-02 Delta=5.866283e-03 Delta/W=1.533688e-01 no_sewing=+1.000000
+mm1p5_aM8_V00p8_band28 C=-1 W=1.291639e-01 Delta=1.921159e-02 Delta/W=1.487380e-01 no_sewing=-0.000000
+mm1_aM12_V00p4_band36 C=+1 W=2.313995e-02 Delta=3.423403e-03 Delta/W=1.479434e-01 no_sewing=+1.000000
+mm0p5_aM8_V00p8_band20 C=+1 W=2.213357e-02 Delta=2.865284e-03 Delta/W=1.294542e-01 no_sewing=+1.000000
+mm1_aM8_V00p8_band12 C=-1 W=8.840020e-03 Delta=1.133144e-03 Delta/W=1.281834e-01 no_sewing=-1.000000
+mm0p5_aM8_V00p4_band33 C=-1 W=4.879422e-02 Delta=5.742906e-03 Delta/W=1.176964e-01 no_sewing=-1.000000
+mm1_aM8_V00p8_band20 C=-1 W=5.656359e-02 Delta=6.638717e-03 Delta/W=1.173673e-01 no_sewing=-1.000000
+mm1p5_aM8_V00p8_band27 C=+1 W=5.464824e-02 Delta=5.515288e-03 Delta/W=1.009234e-01 no_sewing=-1.000000
+mm1_aM8_V00p4_band25 C=+1 W=3.508267e-02 Delta=3.375135e-03 Delta/W=9.620521e-02 no_sewing=-1.000000
+mm1_aM12_V00p8_band37 C=-1 W=1.964039e-02 Delta=1.840352e-03 Delta/W=9.370241e-02 no_sewing=-1.000000
+mm1_aM8_V00p4_band32 C=-1 W=2.927992e-02 Delta=2.661911e-03 Delta/W=9.091250e-02 no_sewing=+2.000000
+mm0p5_aM6_V00p8_band11 C=+1 W=6.459378e-02 Delta=5.096822e-03 Delta/W=7.890578e-02 no_sewing=+1.000000
+mm0p5_aM6_V00p2_band6 C=-1 W=3.748725e-02 Delta=2.855233e-03 Delta/W=7.616545e-02 no_sewing=+0.000000
+mm1_aM8_V00p4_band30 C=+1 W=3.013692e-02 Delta=2.046600e-03 Delta/W=6.791007e-02 no_sewing=+1.000000
+mm0p5_aM16_V00p4_band35 C=+1 W=1.939076e-02 Delta=1.285476e-03 Delta/W=6.629325e-02 no_sewing=+1.000000
+mm1_aM8_V00p4_band31 C=-1 W=3.124027e-02 Delta=2.046600e-03 Delta/W=6.551160e-02 no_sewing=-2.000000
+mm0p5_aM8_V00p4_band20 C=+1 W=9.319233e-03 Delta=5.731304e-04 Delta/W=6.149973e-02 no_sewing=-1.000000
+mm0p5_aM10_V00p4_band25 C=+1 W=4.346116e-02 Delta=2.402193e-03 Delta/W=5.527217e-02 no_sewing=+1.000000
+mm0p5_aM16_V00p4_band37 C=-1 W=1.422444e-02 Delta=7.520255e-04 Delta/W=5.286856e-02 no_sewing=-1.000000
+mm1_aM8_V00p8_band39 C=-1 W=3.930235e-02 Delta=1.581609e-03 Delta/W=4.024209e-02 no_sewing=-1.000000
+mm0p5_aM8_V00p4_band34 C=-1 W=2.381073e-02 Delta=8.678950e-04 Delta/W=3.644975e-02 no_sewing=-1.000000
+mm0p5_aM12_V00p4_band32 C=+1 W=3.485881e-02 Delta=9.305917e-04 Delta/W=2.669603e-02 no_sewing=+1.000000
+mm0p5_aM10_V00p8_band36 C=+1 W=2.427669e-02 Delta=6.185472e-04 Delta/W=2.547906e-02 no_sewing=-1.000000
+mm1_aM8_V00p8_band38 C=+1 W=1.156710e-02 Delta=2.529446e-04 Delta/W=2.186759e-02 no_sewing=-1.000000
+mm1_aM6_V00p8_band24 C=+1 W=3.161782e-02 Delta=5.377443e-04 Delta/W=1.700764e-02 no_sewing=+1.000000
+mm0p5_aM8_V00p8_band31 C=+1 W=2.590479e-02 Delta=3.588248e-04 Delta/W=1.385168e-02 no_sewing=-1.000000
+mm1p5_aM10_V00p8_band18 C=+1 W=2.298328e-02 Delta=2.780471e-04 Delta/W=1.209780e-02 no_sewing=-1.000000
+mm1p5_aM6_V00p4_band22 C=-1 W=1.150336e-01 Delta=1.118279e-03 Delta/W=9.721320e-03 no_sewing=-1.000000
+
+[Top 20 isolated C=+/-1 sorted by Delta]
+mm0p5_aM6_V00p8_band29 C=+1 W=1.216753e-01 Delta=1.017797e-01 Delta/W=8.364860e-01 no_sewing=-1.000000
+mm1p5_aM6_V00p8_band23 C=+1 W=7.985936e-02 Delta=7.456664e-02 Delta/W=9.337245e-01 no_sewing=-0.000000
+mm1p5_aM6_V00p8_band17 C=+1 W=1.170652e-01 Delta=7.449211e-02 Delta/W=6.363299e-01 no_sewing=-1.000000
+mm1p5_aM6_V00p8_band24 C=-1 W=5.102644e-02 Delta=7.281511e-02 Delta/W=1.427008e+00 no_sewing=+1.000000
+mm0p5_aM6_V00p8_band30 C=-1 W=1.439372e-01 Delta=4.953319e-02 Delta/W=3.441306e-01 no_sewing=-1.000000
+mm0p5_aM6_V00p8_band15 C=+1 W=1.235185e-01 Delta=3.511103e-02 Delta/W=2.842573e-01 no_sewing=-0.000000
+mm1_aM6_V00p4_band24 C=-1 W=3.032292e-02 Delta=3.452043e-02 Delta/W=1.138427e+00 no_sewing=-1.000000
+mm0p5_aM8_V00p8_band29 C=+1 W=7.969463e-02 Delta=2.952066e-02 Delta/W=3.704222e-01 no_sewing=+1.000000
+mm1p5_aM8_V00p8_band30 C=+1 W=4.645881e-02 Delta=2.906205e-02 Delta/W=6.255445e-01 no_sewing=+1.000000
+mm0p5_aM8_V00p4_band21 C=-1 W=3.090230e-02 Delta=2.512422e-02 Delta/W=8.130209e-01 no_sewing=-1.000000
+mm1p5_aM6_V00p4_band18 C=+1 W=6.343971e-02 Delta=2.143131e-02 Delta/W=3.378216e-01 no_sewing=+1.000000
+mm1p5_aM8_V00p8_band28 C=-1 W=1.291639e-01 Delta=1.921159e-02 Delta/W=1.487380e-01 no_sewing=-0.000000
+mm1_aM10_V00p4_band33 C=-1 W=5.687859e-03 Delta=1.808061e-02 Delta/W=3.178808e+00 no_sewing=+1.000000
+mm0p5_aM6_V00p4_band7 C=-1 W=1.143883e-02 Delta=1.546388e-02 Delta/W=1.351876e+00 no_sewing=+1.000000
+mm1_aM6_V00p8_band13 C=+1 W=5.967077e-02 Delta=1.528734e-02 Delta/W=2.561947e-01 no_sewing=+1.000000
+mm0p5_aM6_V00p8_band28 C=+1 W=6.739001e-02 Delta=1.522292e-02 Delta/W=2.258928e-01 no_sewing=+1.000000
+mm1_aM8_V00p8_band22 C=+1 W=5.933678e-03 Delta=1.405253e-02 Delta/W=2.368267e+00 no_sewing=+1.000000
+mm0p5_aM10_V00p4_band21 C=-1 W=4.675486e-02 Delta=1.392659e-02 Delta/W=2.978639e-01 no_sewing=-1.000000
+mm0p5_aM6_V00p8_band12 C=-1 W=5.547002e-02 Delta=1.378298e-02 Delta/W=2.484762e-01 no_sewing=-1.000000
+mm1_aM8_V00p8_band28 C=-1 W=5.877544e-02 Delta=1.354619e-02 Delta/W=2.304736e-01 no_sewing=+1.000000
+
+[Top 20 isolated C=+/-1 sorted by smallest W]
+mm1_aM16_V00p8_band38 C=+1 W=1.619773e-04 Delta=1.084430e-04 Delta/W=6.694953e-01 no_sewing=+1.000000
+mm1_aM16_V00p8_band39 C=-1 W=1.703083e-04 Delta=1.084430e-04 Delta/W=6.367453e-01 no_sewing=-1.000000
+mm1p5_aM10_V00p8_band19 C=-1 W=6.189258e-04 Delta=2.780471e-04 Delta/W=4.492414e-01 no_sewing=-1.000000
+mm1_aM8_V00p8_band13 C=+1 W=1.065402e-03 Delta=1.133144e-03 Delta/W=1.063584e+00 no_sewing=+1.000000
+mm1p5_aM12_V00p8_band36 C=+1 W=1.891255e-03 Delta=2.141599e-03 Delta/W=1.132369e+00 no_sewing=+1.000000
+mm0p5_aM10_V00p4_band17 C=-1 W=3.296214e-03 Delta=1.891390e-03 Delta/W=5.738067e-01 no_sewing=+1.000000
+mm1p5_aM10_V00p8_band31 C=-1 W=3.866351e-03 Delta=5.087649e-03 Delta/W=1.315879e+00 no_sewing=+1.000000
+mm1_aM12_V00p4_band34 C=-1 W=4.442283e-03 Delta=2.389375e-03 Delta/W=5.378710e-01 no_sewing=-1.000000
+mm1p5_aM8_V00p8_band20 C=+1 W=4.959434e-03 Delta=3.812365e-03 Delta/W=7.687098e-01 no_sewing=+1.000000
+mm1_aM10_V00p4_band33 C=-1 W=5.687859e-03 Delta=1.808061e-02 Delta/W=3.178808e+00 no_sewing=+1.000000
+mm0p5_aM6_V00p8_band25 C=+1 W=5.700196e-03 Delta=4.169012e-03 Delta/W=7.313805e-01 no_sewing=+1.000000
+mm1p5_aM12_V00p8_band37 C=-1 W=5.785681e-03 Delta=2.141599e-03 Delta/W=3.701550e-01 no_sewing=-1.000000
+mm1_aM8_V00p8_band22 C=+1 W=5.933678e-03 Delta=1.405253e-02 Delta/W=2.368267e+00 no_sewing=+1.000000
+mm0p5_aM10_V00p8_band32 C=+1 W=6.163681e-03 Delta=4.134135e-03 Delta/W=6.707250e-01 no_sewing=+1.000000
+mm1p5_aM6_V00p8_band20 C=+1 W=6.733068e-03 Delta=1.140017e-03 Delta/W=1.693162e-01 no_sewing=-1.000000
+mm0p5_aM12_V00p4_band22 C=+1 W=6.823874e-03 Delta=1.959108e-03 Delta/W=2.870962e-01 no_sewing=+1.000000
+mm1_aM10_V00p8_band22 C=+1 W=6.835626e-03 Delta=7.239449e-03 Delta/W=1.059076e+00 no_sewing=+1.000000
+mm1_aM10_V00p8_band23 C=-1 W=7.073344e-03 Delta=7.239449e-03 Delta/W=1.023483e+00 no_sewing=-1.000000
+mm1p5_aM10_V00p8_band27 C=-1 W=7.908748e-03 Delta=7.570418e-03 Delta/W=9.572209e-01 no_sewing=-1.000000
+mm0p5_aM8_V00p8_band18 C=-1 W=8.012423e-03 Delta=2.436360e-03 Delta/W=3.040728e-01 no_sewing=-1.000000
+
+[sum of Chern numbers over scanned bands]
+mm0p5_aM10_V00p1: raw_sum=-13.000000000000, integer_sum=-13, bands=40
+mm0p5_aM10_V00p2: raw_sum=-2.000000000000, integer_sum=-2, bands=40
+mm0p5_aM10_V00p4: raw_sum=-3.000000000000, integer_sum=-3, bands=40
+mm0p5_aM10_V00p8: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm0p5_aM12_V00p1: raw_sum=+23.000000000000, integer_sum=+23, bands=40
+mm0p5_aM12_V00p2: raw_sum=+10.000000000000, integer_sum=+10, bands=40
+mm0p5_aM12_V00p4: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm0p5_aM12_V00p8: raw_sum=+0.000000000000, integer_sum=+0, bands=40
+mm0p5_aM16_V00p1: raw_sum=+43.000000000000, integer_sum=+43, bands=40
+mm0p5_aM16_V00p2: raw_sum=-9.000000000000, integer_sum=-9, bands=40
+mm0p5_aM16_V00p4: raw_sum=-0.000000000000, integer_sum=+0, bands=40
+mm0p5_aM16_V00p8: raw_sum=-0.000000000000, integer_sum=+0, bands=40
+mm0p5_aM6_V00p1: raw_sum=-5.000000000000, integer_sum=-5, bands=40
+mm0p5_aM6_V00p2: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm0p5_aM6_V00p4: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm0p5_aM6_V00p8: raw_sum=-2.000000000000, integer_sum=-2, bands=40
+mm0p5_aM8_V00p1: raw_sum=-8.000000000000, integer_sum=-8, bands=40
+mm0p5_aM8_V00p2: raw_sum=+12.000000000000, integer_sum=+12, bands=40
+mm0p5_aM8_V00p4: raw_sum=-0.000000000000, integer_sum=+0, bands=40
+mm0p5_aM8_V00p8: raw_sum=+1.000000000000, integer_sum=+1, bands=40
+mm1_aM10_V00p1: raw_sum=-37.000000000000, integer_sum=-37, bands=40
+mm1_aM10_V00p2: raw_sum=-21.000000000000, integer_sum=-21, bands=40
+mm1_aM10_V00p4: raw_sum=+2.000000000000, integer_sum=+2, bands=40
+mm1_aM10_V00p8: raw_sum=-0.000000000000, integer_sum=+0, bands=40
+mm1_aM12_V00p1: raw_sum=-18.000000000000, integer_sum=-18, bands=40
+mm1_aM12_V00p2: raw_sum=-11.000000000000, integer_sum=-11, bands=40
+mm1_aM12_V00p4: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm1_aM12_V00p8: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm1_aM16_V00p1: raw_sum=+41.000000000000, integer_sum=+41, bands=40
+mm1_aM16_V00p2: raw_sum=+6.000000000000, integer_sum=+6, bands=40
+mm1_aM16_V00p4: raw_sum=-2.000000000000, integer_sum=-2, bands=40
+mm1_aM16_V00p8: raw_sum=+0.000000000000, integer_sum=+0, bands=40
+mm1_aM6_V00p1: raw_sum=-4.000000000000, integer_sum=-4, bands=40
+mm1_aM6_V00p2: raw_sum=+0.000000000000, integer_sum=+0, bands=40
+mm1_aM6_V00p4: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm1_aM6_V00p8: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm1_aM8_V00p1: raw_sum=+19.000000000000, integer_sum=+19, bands=40
+mm1_aM8_V00p2: raw_sum=-7.000000000000, integer_sum=-7, bands=40
+mm1_aM8_V00p4: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm1_aM8_V00p8: raw_sum=-0.000000000000, integer_sum=+0, bands=40
+mm1p5_aM10_V00p1: raw_sum=-66.000000000000, integer_sum=-66, bands=40
+mm1p5_aM10_V00p2: raw_sum=-15.000000000000, integer_sum=-15, bands=40
+mm1p5_aM10_V00p4: raw_sum=-0.000000000000, integer_sum=+0, bands=40
+mm1p5_aM10_V00p8: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm1p5_aM12_V00p1: raw_sum=+23.000000000000, integer_sum=+23, bands=40
+mm1p5_aM12_V00p2: raw_sum=+15.000000000000, integer_sum=+15, bands=40
+mm1p5_aM12_V00p4: raw_sum=+7.000000000000, integer_sum=+7, bands=40
+mm1p5_aM12_V00p8: raw_sum=-0.000000000000, integer_sum=+0, bands=40
+mm1p5_aM16_V00p1: raw_sum=+4.000000000000, integer_sum=+4, bands=40
+mm1p5_aM16_V00p2: raw_sum=+16.000000000000, integer_sum=+16, bands=40
+mm1p5_aM16_V00p4: raw_sum=-11.000000000000, integer_sum=-11, bands=40
+mm1p5_aM16_V00p8: raw_sum=-0.000000000000, integer_sum=+0, bands=40
+mm1p5_aM6_V00p1: raw_sum=-3.000000000000, integer_sum=-3, bands=40
+mm1p5_aM6_V00p2: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm1p5_aM6_V00p4: raw_sum=-1.000000000000, integer_sum=-1, bands=40
+mm1p5_aM6_V00p8: raw_sum=-2.000000000000, integer_sum=-2, bands=40
+mm1p5_aM8_V00p1: raw_sum=-13.000000000000, integer_sum=-13, bands=40
+mm1p5_aM8_V00p2: raw_sum=-12.000000000000, integer_sum=-12, bands=40
+mm1p5_aM8_V00p4: raw_sum=+0.000000000000, integer_sum=+0, bands=40
+mm1p5_aM8_V00p8: raw_sum=+1.000000000000, integer_sum=+1, bands=40

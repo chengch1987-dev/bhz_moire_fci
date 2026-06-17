@@ -28,6 +28,7 @@ DEFAULT_DROP_TOLERANCE = 1e-12
 class ExportResult:
     one_body_terms: list[tuple[int, int, complex]]
     two_body_terms: list[tuple[int, int, int, int, complex]]
+    interspin_ud_terms: list[tuple[int, int, int, int, complex]]
     summary: dict[str, float | int | bool | str]
     form_factors: np.ndarray
     energies: np.ndarray
@@ -254,7 +255,9 @@ def build_export(
                 one_body_terms.append((idx, idx, complex(energy, 0.0)))
 
     two_body_terms: list[tuple[int, int, int, int, complex]] = []
+    interspin_ud_terms: list[tuple[int, int, int, int, complex]] = []
     dropped_terms = 0
+    dropped_interspin_ud_terms = 0
     q0_removed = 0
     for d_k1 in range(N1):
         for d_k2 in range(N2):
@@ -299,6 +302,24 @@ def build_export(
                                 continue
                             two_body_terms.append((a, b, c, d, complex(amp)))
 
+                            # Opposite-spin density-density transfer:
+                            #   A d^dag_{a,up} d_{d,up} d^dag_{b,down} d_{c,down}
+                            # with a=d+q and b=c-q. Opposite spins are
+                            # distinguishable, so there is no same-spin
+                            # exchange antisymmetrization and no 1/2 pair
+                            # counting factor. The 1/Norb normalization matches
+                            # the projected density convention used above.
+                            interspin_amp = (
+                                Vq
+                                * lambdas[d_k1, d_k2, q1, q2]
+                                * lambdas_minus[c_k1, c_k2, q1, q2]
+                                / Norb
+                            )
+                            if abs(interspin_amp) <= drop_tolerance:
+                                dropped_interspin_ud_terms += 1
+                                continue
+                            interspin_ud_terms.append((a, d, b, c, complex(interspin_amp)))
+
     lambda_abs = np.abs(lambdas)
     form_error = form_factor_hermiticity_error(vectors, sx, sy)
     summary: dict[str, float | int | bool | str] = {
@@ -327,12 +348,14 @@ def build_export(
         "form_factor_hermiticity_error": float(form_error),
         "one_body_terms": int(len(one_body_terms)),
         "two_body_terms": int(len(two_body_terms)),
+        "interspin_ud_terms": int(len(interspin_ud_terms)),
         "drop_tolerance": float(drop_tolerance),
         "dropped_terms": int(dropped_terms),
+        "dropped_interspin_ud_terms": int(dropped_interspin_ud_terms),
         "q0_removed": bool(True),
         "q0_removed_terms": int(q0_removed),
     }
-    return ExportResult(one_body_terms, two_body_terms, summary, lambdas, energies)
+    return ExportResult(one_body_terms, two_body_terms, interspin_ud_terms, summary, lambdas, energies)
 
 
 def form_factor_hermiticity_error(vectors: np.ndarray, sx: np.ndarray, sy: np.ndarray) -> float:
@@ -392,6 +415,28 @@ def write_outputs(prefix: Path, result: ExportResult, *, metadata: dict[str, obj
     return one_body_path, two_body_path, summary_path
 
 
+def write_interspin_ud_csv(prefix: Path, result: ExportResult, *, metadata: dict[str, object]) -> Path:
+    prefix.parent.mkdir(parents=True, exist_ok=True)
+    interspin_path = prefix.with_name(prefix.name + "_interspin_ud.csv")
+    with interspin_path.open("w", newline="", encoding="ascii") as handle:
+        write_metadata(handle, metadata)
+        handle.write("# convention=amp*d_up_create,up^dagger*d_up_annihilate,up*d_down_create,down^dagger*d_down_annihilate,down\n")
+        handle.write("# normalization=V(q)*Lambda_up(k_up,q)*Lambda_down(k_down,-q)/Norb\n")
+        handle.write("# no_same_spin_exchange_antisymmetrization=true\n")
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["up_create", "up_annihilate", "down_create", "down_annihilate", "re", "im"])
+        for up_create, up_annihilate, down_create, down_annihilate, amp in result.interspin_ud_terms:
+            writer.writerow([
+                up_create,
+                up_annihilate,
+                down_create,
+                down_annihilate,
+                f"{amp.real:.17g}",
+                f"{amp.imag:.17g}",
+            ])
+    return interspin_path
+
+
 def write_metadata(handle, metadata: dict[str, object]) -> None:
     for key, value in metadata.items():
         handle.write(f"# {key}={value}\n")
@@ -440,6 +485,7 @@ def main() -> None:
         "momentum_convention": "kx=2*pi*(k1+theta1/(2*pi))/(N1*aM),ky=2*pi*(k2+theta2/(2*pi))/(N2*aM)",
     }
     write_outputs(args.output_prefix, result, metadata=metadata)
+    write_interspin_ud_csv(args.output_prefix, result, metadata=metadata)
 
 
 if __name__ == "__main__":

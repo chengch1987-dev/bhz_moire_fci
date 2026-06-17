@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_operator_apply.dir/link.d CMakeFiles/test_operator_apply.dir/tests/test_operator_apply.cpp.o -o test_operator_apply  libed_basis.a

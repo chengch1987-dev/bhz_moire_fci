@@ -1,0 +1,8 @@
+Exact spin-up QWZ supercell Chern diagnostics.
+FHS Chern numbers use boundary sewing matrices for reduced-zone links.
+
+mm1_aM20_V01p2_band0: C=+0.000000000000 (rounded +0), no-sewing=+0.000000000000, W=3.552714e-15, Delta=3.635930e-01, Delta/W=1.023423e+14, direct_gap=3.635930e-01.
+mm1_aM20_V00p8_band0: C=-0.000000000000 (rounded +0), no-sewing=-0.000000000000, W=3.552714e-15, Delta=2.995334e-01, Delta/W=8.431116e+13, direct_gap=2.995334e-01.
+mm1_aM16_V01p2_band11: C=+0.000000000000 (rounded +0), no-sewing=+0.000000000000, W=2.970362e-10, Delta=3.967235e-02, Delta/W=1.335607e+08, direct_gap=3.967235e-02.
+mm1p5_aM20_V00p8_band1: C=-0.000000000000 (rounded +0), no-sewing=+0.000000000000, W=1.048051e-13, Delta=5.914708e-03, Delta/W=5.643533e+10, direct_gap=5.914708e-03.
+mm0p5_aM12_V01p2_band8: C=-0.000000000000 (rounded +0), no-sewing=-0.000000000000, W=8.557500e-09, Delta=7.516973e-02, Delta/W=8.784076e+06, direct_gap=7.516973e-02.

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/scan_spinful_lambda_small.dir/link.d CMakeFiles/scan_spinful_lambda_small.dir/apps/scan_spinful_lambda_small.cpp.o -o scan_spinful_lambda_small  libed_basis.a

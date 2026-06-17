@@ -1,0 +1,7 @@
+Exact spin-up QWZ supercell geometry diagnostics.
+Berry curvature uses sewn FHS plaquette phases divided by reduced-BZ plaquette area.
+Quantum metric uses gauge-invariant projector-distance finite differences with sewn boundaries.
+
+mm1_aM8_V00p8_band22: C=+1.000000000000, W=6.000684e-03, Delta=1.388730e-02, Delta/W=2.314287e+00, berry_rel_std=4.139809e-01, mean_Tr_g=1.238432e+01, mean_T=2.198403e+00, max_T=3.043588e+00, mean_T/abs_mean_Omega=2.158277e-01, max_T/abs_mean_Omega=2.988036e-01, quality=good
+mm1_aM10_V00p4_band33: C=-1.000000000000, W=5.978093e-03, Delta=1.777155e-02, Delta/W=2.972780e+00, berry_rel_std=6.967668e-01, mean_Tr_g=2.657557e+01, mean_T=1.066008e+01, max_T=2.122475e+01, mean_T/abs_mean_Omega=6.697926e-01, max_T/abs_mean_Omega=1.333590e+00, quality=moderate
+mm1p5_aM6_V00p8_band24: C=-1.000000000000, W=5.108780e-02, Delta=7.253897e-02, Delta/W=1.419888e+00, berry_rel_std=4.869062e-01, mean_Tr_g=8.710027e+00, mean_T=2.980449e+00, max_T=3.781882e+00, mean_T/abs_mean_Omega=5.201864e-01, max_T/abs_mean_Omega=6.600629e-01, quality=moderate

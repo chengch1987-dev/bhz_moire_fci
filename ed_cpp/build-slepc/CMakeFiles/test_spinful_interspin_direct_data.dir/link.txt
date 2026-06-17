@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_spinful_interspin_direct_data.dir/link.d CMakeFiles/test_spinful_interspin_direct_data.dir/tests/test_spinful_interspin_direct_data.cpp.o -o test_spinful_interspin_direct_data  libed_basis.a

@@ -1,0 +1,87 @@
+Exact spin-up QWZ supercell sanity scan.
+Rows report bandwidth W, isolation gap Delta, and Delta/W for low bands.
+
+W decreases with increasing V0: True
+W decreases with increasing aM at V0=0.8: True
+W decreases with increasing aM at V0=1.2: True
+V0=0 folded bands are dispersive: True
+Machine-flat bands only in large-aM, large-V0 regime: False
+
+[v0_at_aM20]
+m=-1 aM=20 V0=0 band=0 W=1.429927e-02 Delta=-4.948726e-03 Delta/W=-3.460823e-01
+m=-1 aM=20 V0=0 band=1 W=2.345784e-02 Delta=-1.632543e-02 Delta/W=-6.959477e-01
+m=-1 aM=20 V0=0 band=2 W=2.338774e-02 Delta=-2.120605e-02 Delta/W=-9.067168e-01
+m=-1 aM=20 V0=0 band=3 W=2.473556e-02 Delta=-2.120605e-02 Delta/W=-8.573106e-01
+m=-1 aM=20 V0=0.1 band=0 W=2.282132e-06 Delta=1.039944e-01 Delta/W=4.556898e+04
+m=-1 aM=20 V0=0.1 band=1 W=4.626870e-05 Delta=8.902549e-04 Delta/W=1.924097e+01
+m=-1 aM=20 V0=0.1 band=2 W=4.664442e-05 Delta=8.902549e-04 Delta/W=1.908599e+01
+m=-1 aM=20 V0=0.1 band=3 W=8.328715e-04 Delta=3.110800e-04 Delta/W=3.735030e-01
+m=-1 aM=20 V0=0.2 band=0 W=1.396445e-08 Delta=1.498005e-01 Delta/W=1.072727e+07
+m=-1 aM=20 V0=0.2 band=1 W=3.970895e-07 Delta=1.972472e-03 Delta/W=4.967323e+03
+m=-1 aM=20 V0=0.2 band=2 W=4.020456e-07 Delta=1.972472e-03 Delta/W=4.906090e+03
+m=-1 aM=20 V0=0.2 band=3 W=1.068598e-05 Delta=2.138945e-03 Delta/W=2.001636e+02
+m=-1 aM=20 V0=0.4 band=0 W=1.053202e-11 Delta=2.130175e-01 Delta/W=2.022570e+10
+m=-1 aM=20 V0=0.4 band=1 W=3.805809e-10 Delta=4.072533e-03 Delta/W=1.070083e+07
+m=-1 aM=20 V0=0.4 band=2 W=3.877467e-10 Delta=4.072533e-03 Delta/W=1.050308e+07
+m=-1 aM=20 V0=0.4 band=3 W=1.333248e-08 Delta=3.057737e-03 Delta/W=2.293450e+05
+m=-1 aM=20 V0=0.8 band=0 W=2.664535e-15 Delta=2.995334e-01 Delta/W=1.124149e+14
+m=-1 aM=20 V0=0.8 band=1 W=2.486900e-14 Delta=8.280380e-03 Delta/W=3.329599e+11
+m=-1 aM=20 V0=0.8 band=2 W=2.664535e-14 Delta=8.280380e-03 Delta/W=3.107626e+11
+m=-1 aM=20 V0=0.8 band=3 W=9.414691e-13 Delta=2.659742e-03 Delta/W=2.825097e+09
+m=-1 aM=20 V0=1.2 band=0 W=3.552714e-15 Delta=3.635930e-01 Delta/W=1.023423e+14
+m=-1 aM=20 V0=1.2 band=1 W=3.552714e-15 Delta=1.245460e-02 Delta/W=3.505657e+12
+m=-1 aM=20 V0=1.2 band=2 W=3.552714e-15 Delta=1.245460e-02 Delta/W=3.505657e+12
+m=-1 aM=20 V0=1.2 band=3 W=3.552714e-15 Delta=2.268598e-03 Delta/W=6.385536e+11
+
+[aM_at_V0p8]
+m=-1 aM= 6 V0=0.8 band=0 W=1.445350e-04 Delta=8.664780e-01 Delta/W=5.994936e+03
+m=-1 aM= 6 V0=0.8 band=1 W=1.762909e-03 Delta=1.261154e-01 Delta/W=7.153822e+01
+m=-1 aM= 6 V0=0.8 band=2 W=2.491921e-03 Delta=1.261154e-01 Delta/W=5.060970e+01
+m=-1 aM= 6 V0=0.8 band=3 W=6.515420e-03 Delta=9.755559e-02 Delta/W=1.497303e+01
+m=-1 aM= 8 V0=0.8 band=0 W=3.535038e-06 Delta=6.693791e-01 Delta/W=1.893556e+05
+m=-1 aM= 8 V0=0.8 band=1 W=5.213577e-05 Delta=5.540601e-02 Delta/W=1.062725e+03
+m=-1 aM= 8 V0=0.8 band=2 W=5.915914e-05 Delta=5.540601e-02 Delta/W=9.365586e+02
+m=-1 aM= 8 V0=0.8 band=3 W=3.143283e-04 Delta=7.367478e-02 Delta/W=2.343880e+02
+m=-1 aM=10 V0=0.8 band=0 W=8.218593e-08 Delta=5.517874e-01 Delta/W=6.713892e+06
+m=-1 aM=10 V0=0.8 band=1 W=1.500442e-06 Delta=3.235078e-02 Delta/W=2.156083e+04
+m=-1 aM=10 V0=0.8 band=2 W=1.600460e-06 Delta=3.235078e-02 Delta/W=2.021343e+04
+m=-1 aM=10 V0=0.8 band=3 W=1.715612e-05 Delta=4.107191e-02 Delta/W=2.394010e+03
+m=-1 aM=12 V0=0.8 band=0 W=1.903580e-09 Delta=4.717771e-01 Delta/W=2.478368e+08
+m=-1 aM=12 V0=0.8 band=1 W=4.269164e-08 Delta=2.217316e-02 Delta/W=5.193795e+05
+m=-1 aM=12 V0=0.8 band=2 W=4.470081e-08 Delta=2.217316e-02 Delta/W=4.960349e+05
+m=-1 aM=12 V0=0.8 band=3 W=7.766308e-07 Delta=1.821964e-02 Delta/W=2.345985e+04
+m=-1 aM=16 V0=0.8 band=0 W=1.044498e-12 Delta=3.665468e-01 Delta/W=3.509311e+11
+m=-1 aM=16 V0=0.8 band=1 W=3.285905e-11 Delta=1.272001e-02 Delta/W=3.871084e+08
+m=-1 aM=16 V0=0.8 band=2 W=3.400302e-11 Delta=1.272001e-02 Delta/W=3.740848e+08
+m=-1 aM=16 V0=0.8 band=3 W=9.729071e-10 Delta=5.174899e-03 Delta/W=5.319006e+06
+m=-1 aM=20 V0=0.8 band=0 W=2.664535e-15 Delta=2.995334e-01 Delta/W=1.124149e+14
+m=-1 aM=20 V0=0.8 band=1 W=2.486900e-14 Delta=8.280380e-03 Delta/W=3.329599e+11
+m=-1 aM=20 V0=0.8 band=2 W=2.664535e-14 Delta=8.280380e-03 Delta/W=3.107626e+11
+m=-1 aM=20 V0=0.8 band=3 W=9.414691e-13 Delta=2.659742e-03 Delta/W=2.825097e+09
+
+[aM_at_V1p2]
+m=-1 aM= 6 V0=1.2 band=0 W=1.532508e-05 Delta=1.084461e+00 Delta/W=7.076381e+04
+m=-1 aM= 6 V0=1.2 band=1 W=2.242797e-04 Delta=2.715632e-01 Delta/W=1.210824e+03
+m=-1 aM= 6 V0=1.2 band=2 W=4.968559e-04 Delta=2.715632e-01 Delta/W=5.465632e+02
+m=-1 aM= 6 V0=1.2 band=3 W=1.046283e-03 Delta=1.088890e-01 Delta/W=1.040722e+02
+m=-1 aM= 8 V0=1.2 band=0 W=1.996883e-07 Delta=8.237080e-01 Delta/W=4.124968e+06
+m=-1 aM= 8 V0=1.2 band=1 W=3.335840e-06 Delta=1.059894e-01 Delta/W=3.177292e+04
+m=-1 aM= 8 V0=1.2 band=2 W=4.501944e-06 Delta=1.059894e-01 Delta/W=2.354303e+04
+m=-1 aM= 8 V0=1.2 band=3 W=1.531444e-05 Delta=9.899968e-02 Delta/W=6.464466e+03
+m=-1 aM=10 V0=1.2 band=0 W=2.371342e-09 Delta=6.708297e-01 Delta/W=2.828903e+08
+m=-1 aM=10 V0=1.2 band=1 W=4.567624e-08 Delta=5.468197e-02 Delta/W=1.197165e+06
+m=-1 aM=10 V0=1.2 band=2 W=5.201345e-08 Delta=5.468197e-02 Delta/W=1.051304e+06
+m=-1 aM=10 V0=1.2 band=3 W=3.321382e-07 Delta=7.397320e-02 Delta/W=2.227181e+05
+m=-1 aM=12 V0=1.2 band=0 W=2.728218e-11 Delta=5.709129e-01 Delta/W=2.092622e+10
+m=-1 aM=12 V0=1.2 band=1 W=6.212479e-10 Delta=3.480972e-02 Delta/W=5.603194e+07
+m=-1 aM=12 V0=1.2 band=2 W=6.681358e-10 Delta=3.480972e-02 Delta/W=5.209978e+07
+m=-1 aM=12 V0=1.2 band=3 W=7.943443e-09 Delta=4.511101e-02 Delta/W=5.679025e+06
+m=-1 aM=16 V0=1.2 band=0 W=7.105427e-15 Delta=4.438252e-01 Delta/W=6.246284e+13
+m=-1 aM=16 V0=1.2 band=1 W=1.119105e-13 Delta=1.918008e-02 Delta/W=1.713877e+11
+m=-1 aM=16 V0=1.2 band=2 W=1.172396e-13 Delta=1.918008e-02 Delta/W=1.635973e+11
+m=-1 aM=16 V0=1.2 band=3 W=3.048228e-12 Delta=8.853405e-03 Delta/W=2.904443e+09
+m=-1 aM=20 V0=1.2 band=0 W=3.552714e-15 Delta=3.635930e-01 Delta/W=1.023423e+14
+m=-1 aM=20 V0=1.2 band=1 W=3.552714e-15 Delta=1.245460e-02 Delta/W=3.505657e+12
+m=-1 aM=20 V0=1.2 band=2 W=3.552714e-15 Delta=1.245460e-02 Delta/W=3.505657e+12
+m=-1 aM=20 V0=1.2 band=3 W=3.552714e-15 Delta=2.268598e-03 Delta/W=6.385536e+11
+

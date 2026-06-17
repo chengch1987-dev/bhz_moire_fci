@@ -1,0 +1,80 @@
+Exact spin-up QWZ local Chern geometry search.
+
+isolated C=+/-1 screened candidates: 3844
+geometry-evaluated candidates: 282
+baseline score_geometry_first: 1.779434e+00
+best score_geometry_first: 1.961880e+00
+improves over baseline: True
+
+[top 20 by Delta/W]
+C mm0p75_aM9_V00p9_band30 C=-1 Delta/W=2.665412e+01 relOmega=2.538745e+00 meanTnorm=3.809036e-01 strict=1.541354e+00 geom_first=5.225795e-01
+C mm0p7_aM10_V00p95_band38 C=+1 Delta/W=9.891517e+00 relOmega=5.634000e-01 meanTnorm=5.163044e-01 strict=2.668925e+00 geom_first=1.442192e+00
+B mm1p1_aM8_V00p8_band44 C=-1 Delta/W=9.364428e+00 relOmega=5.525314e-01 meanTnorm=3.307832e-01 strict=2.919397e+00 geom_first=1.587976e+00
+A mm1p1_aM8_V00p8_band83 C=+1 Delta/W=9.364428e+00 relOmega=5.525314e-01 meanTnorm=3.307832e-01 strict=2.919397e+00 geom_first=1.587976e+00
+B mm1_aM8_V00p7_band45 C=+1 Delta/W=6.741014e+00 relOmega=6.616887e-01 meanTnorm=3.333792e-01 strict=1.830932e+00 geom_first=9.365522e-01
+A mm1p3_aM8_V00p85_band83 C=+1 Delta/W=5.768147e+00 relOmega=2.709420e-01 meanTnorm=2.366890e-01 strict=2.887516e+00 geom_first=1.961880e+00
+A mm1p3_aM8_V00p85_band44 C=-1 Delta/W=5.768147e+00 relOmega=2.709420e-01 meanTnorm=2.366890e-01 strict=2.887516e+00 geom_first=1.961880e+00
+B mm0p9_aM9_V00p6_band51 C=+1 Delta/W=5.671549e+00 relOmega=6.416889e-01 meanTnorm=9.005325e-01 strict=1.107247e+00 geom_first=5.723621e-01
+A mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.501823e+00 relOmega=3.118753e-01 meanTnorm=1.726974e-01 strict=2.726061e+00 geom_first=1.779434e+00
+A mm1p4_aM7_V00p7_band73 C=+1 Delta/W=5.148284e+00 relOmega=4.003759e-01 meanTnorm=3.041082e-01 strict=2.013073e+00 geom_first=1.217422e+00
+A mm1p3_aM8_V00p95_band84 C=-1 Delta/W=5.145452e+00 relOmega=3.445451e-01 meanTnorm=2.480797e-01 strict=2.280502e+00 geom_first=1.445025e+00
+A mm1p3_aM8_V00p95_band43 C=+1 Delta/W=5.145452e+00 relOmega=3.445451e-01 meanTnorm=2.480797e-01 strict=2.280502e+00 geom_first=1.445025e+00
+A mm1p25_aM7_V00p8_band53 C=+1 Delta/W=5.001739e+00 relOmega=4.922936e-01 meanTnorm=7.940326e-01 strict=1.251936e+00 geom_first=7.078647e-01
+A mm1p2_aM7_V00p8_band73 C=+1 Delta/W=4.932147e+00 relOmega=3.208849e-01 meanTnorm=1.715114e-01 strict=2.413012e+00 geom_first=1.561942e+00
+A mm1p35_aM8_V00p85_band83 C=+1 Delta/W=4.924824e+00 relOmega=2.881602e-01 meanTnorm=2.442353e-01 strict=2.385330e+00 geom_first=1.592939e+00
+A mm1p35_aM8_V00p85_band44 C=-1 Delta/W=4.924824e+00 relOmega=2.881602e-01 meanTnorm=2.442353e-01 strict=2.385330e+00 geom_first=1.592939e+00
+A mm1p25_aM6_V00p75_band47 C=+1 Delta/W=4.874973e+00 relOmega=3.786060e-01 meanTnorm=4.877689e-01 strict=1.724076e+00 geom_first=1.061179e+00
+A mm1p2_aM6_V00p7_band47 C=+1 Delta/W=4.863551e+00 relOmega=4.980059e-01 meanTnorm=4.607446e-01 strict=1.483721e+00 geom_first=8.357049e-01
+A mm1p35_aM8_V00p95_band43 C=+1 Delta/W=4.858293e+00 relOmega=3.502097e-01 meanTnorm=2.478435e-01 strict=2.135606e+00 geom_first=1.346516e+00
+A mm1p35_aM8_V00p95_band84 C=-1 Delta/W=4.858293e+00 relOmega=3.502097e-01 meanTnorm=2.478435e-01 strict=2.135606e+00 geom_first=1.346516e+00
+
+[top 20 by score_strict]
+B mm1p1_aM8_V00p8_band44 C=-1 Delta/W=9.364428e+00 relOmega=5.525314e-01 meanTnorm=3.307832e-01 strict=2.919397e+00 geom_first=1.587976e+00
+A mm1p1_aM8_V00p8_band83 C=+1 Delta/W=9.364428e+00 relOmega=5.525314e-01 meanTnorm=3.307832e-01 strict=2.919397e+00 geom_first=1.587976e+00
+A mm1p3_aM8_V00p85_band83 C=+1 Delta/W=5.768147e+00 relOmega=2.709420e-01 meanTnorm=2.366890e-01 strict=2.887516e+00 geom_first=1.961880e+00
+A mm1p3_aM8_V00p85_band44 C=-1 Delta/W=5.768147e+00 relOmega=2.709420e-01 meanTnorm=2.366890e-01 strict=2.887516e+00 geom_first=1.961880e+00
+A mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.501823e+00 relOmega=3.118753e-01 meanTnorm=1.726974e-01 strict=2.726061e+00 geom_first=1.779434e+00
+C mm0p7_aM10_V00p95_band38 C=+1 Delta/W=9.891517e+00 relOmega=5.634000e-01 meanTnorm=5.163044e-01 strict=2.668925e+00 geom_first=1.442192e+00
+A mm1p2_aM7_V00p8_band73 C=+1 Delta/W=4.932147e+00 relOmega=3.208849e-01 meanTnorm=1.715114e-01 strict=2.413012e+00 geom_first=1.561942e+00
+A mm1p35_aM8_V00p85_band83 C=+1 Delta/W=4.924824e+00 relOmega=2.881602e-01 meanTnorm=2.442353e-01 strict=2.385330e+00 geom_first=1.592939e+00
+A mm1p35_aM8_V00p85_band44 C=-1 Delta/W=4.924824e+00 relOmega=2.881602e-01 meanTnorm=2.442353e-01 strict=2.385330e+00 geom_first=1.592939e+00
+A mm1p3_aM7_V00p8_band73 C=+1 Delta/W=4.745853e+00 relOmega=3.111140e-01 meanTnorm=1.765150e-01 strict=2.346583e+00 geom_first=1.532827e+00
+A mm1p3_aM7_V00p75_band73 C=+1 Delta/W=4.752202e+00 relOmega=3.146837e-01 meanTnorm=2.006240e-01 strict=2.290052e+00 geom_first=1.490904e+00
+A mm1p3_aM8_V00p95_band84 C=-1 Delta/W=5.145452e+00 relOmega=3.445451e-01 meanTnorm=2.480797e-01 strict=2.280502e+00 geom_first=1.445025e+00
+A mm1p3_aM8_V00p95_band43 C=+1 Delta/W=5.145452e+00 relOmega=3.445451e-01 meanTnorm=2.480797e-01 strict=2.280502e+00 geom_first=1.445025e+00
+A mm1p35_aM7_V00p75_band73 C=+1 Delta/W=4.714245e+00 relOmega=3.312043e-01 meanTnorm=2.163305e-01 strict=2.187112e+00 geom_first=1.402442e+00
+A mm1p25_aM7_V00p85_band73 C=+1 Delta/W=4.444956e+00 relOmega=3.180048e-01 meanTnorm=1.721075e-01 strict=2.183062e+00 geom_first=1.416865e+00
+A mm1p3_aM7_V00p85_band73 C=+1 Delta/W=4.333601e+00 relOmega=3.124662e-01 meanTnorm=1.685886e-01 strict=2.152837e+00 geom_first=1.404484e+00
+A mm1p2_aM7_V00p85_band73 C=+1 Delta/W=4.498542e+00 relOmega=3.328478e-01 meanTnorm=1.786067e-01 strict=2.148532e+00 geom_first=1.375662e+00
+A mm1p35_aM8_V00p95_band43 C=+1 Delta/W=4.858293e+00 relOmega=3.502097e-01 meanTnorm=2.478435e-01 strict=2.135606e+00 geom_first=1.346516e+00
+A mm1p35_aM8_V00p95_band84 C=-1 Delta/W=4.858293e+00 relOmega=3.502097e-01 meanTnorm=2.478435e-01 strict=2.135606e+00 geom_first=1.346516e+00
+A mm1p25_aM7_V00p75_band73 C=+1 Delta/W=4.134541e+00 relOmega=3.109025e-01 meanTnorm=1.900761e-01 strict=2.021677e+00 geom_first=1.320856e+00
+
+[top 20 by score_geometry_first]
+A mm1p3_aM8_V00p85_band83 C=+1 Delta/W=5.768147e+00 relOmega=2.709420e-01 meanTnorm=2.366890e-01 strict=2.887516e+00 geom_first=1.961880e+00
+A mm1p3_aM8_V00p85_band44 C=-1 Delta/W=5.768147e+00 relOmega=2.709420e-01 meanTnorm=2.366890e-01 strict=2.887516e+00 geom_first=1.961880e+00
+A mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.501823e+00 relOmega=3.118753e-01 meanTnorm=1.726974e-01 strict=2.726061e+00 geom_first=1.779434e+00
+A mm1p35_aM8_V00p85_band83 C=+1 Delta/W=4.924824e+00 relOmega=2.881602e-01 meanTnorm=2.442353e-01 strict=2.385330e+00 geom_first=1.592939e+00
+A mm1p35_aM8_V00p85_band44 C=-1 Delta/W=4.924824e+00 relOmega=2.881602e-01 meanTnorm=2.442353e-01 strict=2.385330e+00 geom_first=1.592939e+00
+B mm1p1_aM8_V00p8_band44 C=-1 Delta/W=9.364428e+00 relOmega=5.525314e-01 meanTnorm=3.307832e-01 strict=2.919397e+00 geom_first=1.587976e+00
+A mm1p1_aM8_V00p8_band83 C=+1 Delta/W=9.364428e+00 relOmega=5.525314e-01 meanTnorm=3.307832e-01 strict=2.919397e+00 geom_first=1.587976e+00
+A mm1p2_aM7_V00p8_band73 C=+1 Delta/W=4.932147e+00 relOmega=3.208849e-01 meanTnorm=1.715114e-01 strict=2.413012e+00 geom_first=1.561942e+00
+A mm1p3_aM7_V00p8_band73 C=+1 Delta/W=4.745853e+00 relOmega=3.111140e-01 meanTnorm=1.765150e-01 strict=2.346583e+00 geom_first=1.532827e+00
+A mm1p3_aM7_V00p75_band73 C=+1 Delta/W=4.752202e+00 relOmega=3.146837e-01 meanTnorm=2.006240e-01 strict=2.290052e+00 geom_first=1.490904e+00
+A mm1p3_aM8_V00p95_band84 C=-1 Delta/W=5.145452e+00 relOmega=3.445451e-01 meanTnorm=2.480797e-01 strict=2.280502e+00 geom_first=1.445025e+00
+A mm1p3_aM8_V00p95_band43 C=+1 Delta/W=5.145452e+00 relOmega=3.445451e-01 meanTnorm=2.480797e-01 strict=2.280502e+00 geom_first=1.445025e+00
+C mm0p7_aM10_V00p95_band38 C=+1 Delta/W=9.891517e+00 relOmega=5.634000e-01 meanTnorm=5.163044e-01 strict=2.668925e+00 geom_first=1.442192e+00
+A mm1p25_aM7_V00p85_band73 C=+1 Delta/W=4.444956e+00 relOmega=3.180048e-01 meanTnorm=1.721075e-01 strict=2.183062e+00 geom_first=1.416865e+00
+A mm1p3_aM7_V00p85_band73 C=+1 Delta/W=4.333601e+00 relOmega=3.124662e-01 meanTnorm=1.685886e-01 strict=2.152837e+00 geom_first=1.404484e+00
+A mm1p35_aM7_V00p75_band73 C=+1 Delta/W=4.714245e+00 relOmega=3.312043e-01 meanTnorm=2.163305e-01 strict=2.187112e+00 geom_first=1.402442e+00
+A mm1p2_aM7_V00p85_band73 C=+1 Delta/W=4.498542e+00 relOmega=3.328478e-01 meanTnorm=1.786067e-01 strict=2.148532e+00 geom_first=1.375662e+00
+A mm1p35_aM8_V00p95_band43 C=+1 Delta/W=4.858293e+00 relOmega=3.502097e-01 meanTnorm=2.478435e-01 strict=2.135606e+00 geom_first=1.346516e+00
+A mm1p35_aM8_V00p95_band84 C=-1 Delta/W=4.858293e+00 relOmega=3.502097e-01 meanTnorm=2.478435e-01 strict=2.135606e+00 geom_first=1.346516e+00
+A mm1p25_aM7_V00p75_band73 C=+1 Delta/W=4.134541e+00 relOmega=3.109025e-01 meanTnorm=1.900761e-01 strict=2.021677e+00 geom_first=1.320856e+00
+
+candidates satisfying Delta/W>5, relOmega<0.5, meanTnorm<0.25: 5
+A mm1p3_aM8_V00p85_band83 C=+1 Delta/W=5.768147e+00 relOmega=2.709420e-01 meanTnorm=2.366890e-01 strict=2.887516e+00 geom_first=1.961880e+00
+A mm1p3_aM8_V00p85_band44 C=-1 Delta/W=5.768147e+00 relOmega=2.709420e-01 meanTnorm=2.366890e-01 strict=2.887516e+00 geom_first=1.961880e+00
+A mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.501823e+00 relOmega=3.118753e-01 meanTnorm=1.726974e-01 strict=2.726061e+00 geom_first=1.779434e+00
+A mm1p3_aM8_V00p95_band84 C=-1 Delta/W=5.145452e+00 relOmega=3.445451e-01 meanTnorm=2.480797e-01 strict=2.280502e+00 geom_first=1.445025e+00
+A mm1p3_aM8_V00p95_band43 C=+1 Delta/W=5.145452e+00 relOmega=3.445451e-01 meanTnorm=2.480797e-01 strict=2.280502e+00 geom_first=1.445025e+00

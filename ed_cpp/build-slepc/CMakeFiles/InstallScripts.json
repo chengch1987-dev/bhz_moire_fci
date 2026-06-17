@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

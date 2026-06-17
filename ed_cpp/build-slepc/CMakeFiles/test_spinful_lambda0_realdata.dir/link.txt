@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_spinful_lambda0_realdata.dir/link.d CMakeFiles/test_spinful_lambda0_realdata.dir/tests/test_spinful_lambda0_realdata.cpp.o -o test_spinful_lambda0_realdata  libed_basis.a

@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\title{QWZ/BHZ Superlattice Project Summary}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Executive Summary}
+
+The project is best framed as a toy-model study of
+superlattice-engineered lattice QWZ/BHZ fractional topology. The completed
+spinless lattice-QWZ superlattice benchmark is strong: it has an isolated
+$C=+1$ miniband, robust finite-size projected-ED diagnostics at $\nu=1/3$,
+and a physical-overlap-corrected non-Abelian many-body Chern number equal to
+one within numerical precision.
+
+The continuum BHZ implementation is useful as a benchmark/reference, with a
+one-spin-block plane-wave solver, topology and geometry diagnostics, and
+square/triangular moire potentials. It is not currently the main novelty
+direction. The next main physics direction is the spinful lattice-BHZ /
+FTI-like extension.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/summary/qwz_bhz_project_summary_sheet.png}
+\caption{Composite project summary sheet made from existing PNG figures.}
+\end{figure}
+
+\section{Completed Spinless Lattice-QWZ Superlattice FCI Result}
+
+The spinless lattice-QWZ model is
+\[
+h_{\rm QWZ}(k)=\sin(k_x)\sigma_x+\sin(k_y)\sigma_y+
+(m+\cos(k_x)+\cos(k_y))\sigma_z .
+\]
+The toy superlattice adds a scalar periodic potential. The final active
+miniband candidate is
+\[
+m=-1.3,\quad a_M=8,\quad V_0=0.85,\quad {\rm band}=83,\quad C=+1.
+\]
+
+The ED system is $N_1\times N_2=3\times 6$, $N_e=6$, $\nu=1/3$, with a flat
+band and Gaussian projected interaction $\alpha=10$.
+
+\begin{verbatim}
+C_MB = 0.9999999999999999
+min_abs_link_det = 0.85206581441904095
+max_abs_plaquette_phase = 0.25206930824107476
+min gap_after_three = 0.015025873596887784
+max ground_manifold_width = 0.0025534420548865011
+min gap_ratio = 5.8847186595351033
+manifold isolated over twist torus = true
+\end{verbatim}
+
+The coefficient-basis Chern number was approximately zero, so the physical
+orbital-overlap correction is essential.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/single_particle/new_best_candidate_card_mm1p3_aM8_V00p85_band83.png}
+\caption{Final QWZ superlattice single-particle candidate card.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\linewidth]{../figures/ed/scan_qwz_projected/best_3x6_3x6_Ne6_flat_gaussian_alpha10_g1.png}
+\caption{Best $3\times 6$, $N_e=6$ projected-ED spectrum.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\linewidth]{../figures/ed/manybody_chern_qwz_projected_3x6_flat_gaussian_alpha10/chern_Ntheta5_physical_plaquette_phase.png}
+\includegraphics[width=0.48\linewidth]{../figures/ed/manybody_chern_qwz_projected_3x6_flat_gaussian_alpha10/chern_Ntheta5_physical_link_det_hist.png}
+\caption{Physical many-body Chern plaquette phases and link determinant histogram.}
+\end{figure}
+
+\section{Standard-QWZ Control}
+
+The ordinary QWZ control has $|C|=1$, but much weaker FCI diagnostics:
+\begin{verbatim}
+best standard-QWZ 3x6 gap ratio = 3.6030799812799024
+theta1 flux minimum gap ratio = 0.16439356833274757
+matched alpha=10 qscale=8 control gap ratio = 2.9171199671616748
+\end{verbatim}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Diagnostic & Superlattice QWZ & Ordinary QWZ \\
+\midrule
+zero-flux gap ratio & 40.7 & 3.60 \\
+theta1 minimum gap ratio & 5.74 & 0.164 \\
+theta2 minimum gap ratio & 40.48 & 3.11 \\
+physical many-body Chern & 1 & not established / not robust \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The superlattice miniband is not merely a generic QWZ Chern band; the scalar
+superlattice substantially improves the finite-size projected-ED diagnostics.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\linewidth]{../figures/ed/control_standard_qwz/flux_best_theta1/flux_gap_ratio.png}
+\caption{Existing standard-QWZ control figure: best theta1 flux gap ratio.}
+\end{figure}
+
+\section{Continuum BHZ Benchmark Status}
+
+The Miao/Rashidi/Dai square Cd3As2 setup produced isolated $|C|=1$ minibands,
+but the best refined direct-gap ratio is only about $0.86$. The
+Tan/Reddy/Fu/Devakul triangular Cd3As2 setup gives a stronger single-particle
+benchmark:
+\[
+a_M=22\,{\rm nm},\quad V_0=8\,{\rm meV},\quad
+C=1,\quad W=0.850316\,{\rm meV},\quad
+\Delta_{\rm direct}=4.8716\,{\rm meV},\quad
+\Delta_{\rm direct}/W=5.72917.
+\]
+This triangular result is useful as a benchmark/reference, not the main
+novelty unless the project goes beyond the related literature.
+
+\section{Why The Next Step Is Spinful Lattice BHZ}
+
+The lattice-BHZ model is two time-reversed QWZ-like blocks with target
+$C_\uparrow=+1$, $C_\downarrow=-1$, and
+$\nu_\uparrow=\nu_\downarrow=1/3$. The decoupled manifold should have
+$3\times 3=9$ states.
+
+The key question is whether the nine-state FTI-like manifold survives
+interspin density-density interaction:
+\[
+V_{\uparrow\uparrow}=V_{\downarrow\downarrow}=V(q),\qquad
+V_{\uparrow\downarrow}=\lambda V(q),\qquad 0\le \lambda \le 1.
+\]
+The physically relevant spin-independent limit is approximately $\lambda=1$.
+The first feasible system is $N_\phi=12$, $N_\uparrow=N_\downarrow=4$, with
+Hilbert size $\binom{12}{4}^2=245025$. A later possible system is
+$N_\phi=15$, $N_\uparrow=N_\downarrow=5$, with Hilbert size about
+$9.0\times 10^6$ before momentum reduction.
+
+\section{Next-Step Checklist}
+
+\begin{enumerate}
+\item Spinful basis and momentum sectors.
+\item First spinful target: $N_\phi=12$, $N_\uparrow=N_\downarrow=4$,
+$\lambda=0$ validation against two independent spinless spectra.
+\item Confirm the expected decoupled $3\times 3=9$ manifold at $N_\phi=12$.
+\item $\lambda$ scan.
+\item Charge and spin flux insertion.
+\item Many-body response and spin Chern diagnostics.
+\item Ordinary spinful BHZ control.
+\end{enumerate}
+
+\section{Figure Manifest}
+
+The figure manifest is
+\href{qwz_bhz_superlattice_project_summary_figure_manifest.md}
+{docs/qwz\_bhz\_superlattice\_project\_summary\_figure\_manifest.md}.
+
+\end{document}

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/run_manybody_chern.dir/link.d CMakeFiles/run_manybody_chern.dir/apps/run_manybody_chern.cpp.o -o run_manybody_chern  libed_basis.a

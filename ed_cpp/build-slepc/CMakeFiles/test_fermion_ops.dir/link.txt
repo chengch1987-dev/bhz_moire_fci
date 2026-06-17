@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_fermion_ops.dir/link.d CMakeFiles/test_fermion_ops.dir/tests/test_fermion_ops.cpp.o -o test_fermion_ops  libed_basis.a

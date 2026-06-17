@@ -1,0 +1,467 @@
+Start testing: Jun 17 20:23 CST
+----------------------------------------------------------
+1/28 Testing: test_orbital
+1/28 Test: test_orbital
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_orbital"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_orbital" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_orbital" end time: Jun 17 20:23 CST
+"test_orbital" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/28 Testing: test_basis
+2/28 Test: test_basis
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_basis"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_basis" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_basis" end time: Jun 17 20:23 CST
+"test_basis" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/28 Testing: test_momentum_sector
+3/28 Test: test_momentum_sector
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_momentum_sector"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_momentum_sector" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_momentum_sector" end time: Jun 17 20:23 CST
+"test_momentum_sector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/28 Testing: test_spinful_basis
+4/28 Test: test_spinful_basis
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_spinful_basis"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_spinful_basis" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_spinful_basis" end time: Jun 17 20:23 CST
+"test_spinful_basis" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/28 Testing: test_spinful_momentum_sector
+5/28 Test: test_spinful_momentum_sector
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_spinful_momentum_sector"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_spinful_momentum_sector" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_spinful_momentum_sector" end time: Jun 17 20:23 CST
+"test_spinful_momentum_sector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/28 Testing: test_spinful_fermion_ops
+6/28 Test: test_spinful_fermion_ops
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_spinful_fermion_ops"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_spinful_fermion_ops" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_spinful_fermion_ops" end time: Jun 17 20:23 CST
+"test_spinful_fermion_ops" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/28 Testing: test_spinful_decoupled_hamiltonian
+7/28 Test: test_spinful_decoupled_hamiltonian
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_spinful_decoupled_hamiltonian"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_spinful_decoupled_hamiltonian" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_spinful_decoupled_hamiltonian" end time: Jun 17 20:23 CST
+"test_spinful_decoupled_hamiltonian" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/28 Testing: test_spinful_interspin_hamiltonian
+8/28 Test: test_spinful_interspin_hamiltonian
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_spinful_interspin_hamiltonian"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_spinful_interspin_hamiltonian" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+spinful_interspin_realdata_system=2x3_Nup2_Ndown2
+spinful_interspin_realdata_loaded_qwz_projected_csv=1
+spinful_interspin_csv_convention=hermitian_projected_density_transfer_from_same_spin_csv
+spinful_dimension_sum=225
+max_sector_dimension=39
+max_interspin_hermiticity_error=0
+max_lambda0_regression_error=0
+max_lambda1_hermiticity_error=2.77556e-17
+max_lambda1_eigen_abs=5.0954
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_spinful_interspin_hamiltonian" end time: Jun 17 20:23 CST
+"test_spinful_interspin_hamiltonian" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/28 Testing: test_spinful_interspin_direct_data
+9/28 Test: test_spinful_interspin_direct_data
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_spinful_interspin_direct_data"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_spinful_interspin_direct_data" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+spinful_interspin_direct_system=2x3_Nup2_Ndown2
+direct_interspin_rows=180
+spinful_dimension_sum=225
+max_sector_dimension=39
+max_direct_hermiticity_error=0
+max_mapped_direct_difference=0.0602553
+max_mapped_minus_half_direct_difference=0
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_spinful_interspin_direct_data" end time: Jun 17 20:23 CST
+"test_spinful_interspin_direct_data" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/28 Testing: test_spinful_lambda0_realdata
+10/28 Test: test_spinful_lambda0_realdata
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_spinful_lambda0_realdata"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_spinful_lambda0_realdata" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+spinful_lambda0_realdata_system=2x3_Nup2_Ndown2
+spinful_lambda0_realdata_loaded_qwz_projected_csv=1
+spinful_lambda0_python_reference_spectra_available=0
+spinful_dimension_sum=225
+max_sector_dimension=39
+max_hermiticity_error=2.77556e-17
+max_product_spectrum_error=3.01981e-14
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_spinful_lambda0_realdata" end time: Jun 17 20:23 CST
+"test_spinful_lambda0_realdata" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/28 Testing: test_spinful_lambda_small
+11/28 Test: test_spinful_lambda_small
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_spinful_lambda_small"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_spinful_lambda_small" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_spinful_lambda_small" end time: Jun 17 20:23 CST
+"test_spinful_lambda_small" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/28 Testing: test_fermion_ops
+12/28 Test: test_fermion_ops
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_fermion_ops"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_fermion_ops" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_fermion_ops" end time: Jun 17 20:23 CST
+"test_fermion_ops" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/28 Testing: test_sparse_matrix_builder
+13/28 Test: test_sparse_matrix_builder
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_sparse_matrix_builder"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_sparse_matrix_builder" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_sparse_matrix_builder" end time: Jun 17 20:23 CST
+"test_sparse_matrix_builder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/28 Testing: test_sector_hamiltonian_builder
+14/28 Test: test_sector_hamiltonian_builder
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_sector_hamiltonian_builder"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_sector_hamiltonian_builder" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_sector_hamiltonian_builder" end time: Jun 17 20:23 CST
+"test_sector_hamiltonian_builder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/28 Testing: test_dense_diagonalization
+15/28 Test: test_dense_diagonalization
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_dense_diagonalization"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_dense_diagonalization" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_dense_diagonalization" end time: Jun 17 20:23 CST
+"test_dense_diagonalization" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/28 Testing: test_noninteracting_qwz_dispersion
+16/28 Test: test_noninteracting_qwz_dispersion
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_noninteracting_qwz_dispersion"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_noninteracting_qwz_dispersion" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+max_ed_direct_mismatch=0
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"test_noninteracting_qwz_dispersion" end time: Jun 17 20:23 CST
+"test_noninteracting_qwz_dispersion" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/28 Testing: test_hamiltonian_term_input
+17/28 Test: test_hamiltonian_term_input
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_hamiltonian_term_input"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_hamiltonian_term_input" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_hamiltonian_term_input" end time: Jun 17 20:23 CST
+"test_hamiltonian_term_input" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/28 Testing: test_imported_qwz_projected_interaction
+18/28 Test: test_imported_qwz_projected_interaction
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_imported_qwz_projected_interaction"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_imported_qwz_projected_interaction" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+max_many_body_hermiticity_error=2.32742e-17
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_imported_qwz_projected_interaction" end time: Jun 17 20:23 CST
+"test_imported_qwz_projected_interaction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/28 Testing: test_dense_spectrum_runner_helpers
+19/28 Test: test_dense_spectrum_runner_helpers
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_dense_spectrum_runner_helpers"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_dense_spectrum_runner_helpers" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_dense_spectrum_runner_helpers" end time: Jun 17 20:23 CST
+"test_dense_spectrum_runner_helpers" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/28 Testing: test_manybody_chern_helpers
+20/28 Test: test_manybody_chern_helpers
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_manybody_chern_helpers"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_manybody_chern_helpers" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_manybody_chern_helpers" end time: Jun 17 20:23 CST
+"test_manybody_chern_helpers" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/28 Testing: test_twist_orbital_overlap_input
+21/28 Test: test_twist_orbital_overlap_input
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_twist_orbital_overlap_input"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_twist_orbital_overlap_input" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_twist_orbital_overlap_input" end time: Jun 17 20:23 CST
+"test_twist_orbital_overlap_input" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/28 Testing: test_physical_manybody_overlap
+22/28 Test: test_physical_manybody_overlap
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_physical_manybody_overlap"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_physical_manybody_overlap" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_physical_manybody_overlap" end time: Jun 17 20:23 CST
+"test_physical_manybody_overlap" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/28 Testing: test_density_operator_input
+23/28 Test: test_density_operator_input
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_density_operator_input"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_density_operator_input" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_density_operator_input" end time: Jun 17 20:23 CST
+"test_density_operator_input" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/28 Testing: test_operator_apply
+24/28 Test: test_operator_apply
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_operator_apply"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_operator_apply" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_operator_apply" end time: Jun 17 20:23 CST
+"test_operator_apply" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/28 Testing: test_structure_factor
+25/28 Test: test_structure_factor
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_structure_factor"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_structure_factor" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_structure_factor" end time: Jun 17 20:23 CST
+"test_structure_factor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/28 Testing: test_sparse_diagonalization
+26/28 Test: test_sparse_diagonalization
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_sparse_diagonalization"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_sparse_diagonalization" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_sparse_diagonalization" end time: Jun 17 20:23 CST
+"test_sparse_diagonalization" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/28 Testing: test_slepc_smoke
+27/28 Test: test_slepc_smoke
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_slepc_smoke"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_slepc_smoke" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+sizeof(PetscInt)=8
+sizeof(PetscScalar)=16
+slepc_smoke_eigenvalue_0=0.38196601125010521
+slepc_smoke_eigenvalue_1=2.6180339887498949
+slepc_smoke_max_eigenvalue_error=1.1102230246251565e-16
+slepc_smoke_max_residual_error=2.0099599460949558e-16
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"test_slepc_smoke" end time: Jun 17 20:23 CST
+"test_slepc_smoke" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/28 Testing: test_slepc_ed_matrix_adapter
+28/28 Test: test_slepc_ed_matrix_adapter
+Command: "/home/cc/work/bhz_moire_fci/ed_cpp/build-slepc/test_slepc_ed_matrix_adapter"
+Directory: /home/cc/work/bhz_moire_fci/ed_cpp/build-slepc
+"test_slepc_ed_matrix_adapter" start time: Jun 17 20:23 CST
+Output:
+----------------------------------------------------------
+known_matrix_nev=2
+known_matrix_max_eigenvalue_error=1.11022e-16
+known_matrix_max_residual=2.00996e-16
+ed_sector_N1=2
+ed_sector_N2=3
+ed_sector_Ne=2
+ed_sector_K1=1
+ed_sector_K2=2
+ed_sector_dimension=3
+ed_sector_nev=3
+ed_sector_hermiticity_error=0
+ed_sector_max_eigenvalue_error=1.11022e-16
+ed_sector_max_residual=2.1584e-16
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"test_slepc_ed_matrix_adapter" end time: Jun 17 20:23 CST
+"test_slepc_ed_matrix_adapter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Jun 17 20:23 CST

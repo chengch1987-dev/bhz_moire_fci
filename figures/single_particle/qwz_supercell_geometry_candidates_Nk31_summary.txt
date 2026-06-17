@@ -1,0 +1,14 @@
+Exact spin-up QWZ supercell geometry diagnostics.
+Berry curvature uses sewn FHS plaquette phases divided by reduced-BZ plaquette area.
+Quantum metric uses gauge-invariant projector-distance finite differences with sewn boundaries.
+
+mm1_aM10_V00p4_band33: C=-1.000000000000, W=5.925373e-03, Delta=1.785405e-02, Delta/W=3.013152e+00, berry_rel_std=6.951754e-01, mean_Tr_g=2.652698e+01, mean_T=1.061149e+01, max_T=2.103960e+01, quality=moderate
+mm1_aM8_V00p8_band22: C=+1.000000000000, W=5.992884e-03, Delta=1.390639e-02, Delta/W=2.320483e+00, berry_rel_std=4.138495e-01, mean_Tr_g=1.237241e+01, mean_T=2.186495e+00, max_T=3.184919e+00, quality=good
+mm1p5_aM6_V00p8_band24: C=-1.000000000000, W=5.108730e-02, Delta=7.257103e-02, Delta/W=1.420530e+00, berry_rel_std=4.858719e-01, mean_Tr_g=8.697638e+00, mean_T=2.968060e+00, max_T=3.779702e+00, quality=moderate
+mm0p5_aM6_V00p4_band7: C=-1.000000000000, W=1.175577e-02, Delta=1.488240e-02, Delta/W=1.265966e+00, berry_rel_std=1.108746e+00, mean_Tr_g=1.227062e+01, mean_T=6.537813e+00, max_T=2.393499e+01, quality=moderate
+mm1p5_aM10_V00p8_band31: C=-1.000000000000, W=4.050063e-03, Delta=5.001821e-03, Delta/W=1.234998e+00, berry_rel_std=8.489108e-01, mean_Tr_g=2.597673e+01, mean_T=9.873098e+00, max_T=2.055459e+01, quality=moderate
+mm1_aM6_V00p4_band24: C=-1.000000000000, W=3.104730e-02, Delta=3.351080e-02, Delta/W=1.079346e+00, berry_rel_std=9.834998e-01, mean_Tr_g=1.351459e+01, mean_T=7.776246e+00, max_T=1.235357e+01, quality=moderate
+mm1p5_aM12_V00p8_band36: C=+1.000000000000, W=1.958229e-03, Delta=2.106767e-03, Delta/W=1.075853e+00, berry_rel_std=8.922330e-01, mean_Tr_g=3.449518e+01, mean_T=1.157687e+01, max_T=2.281797e+01, quality=moderate
+mm1_aM8_V00p8_band13: C=+1.000000000000, W=1.086969e-03, Delta=1.063004e-03, Delta/W=9.779530e-01, berry_rel_std=1.820118e+00, mean_Tr_g=1.629032e+01, mean_T=4.841509e+00, max_T=1.319203e+01, quality=moderate
+mm1_aM10_V00p8_band22: C=+1.000000000000, W=6.889416e-03, Delta=7.230750e-03, Delta/W=1.049545e+00, berry_rel_std=1.085109e+00, mean_Tr_g=3.523274e+01, mean_T=1.931725e+01, max_T=5.371844e+01, quality=moderate
+mm1_aM10_V00p8_band23: C=-1.000000000000, W=7.092892e-03, Delta=7.230750e-03, Delta/W=1.019436e+00, berry_rel_std=1.105054e+00, mean_Tr_g=3.521787e+01, mean_T=1.915938e+01, max_T=3.629206e+01, quality=moderate

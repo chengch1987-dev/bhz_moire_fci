@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_sector_hamiltonian_builder.dir/link.d CMakeFiles/test_sector_hamiltonian_builder.dir/tests/test_sector_hamiltonian_builder.cpp.o -o test_sector_hamiltonian_builder  libed_basis.a

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_sparse_matrix_builder.dir/link.d CMakeFiles/test_sparse_matrix_builder.dir/tests/test_sparse_matrix_builder.cpp.o -o test_sparse_matrix_builder  libed_basis.a

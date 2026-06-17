@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_imported_qwz_projected_interaction.dir/link.d CMakeFiles/test_imported_qwz_projected_interaction.dir/tests/test_imported_qwz_projected_interaction.cpp.o -o test_imported_qwz_projected_interaction  libed_basis.a

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libed_slepc_solver.a CMakeFiles/ed_slepc_solver.dir/src/SlepcSolver.cpp.o
+/usr/bin/ranlib libed_slepc_solver.a

@@ -1,0 +1,15 @@
+# model=standard_qwz_projected_oneband
+# m=-1
+# band=lower
+# theta1=0
+# theta2=2.0943951023931953
+# phi1=0
+# phi2=0.33333333333333331
+# N1=3
+# N2=6
+# Ne=6
+# q_length_scale=8
+# index_convention=idx=k1+N1*k2
+# momentum_convention=kx=2*pi*(k1+theta1/(2*pi))/N1,ky=2*pi*(k2+theta2/(2*pi))/N2
+# convention=amp*d_a^dagger*d_b
+a,b,re,im

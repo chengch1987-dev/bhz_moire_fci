@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_dense_diagonalization.dir/link.d CMakeFiles/test_dense_diagonalization.dir/tests/test_dense_diagonalization.cpp.o -o test_dense_diagonalization  libed_basis.a

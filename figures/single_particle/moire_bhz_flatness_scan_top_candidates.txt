@@ -1,0 +1,110 @@
+[Top isolated spin-up candidates by Delta/W]
+spin_up   m=-0.5 aM=12 V0=1.2 index= 8 W=5.525808e-05 Delta=2.124730e-01 Delta/W=3.845104e+03 split=1.599e-14
+spin_up   m=-1 aM=20 V0=1.2 index= 0 W=1.338653e-03 Delta=7.774417e-01 Delta/W=5.807641e+02 split=1.066e-14
+spin_up   m=-1 aM=16 V0=1.2 index= 9 W=1.467321e-04 Delta=8.459659e-02 Delta/W=5.765376e+02 split=1.332e-14
+spin_up   m=-1 aM=16 V0=1.2 index=11 W=1.444168e-04 Delta=5.799973e-02 Delta/W=4.016135e+02 split=1.332e-14
+spin_up   m=-1 aM=20 V0=0.8 index= 0 W=1.336834e-03 Delta=5.264037e-01 Delta/W=3.937689e+02 split=9.770e-15
+spin_up   m=-0.5 aM=8 V0=1.2 index= 3 W=1.055441e-03 Delta=3.578952e-01 Delta/W=3.390954e+02 split=1.332e-14
+spin_up   m=-0.5 aM=10 V0=1.2 index= 3 W=1.235749e-03 Delta=3.356137e-01 Delta/W=2.715872e+02 split=1.243e-14
+spin_up   m=-1 aM=16 V0=1.2 index= 0 W=3.298055e-03 Delta=7.206832e-01 Delta/W=2.185176e+02 split=1.332e-14
+spin_up   m=-1.5 aM=20 V0=0.8 index= 1 W=9.888793e-04 Delta=2.070775e-01 Delta/W=2.094063e+02 split=7.550e-15
+spin_up   m=-1 aM=20 V0=0.4 index= 0 W=1.368165e-03 Delta=2.639314e-01 Delta/W=1.929090e+02 split=5.773e-15
+spin_up   m=-1 aM=10 V0=1.2 index= 9 W=8.414008e-04 Delta=1.600845e-01 Delta/W=1.902596e+02 split=1.243e-14
+spin_up   m=-1 aM=20 V0=1.2 index= 3 W=1.757101e-03 Delta=3.318885e-01 Delta/W=1.888841e+02 split=1.066e-14
+spin_up   m=-1 aM=16 V0=0.8 index= 8 W=4.392158e-04 Delta=6.852636e-02 Delta/W=1.560198e+02 split=8.882e-15
+spin_up   m=-1 aM=16 V0=0.8 index= 0 W=3.323799e-03 Delta=4.898714e-01 Delta/W=1.473830e+02 split=8.882e-15
+spin_up   m=-1 aM=20 V0=0.8 index= 8 W=5.354319e-04 Delta=7.846700e-02 Delta/W=1.465490e+02 split=9.770e-15
+spin_up   m=-0.5 aM=20 V0=1.2 index= 0 W=5.875390e-03 Delta=8.546845e-01 Delta/W=1.454686e+02 split=1.243e-14
+spin_up   m=-1 aM=10 V0=1.2 index= 4 W=2.971011e-03 Delta=3.834015e-01 Delta/W=1.290475e+02 split=1.243e-14
+spin_up   m=-1 aM=20 V0=1.2 index= 7 W=1.570367e-03 Delta=1.841250e-01 Delta/W=1.172497e+02 split=1.066e-14
+spin_up   m=-1 aM=12 V0=1.2 index= 3 W=3.351372e-03 Delta=3.894052e-01 Delta/W=1.161928e+02 split=1.066e-14
+spin_up   m=-1 aM=20 V0=0.8 index= 3 W=2.025318e-03 Delta=2.279321e-01 Delta/W=1.125414e+02 split=9.770e-15
+
+[Top isolated full-pair candidates by Delta/W]
+full_pair m=-0.5 aM=12 V0=1.2 index= 8 W=5.525808e-05 Delta=2.124730e-01 Delta/W=3.845104e+03 split=1.599e-14
+full_pair m=-1 aM=20 V0=1.2 index= 0 W=1.338653e-03 Delta=7.774417e-01 Delta/W=5.807641e+02 split=1.066e-14
+full_pair m=-1 aM=16 V0=1.2 index= 9 W=1.467321e-04 Delta=8.459659e-02 Delta/W=5.765376e+02 split=1.332e-14
+full_pair m=-1 aM=16 V0=1.2 index=11 W=1.444168e-04 Delta=5.799973e-02 Delta/W=4.016135e+02 split=1.332e-14
+full_pair m=-1 aM=20 V0=0.8 index= 0 W=1.336834e-03 Delta=5.264037e-01 Delta/W=3.937689e+02 split=9.770e-15
+full_pair m=-0.5 aM=8 V0=1.2 index= 3 W=1.055441e-03 Delta=3.578952e-01 Delta/W=3.390954e+02 split=1.332e-14
+full_pair m=-0.5 aM=10 V0=1.2 index= 3 W=1.235749e-03 Delta=3.356137e-01 Delta/W=2.715872e+02 split=1.243e-14
+full_pair m=-1 aM=16 V0=1.2 index= 0 W=3.298055e-03 Delta=7.206832e-01 Delta/W=2.185176e+02 split=1.332e-14
+full_pair m=-1.5 aM=20 V0=0.8 index= 1 W=9.888793e-04 Delta=2.070775e-01 Delta/W=2.094063e+02 split=7.550e-15
+full_pair m=-1 aM=20 V0=0.4 index= 0 W=1.368165e-03 Delta=2.639314e-01 Delta/W=1.929090e+02 split=5.773e-15
+full_pair m=-1 aM=10 V0=1.2 index= 9 W=8.414008e-04 Delta=1.600845e-01 Delta/W=1.902596e+02 split=1.243e-14
+full_pair m=-1 aM=20 V0=1.2 index= 3 W=1.757101e-03 Delta=3.318885e-01 Delta/W=1.888841e+02 split=1.066e-14
+full_pair m=-1 aM=16 V0=0.8 index= 8 W=4.392158e-04 Delta=6.852636e-02 Delta/W=1.560198e+02 split=8.882e-15
+full_pair m=-1 aM=16 V0=0.8 index= 0 W=3.323799e-03 Delta=4.898714e-01 Delta/W=1.473830e+02 split=8.882e-15
+full_pair m=-1 aM=20 V0=0.8 index= 8 W=5.354319e-04 Delta=7.846700e-02 Delta/W=1.465490e+02 split=9.770e-15
+full_pair m=-0.5 aM=20 V0=1.2 index= 0 W=5.875390e-03 Delta=8.546845e-01 Delta/W=1.454686e+02 split=1.243e-14
+full_pair m=-1 aM=10 V0=1.2 index= 4 W=2.971011e-03 Delta=3.834015e-01 Delta/W=1.290475e+02 split=1.243e-14
+full_pair m=-1 aM=20 V0=1.2 index= 7 W=1.570367e-03 Delta=1.841250e-01 Delta/W=1.172497e+02 split=1.066e-14
+full_pair m=-1 aM=12 V0=1.2 index= 3 W=3.351372e-03 Delta=3.894052e-01 Delta/W=1.161928e+02 split=1.066e-14
+full_pair m=-1 aM=20 V0=0.8 index= 3 W=2.025318e-03 Delta=2.279321e-01 Delta/W=1.125414e+02 split=9.770e-15
+
+[Top isolated spin-up candidates by smallest W]
+spin_up   m=-0.5 aM=12 V0=1.2 index= 8 W=5.525808e-05 Delta=2.124730e-01 Delta/W=3.845104e+03 split=1.599e-14
+spin_up   m=-1 aM=16 V0=1.2 index=11 W=1.444168e-04 Delta=5.799973e-02 Delta/W=4.016135e+02 split=1.332e-14
+spin_up   m=-1 aM=16 V0=1.2 index= 9 W=1.467321e-04 Delta=8.459659e-02 Delta/W=5.765376e+02 split=1.332e-14
+spin_up   m=-1 aM=16 V0=0.8 index= 8 W=4.392158e-04 Delta=6.852636e-02 Delta/W=1.560198e+02 split=8.882e-15
+spin_up   m=-1 aM=20 V0=0.8 index= 8 W=5.354319e-04 Delta=7.846700e-02 Delta/W=1.465490e+02 split=9.770e-15
+spin_up   m=-0.5 aM=12 V0=0.2 index= 9 W=5.998276e-04 Delta=2.415868e-02 Delta/W=4.027603e+01 split=6.217e-15
+spin_up   m=-1 aM=20 V0=1.2 index= 9 W=6.198003e-04 Delta=3.255966e-03 Delta/W=5.253250e+00 split=1.066e-14
+spin_up   m=-1 aM=20 V0=0.05 index= 7 W=7.317607e-04 Delta=3.176351e-03 Delta/W=4.340696e+00 split=3.997e-15
+spin_up   m=-0.5 aM=10 V0=0.4 index= 8 W=7.642091e-04 Delta=6.309182e-02 Delta/W=8.255832e+01 split=7.105e-15
+spin_up   m=-0.5 aM=12 V0=0.2 index= 8 W=7.728924e-04 Delta=2.415868e-02 Delta/W=3.125749e+01 split=6.217e-15
+spin_up   m=-0.5 aM=12 V0=0.05 index= 0 W=7.999697e-04 Delta=7.380181e-02 Delta/W=9.225576e+01 split=6.883e-15
+spin_up   m=-1 aM=20 V0=0.1 index=11 W=8.252066e-04 Delta=1.702597e-03 Delta/W=2.063237e+00 split=4.663e-15
+spin_up   m=-1 aM=10 V0=1.2 index= 9 W=8.414008e-04 Delta=1.600845e-01 Delta/W=1.902596e+02 split=1.243e-14
+spin_up   m=-1 aM=20 V0=1.2 index=11 W=8.738538e-04 Delta=2.744843e-02 Delta/W=3.141078e+01 split=1.066e-14
+spin_up   m=-1.5 aM=20 V0=0.8 index=10 W=8.790082e-04 Delta=5.742600e-02 Delta/W=6.533045e+01 split=7.550e-15
+spin_up   m=-0.5 aM=10 V0=0.4 index= 9 W=9.635763e-04 Delta=6.309182e-02 Delta/W=6.547673e+01 split=7.105e-15
+spin_up   m=-1.5 aM=20 V0=0.8 index= 1 W=9.888793e-04 Delta=2.070775e-01 Delta/W=2.094063e+02 split=7.550e-15
+spin_up   m=-0.5 aM=16 V0=0.05 index= 0 W=9.941018e-04 Delta=6.115670e-02 Delta/W=6.151956e+01 split=6.217e-15
+spin_up   m=-0.5 aM=12 V0=0.05 index= 1 W=1.051444e-03 Delta=3.683708e-03 Delta/W=3.503475e+00 split=6.883e-15
+spin_up   m=-0.5 aM=8 V0=1.2 index= 3 W=1.055441e-03 Delta=3.578952e-01 Delta/W=3.390954e+02 split=1.332e-14
+
+[Top isolated full-pair candidates by smallest W]
+full_pair m=-0.5 aM=12 V0=1.2 index= 8 W=5.525808e-05 Delta=2.124730e-01 Delta/W=3.845104e+03 split=1.599e-14
+full_pair m=-1 aM=16 V0=1.2 index=11 W=1.444168e-04 Delta=5.799973e-02 Delta/W=4.016135e+02 split=1.332e-14
+full_pair m=-1 aM=16 V0=1.2 index= 9 W=1.467321e-04 Delta=8.459659e-02 Delta/W=5.765376e+02 split=1.332e-14
+full_pair m=-1 aM=16 V0=0.8 index= 8 W=4.392158e-04 Delta=6.852636e-02 Delta/W=1.560198e+02 split=8.882e-15
+full_pair m=-1 aM=20 V0=0.8 index= 8 W=5.354319e-04 Delta=7.846700e-02 Delta/W=1.465490e+02 split=9.770e-15
+full_pair m=-0.5 aM=12 V0=0.2 index= 9 W=5.998276e-04 Delta=2.415868e-02 Delta/W=4.027603e+01 split=6.217e-15
+full_pair m=-1 aM=20 V0=1.2 index= 9 W=6.198003e-04 Delta=3.255966e-03 Delta/W=5.253250e+00 split=1.066e-14
+full_pair m=-1 aM=20 V0=0.05 index= 7 W=7.317607e-04 Delta=3.176351e-03 Delta/W=4.340696e+00 split=3.997e-15
+full_pair m=-0.5 aM=10 V0=0.4 index= 8 W=7.642091e-04 Delta=6.309182e-02 Delta/W=8.255832e+01 split=7.105e-15
+full_pair m=-0.5 aM=12 V0=0.2 index= 8 W=7.728924e-04 Delta=2.415868e-02 Delta/W=3.125749e+01 split=6.217e-15
+full_pair m=-0.5 aM=12 V0=0.05 index= 0 W=7.999697e-04 Delta=7.380181e-02 Delta/W=9.225576e+01 split=6.883e-15
+full_pair m=-1 aM=20 V0=0.1 index=11 W=8.252066e-04 Delta=1.702597e-03 Delta/W=2.063237e+00 split=4.663e-15
+full_pair m=-1 aM=10 V0=1.2 index= 9 W=8.414008e-04 Delta=1.600845e-01 Delta/W=1.902596e+02 split=1.243e-14
+full_pair m=-1 aM=20 V0=1.2 index=11 W=8.738538e-04 Delta=2.744843e-02 Delta/W=3.141078e+01 split=1.066e-14
+full_pair m=-1.5 aM=20 V0=0.8 index=10 W=8.790082e-04 Delta=5.742600e-02 Delta/W=6.533045e+01 split=7.550e-15
+full_pair m=-0.5 aM=10 V0=0.4 index= 9 W=9.635763e-04 Delta=6.309182e-02 Delta/W=6.547673e+01 split=7.105e-15
+full_pair m=-1.5 aM=20 V0=0.8 index= 1 W=9.888793e-04 Delta=2.070775e-01 Delta/W=2.094063e+02 split=7.550e-15
+full_pair m=-0.5 aM=16 V0=0.05 index= 0 W=9.941018e-04 Delta=6.115670e-02 Delta/W=6.151956e+01 split=6.217e-15
+full_pair m=-0.5 aM=12 V0=0.05 index= 1 W=1.051444e-03 Delta=3.683708e-03 Delta/W=3.503475e+00 split=6.883e-15
+full_pair m=-0.5 aM=8 V0=1.2 index= 3 W=1.055441e-03 Delta=3.578952e-01 Delta/W=3.390954e+02 split=1.332e-14
+
+[Top isolated candidates by positive Delta]
+spin_up   m=-0.5 aM=20 V0=1.2 index= 0 W=5.875390e-03 Delta=8.546845e-01 Delta/W=1.454686e+02 split=1.243e-14
+full_pair m=-0.5 aM=20 V0=1.2 index= 0 W=5.875390e-03 Delta=8.546845e-01 Delta/W=1.454686e+02 split=1.243e-14
+spin_up   m=-0.5 aM=16 V0=1.2 index= 0 W=8.239215e-03 Delta=8.394078e-01 Delta/W=1.018796e+02 split=1.066e-14
+full_pair m=-0.5 aM=16 V0=1.2 index= 0 W=8.239215e-03 Delta=8.394078e-01 Delta/W=1.018796e+02 split=1.066e-14
+spin_up   m=-0.5 aM=12 V0=1.2 index= 0 W=1.161969e-02 Delta=8.019080e-01 Delta/W=6.901286e+01 split=1.599e-14
+full_pair m=-0.5 aM=12 V0=1.2 index= 0 W=1.161969e-02 Delta=8.019080e-01 Delta/W=6.901286e+01 split=1.599e-14
+spin_up   m=-1 aM=20 V0=1.2 index= 0 W=1.338653e-03 Delta=7.774417e-01 Delta/W=5.807641e+02 split=1.066e-14
+full_pair m=-1 aM=20 V0=1.2 index= 0 W=1.338653e-03 Delta=7.774417e-01 Delta/W=5.807641e+02 split=1.066e-14
+spin_up   m=-0.5 aM=10 V0=1.2 index= 0 W=1.314914e-02 Delta=7.585668e-01 Delta/W=5.768946e+01 split=1.243e-14
+full_pair m=-0.5 aM=10 V0=1.2 index= 0 W=1.314914e-02 Delta=7.585668e-01 Delta/W=5.768946e+01 split=1.243e-14
+spin_up   m=-1 aM=16 V0=1.2 index= 0 W=3.298055e-03 Delta=7.206832e-01 Delta/W=2.185176e+02 split=1.332e-14
+full_pair m=-1 aM=16 V0=1.2 index= 0 W=3.298055e-03 Delta=7.206832e-01 Delta/W=2.185176e+02 split=1.332e-14
+full_pair m=-0.5 aM=8 V0=1.2 index= 0 W=1.197132e-02 Delta=6.568434e-01 Delta/W=5.486808e+01 split=1.332e-14
+spin_up   m=-0.5 aM=8 V0=1.2 index= 0 W=1.197132e-02 Delta=6.568434e-01 Delta/W=5.486808e+01 split=1.332e-14
+spin_up   m=-1 aM=12 V0=1.2 index= 0 W=1.100310e-02 Delta=6.012245e-01 Delta/W=5.464138e+01 split=1.066e-14
+full_pair m=-1 aM=12 V0=1.2 index= 0 W=1.100310e-02 Delta=6.012245e-01 Delta/W=5.464138e+01 split=1.066e-14
+spin_up   m=-0.5 aM=20 V0=0.8 index= 0 W=5.640260e-03 Delta=5.771753e-01 Delta/W=1.023313e+02 split=1.155e-14
+full_pair m=-0.5 aM=20 V0=0.8 index= 0 W=5.640260e-03 Delta=5.771753e-01 Delta/W=1.023313e+02 split=1.155e-14
+spin_up   m=-0.5 aM=16 V0=0.8 index= 0 W=7.765468e-03 Delta=5.709778e-01 Delta/W=7.352780e+01 split=9.770e-15
+full_pair m=-0.5 aM=16 V0=0.8 index= 0 W=7.765468e-03 Delta=5.709778e-01 Delta/W=7.352780e+01 split=9.770e-15
+

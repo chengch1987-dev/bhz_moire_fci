@@ -1,0 +1,23 @@
+Exact commensurate folding keeps 2*aM*aM spin-up states and periodic folded-index couplings.
+Cutoff plane-wave results use a finite square reciprocal cutoff and can show truncation artifacts.
+
+[c00_mm1_aM20_V01p2_b0]
+exact_supercell   exact    dim= 800 W=3.552714e-15 Delta=3.635930e-01 Delta/W=1.023423e+14 lower=nan upper=3.635930e-01
+cutoff_plane_wave cutoff=2 dim=  50 W=1.338653e-03 Delta=7.774417e-01 Delta/W=5.807641e+02 lower=nan upper=7.774417e-01
+cutoff_plane_wave cutoff=3 dim=  98 W=2.372866e-03 Delta=4.276904e-01 Delta/W=1.802421e+02 lower=nan upper=4.276904e-01
+
+[c01_mm1_aM20_V00p8_b0]
+exact_supercell   exact    dim= 800 W=3.552714e-15 Delta=2.995334e-01 Delta/W=8.431116e+13 lower=nan upper=2.995334e-01
+cutoff_plane_wave cutoff=2 dim=  50 W=1.336834e-03 Delta=5.264037e-01 Delta/W=3.937689e+02 lower=nan upper=5.264037e-01
+cutoff_plane_wave cutoff=3 dim=  98 W=2.484307e-03 Delta=2.846452e-01 Delta/W=1.145773e+02 lower=nan upper=2.846452e-01
+
+[c02_mm1_aM16_V01p2_b11]
+exact_supercell   exact    dim= 512 W=2.945466e-10 Delta=3.967235e-02 Delta/W=1.346896e+08 lower=3.967235e-02 upper=5.892730e-02
+cutoff_plane_wave cutoff=2 dim=  50 W=1.444168e-04 Delta=5.799973e-02 Delta/W=4.016135e+02 lower=5.799973e-02 upper=7.190973e-02
+cutoff_plane_wave cutoff=3 dim=  98 W=9.812348e-04 Delta=6.988291e-02 Delta/W=7.121935e+01 lower=6.988291e-02 upper=1.893212e-01
+
+[c03_mm1p5_aM20_V00p8_b1]
+exact_supercell   exact    dim= 800 W=1.030287e-13 Delta=5.914708e-03 Delta/W=5.740835e+10 lower=3.122111e-01 upper=5.914708e-03
+cutoff_plane_wave cutoff=2 dim=  50 W=9.888793e-04 Delta=2.070775e-01 Delta/W=2.094063e+02 lower=3.415458e-01 upper=2.070775e-01
+cutoff_plane_wave cutoff=3 dim=  98 W=4.757139e-03 Delta=1.264753e-01 Delta/W=2.658642e+01 lower=1.264753e-01 upper=1.343559e-01
+

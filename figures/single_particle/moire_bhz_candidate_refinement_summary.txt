@@ -1,0 +1,63 @@
+[c00_mm0p5_aM12_V01p2_b8]
+m=-0.5, aM=12, V0=1.2, band=8
+cutoff=2 Nk=15 W=5.525808e-05 Delta=2.124730e-01 Delta/W=3.845104e+03 lower=2.124730e-01 upper=2.126427e-01 direct_lower=2.124770e-01 direct_upper=2.126940e-01 split=1.599e-14 agree=1.854e-07
+cutoff=2 Nk=21 W=6.139214e-05 Delta=2.124730e-01 Delta/W=3.460916e+03 lower=2.124730e-01 upper=2.126366e-01 direct_lower=2.124770e-01 direct_upper=2.126940e-01 split=1.332e-14 agree=1.502e-07
+cutoff=2 Nk=31 W=6.677349e-05 Delta=2.124729e-01 Delta/W=3.181995e+03 lower=2.124729e-01 upper=2.126313e-01 direct_lower=2.124770e-01 direct_upper=2.126940e-01 split=1.510e-14 agree=3.320e-11
+cutoff=3 Nk=15 W=4.138481e-03 Delta=1.120339e-01 Delta/W=2.707127e+01 lower=3.721472e-01 upper=1.120339e-01 direct_lower=3.721472e-01 direct_upper=1.155848e-01 split=1.776e-14 agree=1.765e-11
+cutoff=3 Nk=21 W=4.294736e-03 Delta=1.119125e-01 Delta/W=2.605806e+01 lower=3.718289e-01 upper=1.119125e-01 direct_lower=3.718289e-01 direct_upper=1.155848e-01 split=2.043e-14 agree=1.378e-11
+cutoff=3 Nk=31 W=4.422306e-03 Delta=1.118142e-01 Delta/W=2.528413e+01 lower=3.715670e-01 upper=1.118142e-01 direct_lower=3.715670e-01 direct_upper=1.155848e-01 split=1.776e-14 agree=5.080e-12
+
+[c01_mm1_aM20_V01p2_b0]
+m=-1, aM=20, V0=1.2, band=0
+cutoff=2 Nk=15 W=1.338653e-03 Delta=7.774417e-01 Delta/W=5.807641e+02 lower=nan upper=7.774417e-01 direct_lower=nan direct_upper=7.787804e-01 split=1.066e-14 agree=7.747e-10
+cutoff=2 Nk=21 W=1.398666e-03 Delta=7.773709e-01 Delta/W=5.557945e+02 lower=nan upper=7.773709e-01 direct_lower=nan direct_upper=7.787695e-01 split=1.243e-14 agree=1.061e-09
+cutoff=2 Nk=31 W=1.448231e-03 Delta=7.773124e-01 Delta/W=5.367322e+02 lower=nan upper=7.773124e-01 direct_lower=nan direct_upper=7.787606e-01 split=1.332e-14 agree=1.320e-09
+cutoff=3 Nk=15 W=2.372866e-03 Delta=4.276904e-01 Delta/W=1.802421e+02 lower=nan upper=4.276904e-01 direct_lower=nan direct_upper=4.300633e-01 split=1.155e-14 agree=4.063e-10
+cutoff=3 Nk=21 W=2.476502e-03 Delta=4.275575e-01 Delta/W=1.726457e+02 lower=nan upper=4.275575e-01 direct_lower=nan direct_upper=4.300340e-01 split=1.332e-14 agree=4.960e-10
+cutoff=3 Nk=31 W=2.561950e-03 Delta=4.274478e-01 Delta/W=1.668448e+02 lower=nan upper=4.274478e-01 direct_lower=nan direct_upper=4.300098e-01 split=1.243e-14 agree=4.077e-10
+
+[c02_mm1_aM16_V01p2_b9]
+m=-1, aM=16, V0=1.2, band=9
+cutoff=2 Nk=15 W=1.467321e-04 Delta=8.459659e-02 Delta/W=5.765376e+02 lower=8.459659e-02 upper=1.338926e-01 direct_lower=8.459659e-02 direct_upper=1.340394e-01 split=1.332e-14 agree=1.742e-09
+cutoff=2 Nk=21 W=1.580190e-04 Delta=8.459659e-02 Delta/W=5.353570e+02 lower=8.459659e-02 upper=1.338813e-01 direct_lower=8.459659e-02 direct_upper=1.340394e-01 split=1.421e-14 agree=3.012e-09
+cutoff=2 Nk=31 W=1.675897e-04 Delta=8.459659e-02 Delta/W=5.047838e+02 lower=8.459659e-02 upper=1.338718e-01 direct_lower=8.459659e-02 direct_upper=1.340394e-01 split=1.243e-14 agree=2.678e-09
+cutoff=3 Nk=15 W=1.672115e-03 Delta=8.178725e-03 Delta/W=4.891246e+00 lower=8.178725e-03 upper=8.074150e-02 direct_lower=8.711890e-03 direct_upper=8.074150e-02 split=1.332e-14 agree=2.863e-12
+cutoff=3 Nk=21 W=1.782192e-03 Delta=8.159487e-03 Delta/W=4.578344e+00 lower=8.159487e-03 upper=8.017578e-02 direct_lower=8.711890e-03 direct_upper=8.017578e-02 split=1.599e-14 agree=4.563e-12
+cutoff=3 Nk=31 W=1.873246e-03 Delta=8.143815e-03 Delta/W=4.347435e+00 lower=8.143815e-03 upper=7.971250e-02 direct_lower=8.711890e-03 direct_upper=7.971250e-02 split=1.688e-14 agree=5.071e-12
+
+[c03_mm1_aM16_V01p2_b11]
+m=-1, aM=16, V0=1.2, band=11
+cutoff=2 Nk=15 W=1.444168e-04 Delta=5.799973e-02 Delta/W=4.016135e+02 lower=5.799973e-02 upper=7.190973e-02 direct_lower=5.814414e-02 direct_upper=7.190973e-02 split=1.332e-14 agree=6.193e-09
+cutoff=2 Nk=21 W=1.491384e-04 Delta=5.791800e-02 Delta/W=3.883507e+02 lower=5.791800e-02 upper=7.175718e-02 direct_lower=5.806714e-02 direct_upper=7.175718e-02 split=1.421e-14 agree=6.375e-09
+cutoff=2 Nk=31 W=1.529748e-04 Delta=5.785075e-02 Delta/W=3.781717e+02 lower=5.785075e-02 upper=7.163173e-02 direct_lower=5.800372e-02 direct_upper=7.163173e-02 split=1.243e-14 agree=4.952e-09
+cutoff=3 Nk=15 W=9.812348e-04 Delta=6.988291e-02 Delta/W=7.121935e+01 lower=6.988291e-02 upper=1.893212e-01 direct_lower=6.988291e-02 direct_upper=1.897261e-01 split=1.332e-14 agree=3.904e-10
+cutoff=3 Nk=21 W=9.813039e-04 Delta=6.988291e-02 Delta/W=7.121434e+01 lower=6.988291e-02 upper=1.893211e-01 direct_lower=6.988291e-02 direct_upper=1.897225e-01 split=1.599e-14 agree=3.581e-10
+cutoff=3 Nk=31 W=9.829297e-04 Delta=6.988291e-02 Delta/W=7.109654e+01 lower=6.988291e-02 upper=1.893195e-01 direct_lower=6.988291e-02 direct_upper=1.897205e-01 split=1.688e-14 agree=4.212e-10
+
+[c04_mm1_aM20_V00p8_b0]
+m=-1, aM=20, V0=0.8, band=0
+cutoff=2 Nk=15 W=1.336834e-03 Delta=5.264037e-01 Delta/W=3.937689e+02 lower=nan upper=5.264037e-01 direct_lower=nan direct_upper=5.277405e-01 split=9.770e-15 agree=2.098e-09
+cutoff=2 Nk=21 W=1.396921e-03 Delta=5.263217e-01 Delta/W=3.767726e+02 lower=nan upper=5.263217e-01 direct_lower=nan direct_upper=5.277186e-01 split=1.110e-14 agree=1.561e-09
+cutoff=2 Nk=31 W=1.446557e-03 Delta=5.262540e-01 Delta/W=3.637975e+02 lower=nan upper=5.262540e-01 direct_lower=nan direct_upper=5.277006e-01 split=1.110e-14 agree=1.455e-09
+cutoff=3 Nk=15 W=2.484307e-03 Delta=2.846452e-01 Delta/W=1.145773e+02 lower=nan upper=2.846452e-01 direct_lower=nan direct_upper=2.871295e-01 split=8.438e-15 agree=4.133e-11
+cutoff=3 Nk=21 W=2.593840e-03 Delta=2.844864e-01 Delta/W=1.096777e+02 lower=nan upper=2.844864e-01 direct_lower=nan direct_upper=2.870802e-01 split=9.770e-15 agree=1.911e-11
+cutoff=3 Nk=31 W=2.684211e-03 Delta=2.843551e-01 Delta/W=1.059362e+02 lower=nan upper=2.843551e-01 direct_lower=nan direct_upper=2.870393e-01 split=9.770e-15 agree=5.340e-11
+
+[c05_mm0p5_aM8_V01p2_b3]
+m=-0.5, aM=8, V0=1.2, band=3
+cutoff=2 Nk=15 W=1.055441e-03 Delta=3.578952e-01 Delta/W=3.390954e+02 lower=4.331199e-01 upper=3.578952e-01 direct_lower=4.341753e-01 direct_upper=3.585350e-01 split=1.332e-14 agree=1.431e-10
+cutoff=2 Nk=21 W=1.118719e-03 Delta=3.578625e-01 Delta/W=3.198860e+02 lower=4.330566e-01 upper=3.578625e-01 direct_lower=4.341753e-01 direct_upper=3.584214e-01 split=1.243e-14 agree=1.282e-10
+cutoff=2 Nk=31 W=1.171360e-03 Delta=3.578406e-01 Delta/W=3.054915e+02 lower=4.330040e-01 upper=3.578406e-01 direct_lower=4.341753e-01 direct_upper=3.583295e-01 split=1.599e-14 agree=1.275e-09
+cutoff=3 Nk=15 W=9.747752e-02 Delta=3.909167e-02 Delta/W=4.010326e-01 lower=3.909167e-02 upper=1.797530e-01 direct_lower=3.909167e-02 direct_upper=2.137216e-01 split=3.020e-14 agree=4.191e-14
+cutoff=3 Nk=21 W=9.953060e-02 Delta=3.909167e-02 Delta/W=3.927603e-01 lower=3.909167e-02 upper=1.776999e-01 direct_lower=3.909167e-02 direct_upper=2.125621e-01 split=2.220e-14 agree=3.730e-14
+cutoff=3 Nk=31 W=1.011848e-01 Delta=3.909167e-02 Delta/W=3.863392e-01 lower=3.909167e-02 upper=1.760456e-01 direct_lower=3.909167e-02 direct_upper=2.116194e-01 split=1.954e-14 agree=4.324e-14
+
+[c06_mm1p5_aM20_V00p8_b1]
+m=-1.5, aM=20, V0=0.8, band=1
+cutoff=2 Nk=15 W=9.888793e-04 Delta=2.070775e-01 Delta/W=2.094063e+02 lower=3.415458e-01 upper=2.070775e-01 direct_lower=3.425062e-01 direct_upper=2.080664e-01 split=7.550e-15 agree=6.610e-10
+cutoff=2 Nk=21 W=1.084505e-03 Delta=2.060932e-01 Delta/W=1.900344e+02 lower=3.414517e-01 upper=2.060932e-01 direct_lower=3.425062e-01 direct_upper=2.071777e-01 split=8.882e-15 agree=1.573e-10
+cutoff=2 Nk=31 W=1.164882e-03 Delta=2.052871e-01 Delta/W=1.762299e+02 lower=3.413715e-01 upper=2.052871e-01 direct_lower=3.425062e-01 direct_upper=2.064520e-01 split=8.882e-15 agree=4.054e-10
+cutoff=3 Nk=15 W=4.757139e-03 Delta=1.264753e-01 Delta/W=2.658642e+01 lower=1.264753e-01 upper=1.343559e-01 direct_lower=1.264753e-01 direct_upper=1.343559e-01 split=1.021e-14 agree=1.536e-11
+cutoff=3 Nk=21 W=4.745245e-03 Delta=1.264753e-01 Delta/W=2.665306e+01 lower=1.264753e-01 upper=1.332559e-01 direct_lower=1.264753e-01 direct_upper=1.332559e-01 split=1.021e-14 agree=2.042e-11
+cutoff=3 Nk=31 W=4.752667e-03 Delta=1.264753e-01 Delta/W=2.661144e+01 lower=1.264753e-01 upper=1.323428e-01 direct_lower=1.264753e-01 direct_upper=1.323684e-01 split=1.643e-14 agree=1.787e-11
+

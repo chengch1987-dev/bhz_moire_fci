@@ -5,6 +5,7 @@
 #include "SpinfulMomentumSector.hpp"
 
 #include <complex>
+#include <string>
 #include <vector>
 
 struct InterspinDensityTransferTerm {
@@ -35,6 +36,16 @@ std::vector<InterspinDensityTransferTerm> interspin_density_terms_from_projected
 std::vector<InterspinDensityTransferTerm> hermitian_interspin_density_terms_from_projected_density_csv(
     const std::vector<TwoBodyTerm>& density_transfer_terms,
     double drop_tolerance = 1e-14
+);
+
+std::vector<InterspinDensityTransferTerm> hermitian_interspin_density_terms(
+    const std::vector<InterspinDensityTransferTerm>& raw_terms,
+    double drop_tolerance = 1e-14
+);
+
+std::vector<InterspinDensityTransferTerm> read_interspin_density_transfer_csv(
+    const std::string& path,
+    int Norb
 );
 
 class SpinfulInterspinHamiltonian {

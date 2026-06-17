@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_orbital.dir/link.d CMakeFiles/test_orbital.dir/tests/test_orbital.cpp.o -o test_orbital  libed_basis.a

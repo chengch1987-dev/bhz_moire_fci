@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/test_physical_manybody_overlap.dir/link.d CMakeFiles/test_physical_manybody_overlap.dir/tests/test_physical_manybody_overlap.cpp.o -o test_physical_manybody_overlap  libed_basis.a

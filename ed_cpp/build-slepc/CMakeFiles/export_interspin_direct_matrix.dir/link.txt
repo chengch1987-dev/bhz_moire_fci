@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/export_interspin_direct_matrix.dir/link.d CMakeFiles/export_interspin_direct_matrix.dir/apps/export_interspin_direct_matrix.cpp.o -o export_interspin_direct_matrix  libed_basis.a

@@ -1,0 +1,17 @@
+model=standard_qwz_projected_density
+m=-1.0
+band=lower
+band_chern_fhs_nk31=-0.9999999999999986
+N1=3
+N2=6
+Norb=18
+theta1=0.0
+theta2=0.0
+q_vectors=17
+terms=306
+zero_q_excluded=true
+lambda_zero_q_error=4.440892098500626e-16
+form_factor_hermiticity_error=0.0
+lambda_abs_min=6.123233995736766e-17
+lambda_abs_max=0.9861316297845508
+lambda_abs_mean=0.7374089567131139

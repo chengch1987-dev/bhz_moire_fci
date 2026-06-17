@@ -11,6 +11,7 @@ import numpy as np
 
 from bhzmoire.continuum_geometry import diagonalize_miniband_mesh, miniband_topology_geometry_diagnostics
 from bhzmoire.continuum_params import get_continuum_bhz_preset, list_continuum_bhz_presets
+from bhzmoire.continuum_scan_utils import resolve_band_index
 
 
 def parse_float_list(text: str) -> list[float]:
@@ -29,6 +30,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--Gcut-values", default="1")
     parser.add_argument("--Nk-values", default="7")
     parser.add_argument("--max-bands", type=int, default=12)
+    parser.add_argument(
+        "--band-selector",
+        choices=("all", "top_valence", "bottom_conduction", "index"),
+        default="all",
+        help="Band selection. top_valence=N_G-1 and bottom_conduction=N_G with zero-based indexing.",
+    )
+    parser.add_argument("--band-index", type=int, default=None)
     parser.add_argument(
         "--output",
         type=Path,
@@ -119,7 +127,11 @@ def main() -> None:
             for Gcut in Gcut_values:
                 for Nk in Nk_values:
                     mesh = diagonalize_miniband_mesh(Nk, preset.params, LM, Gcut, V0)
-                    for band in range(min(max_bands, mesh.eigenvalues.shape[-1])):
+                    if args.band_selector == "all":
+                        bands = range(min(max_bands, mesh.eigenvalues.shape[-1]))
+                    else:
+                        bands = [resolve_band_index(Gcut, args.band_selector, args.band_index)]
+                    for band in bands:
                         diagnostics = miniband_topology_geometry_diagnostics(mesh, band, LM)
                         rows.append(row_from_diagnostics(preset.name, LM, V0, Gcut, Nk, band, diagnostics))
 

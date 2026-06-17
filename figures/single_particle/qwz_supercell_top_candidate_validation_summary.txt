@@ -1,0 +1,45 @@
+Exact spin-up QWZ top candidate validation.
+
+largest Nk: 61
+
+[ranking by Delta/W]
+mm0p75_aM9_V00p9_band30 C=-1 Delta/W=2.542378e+01 relOmega=2.534119e+00 meanTnorm=4.060116e-01 strict=1.447735e+00 geom_first=4.910505e-01
+mm1_aM8_V00p7_band45 C=+1 Delta/W=6.639229e+00 relOmega=6.610735e-01 meanTnorm=3.404541e-01 strict=1.795097e+00 geom_first=9.185151e-01
+mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.451421e+00 relOmega=3.125996e-01 meanTnorm=1.776751e-01 strict=2.686703e+00 geom_first=1.752552e+00
+mm1_aM10_V00p5_band33 C=-1 Delta/W=4.291126e+00 relOmega=6.111255e-01 meanTnorm=2.751159e-01 strict=1.296471e+00 geom_first=6.814522e-01
+mm1_aM8_V00p8_band22 C=+1 Delta/W=2.309761e+00 relOmega=4.140773e-01 meanTnorm=2.166842e-01 strict=9.493863e-01 geom_first=5.680198e-01
+
+[ranking by relOmega]
+mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.451421e+00 relOmega=3.125996e-01 meanTnorm=1.776751e-01 strict=2.686703e+00 geom_first=1.752552e+00
+mm1_aM8_V00p8_band22 C=+1 Delta/W=2.309761e+00 relOmega=4.140773e-01 meanTnorm=2.166842e-01 strict=9.493863e-01 geom_first=5.680198e-01
+mm1_aM10_V00p5_band33 C=-1 Delta/W=4.291126e+00 relOmega=6.111255e-01 meanTnorm=2.751159e-01 strict=1.296471e+00 geom_first=6.814522e-01
+mm1_aM8_V00p7_band45 C=+1 Delta/W=6.639229e+00 relOmega=6.610735e-01 meanTnorm=3.404541e-01 strict=1.795097e+00 geom_first=9.185151e-01
+mm0p75_aM9_V00p9_band30 C=-1 Delta/W=2.542378e+01 relOmega=2.534119e+00 meanTnorm=4.060116e-01 strict=1.447735e+00 geom_first=4.910505e-01
+
+[ranking by mean_T/abs_mean_Omega]
+mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.451421e+00 relOmega=3.125996e-01 meanTnorm=1.776751e-01 strict=2.686703e+00 geom_first=1.752552e+00
+mm1_aM8_V00p8_band22 C=+1 Delta/W=2.309761e+00 relOmega=4.140773e-01 meanTnorm=2.166842e-01 strict=9.493863e-01 geom_first=5.680198e-01
+mm1_aM10_V00p5_band33 C=-1 Delta/W=4.291126e+00 relOmega=6.111255e-01 meanTnorm=2.751159e-01 strict=1.296471e+00 geom_first=6.814522e-01
+mm1_aM8_V00p7_band45 C=+1 Delta/W=6.639229e+00 relOmega=6.610735e-01 meanTnorm=3.404541e-01 strict=1.795097e+00 geom_first=9.185151e-01
+mm0p75_aM9_V00p9_band30 C=-1 Delta/W=2.542378e+01 relOmega=2.534119e+00 meanTnorm=4.060116e-01 strict=1.447735e+00 geom_first=4.910505e-01
+
+[ranking by score_strict]
+mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.451421e+00 relOmega=3.125996e-01 meanTnorm=1.776751e-01 strict=2.686703e+00 geom_first=1.752552e+00
+mm1_aM8_V00p7_band45 C=+1 Delta/W=6.639229e+00 relOmega=6.610735e-01 meanTnorm=3.404541e-01 strict=1.795097e+00 geom_first=9.185151e-01
+mm0p75_aM9_V00p9_band30 C=-1 Delta/W=2.542378e+01 relOmega=2.534119e+00 meanTnorm=4.060116e-01 strict=1.447735e+00 geom_first=4.910505e-01
+mm1_aM10_V00p5_band33 C=-1 Delta/W=4.291126e+00 relOmega=6.111255e-01 meanTnorm=2.751159e-01 strict=1.296471e+00 geom_first=6.814522e-01
+mm1_aM8_V00p8_band22 C=+1 Delta/W=2.309761e+00 relOmega=4.140773e-01 meanTnorm=2.166842e-01 strict=9.493863e-01 geom_first=5.680198e-01
+
+[ranking by score_geometry_first]
+mm1p25_aM7_V00p8_band73 C=+1 Delta/W=5.451421e+00 relOmega=3.125996e-01 meanTnorm=1.776751e-01 strict=2.686703e+00 geom_first=1.752552e+00
+mm1_aM8_V00p7_band45 C=+1 Delta/W=6.639229e+00 relOmega=6.610735e-01 meanTnorm=3.404541e-01 strict=1.795097e+00 geom_first=9.185151e-01
+mm1_aM10_V00p5_band33 C=-1 Delta/W=4.291126e+00 relOmega=6.111255e-01 meanTnorm=2.751159e-01 strict=1.296471e+00 geom_first=6.814522e-01
+mm1_aM8_V00p8_band22 C=+1 Delta/W=2.309761e+00 relOmega=4.140773e-01 meanTnorm=2.166842e-01 strict=9.493863e-01 geom_first=5.680198e-01
+mm0p75_aM9_V00p9_band30 C=-1 Delta/W=2.542378e+01 relOmega=2.534119e+00 meanTnorm=4.060116e-01 strict=1.447735e+00 geom_first=4.910505e-01
+
+[convergence]
+mm0p75_aM9_V00p9_band30: Nk 31 -> 61, Delta/W 2.590330e+01 -> 2.542378e+01, relOmega 2.535956e+00 -> 2.534119e+00, meanTnorm 3.961572e-01 -> 4.060116e-01, score_strict 1.483908e+00 -> 1.447735e+00
+mm1_aM10_V00p5_band33: Nk 31 -> 61, Delta/W 4.312536e+00 -> 4.291126e+00, relOmega 6.097563e-01 -> 6.111255e-01, meanTnorm 2.724200e-01 -> 2.751159e-01, score_strict 1.307922e+00 -> 1.296471e+00
+mm1_aM8_V00p7_band45: Nk 31 -> 61, Delta/W 6.678356e+00 -> 6.639229e+00, relOmega 6.613112e-01 -> 6.610735e-01, meanTnorm 3.377157e-01 -> 3.404541e-01, score_strict 1.808855e+00 -> 1.795097e+00
+mm1_aM8_V00p8_band22: Nk 31 -> 61, Delta/W 2.320483e+00 -> 2.309761e+00, relOmega 4.138495e-01 -> 4.140773e-01, meanTnorm 2.146587e-01 -> 2.166842e-01, score_strict 9.556917e-01 -> 9.493863e-01
+mm1p25_aM7_V00p8_band73: Nk 31 -> 61, Delta/W 5.470832e+00 -> 5.451421e+00, relOmega 3.123182e-01 -> 3.125996e-01, meanTnorm 1.757492e-01 -> 1.776751e-01, score_strict 2.701845e+00 -> 2.686703e+00
