@@ -35,6 +35,8 @@ add_library(ed_basis
     src/OperatorApply.cpp
     src/PhysicalManyBodyOverlap.cpp
     src/SectorHamiltonianBuilder.cpp
+    src/SpinfulBasis.cpp
+    src/SpinfulMomentumSector.cpp
     src/SparseDiagonalization.cpp
     src/SparseEigenMatrix.cpp
     src/SparseMatrixBuilder.cpp
@@ -65,6 +67,14 @@ add_test(NAME test_basis COMMAND test_basis)
 add_executable(test_momentum_sector tests/test_momentum_sector.cpp)
 target_link_libraries(test_momentum_sector PRIVATE ed_basis)
 add_test(NAME test_momentum_sector COMMAND test_momentum_sector)
+
+add_executable(test_spinful_basis tests/test_spinful_basis.cpp)
+target_link_libraries(test_spinful_basis PRIVATE ed_basis)
+add_test(NAME test_spinful_basis COMMAND test_spinful_basis)
+
+add_executable(test_spinful_momentum_sector tests/test_spinful_momentum_sector.cpp)
+target_link_libraries(test_spinful_momentum_sector PRIVATE ed_basis)
+add_test(NAME test_spinful_momentum_sector COMMAND test_spinful_momentum_sector)
 
 add_executable(test_fermion_ops tests/test_fermion_ops.cpp)
 target_link_libraries(test_fermion_ops PRIVATE ed_basis)
