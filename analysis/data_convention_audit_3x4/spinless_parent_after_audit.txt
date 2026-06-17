@@ -1,0 +1,16 @@
+system=N1xN2_3x4_Ne4
+data_convention=flat_band_gaussian_alpha10
+sector_dimension_sum=495
+max_hermiticity_error=1.2721305490496586e-17
+w3=0.00026663015514799548
+delta3=0.026415846792222919
+R3=99.072990365851766
+lowest_three_spinless_states=rank,energy,K1,K2,sector_rank
+0,-0.33976030044543937,0,2,0
+1,-0.33949367029029148,2,2,0
+2,-0.33949367029029137,1,2,0
+previous_R3_approximately=1.148
+changed_relative_to_previous_result=yes
+spinful_lambda0_rerun_after_regeneration=yes
+max_product_vs_saved_spinful_global_lowest_30_difference_after_rerun=3.5527136788005009e-15
+note=After rerunning spinful lambda=0 with the regenerated flat alpha10 data, the saved spinful global spectrum is again consistent with the spinless product construction.
