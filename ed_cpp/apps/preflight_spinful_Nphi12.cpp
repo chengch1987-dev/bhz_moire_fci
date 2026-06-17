@@ -104,6 +104,45 @@ struct Lambda1SlepcMetrics {
     std::vector<double> eigenvalues;
 };
 
+struct SectorLambda0Result {
+    SectorDimension sector{0, 0, 0};
+    int nev_requested = 0;
+    int nev_converged = 0;
+    size_t nnz_dec = 0;
+    double hermiticity_dec = 0.0;
+    double max_residual = 0.0;
+    double max_product_spectrum_error = 0.0;
+    double max_imaginary_part = 0.0;
+    bool all_eigenvalues_finite = true;
+    double seconds_build = 0.0;
+    double seconds_solve = 0.0;
+    long rss_kb_after_sector = -1;
+    std::vector<double> eigenvalues;
+    std::vector<double> product_reference;
+};
+
+struct GlobalLevel {
+    double energy = 0.0;
+    int K1 = 0;
+    int K2 = 0;
+    int sector_rank = 0;
+    double residual = 0.0;
+};
+
+struct AllSectorLambda0Metrics {
+    int nev_requested = 0;
+    std::vector<SectorLambda0Result> sectors;
+    std::vector<GlobalLevel> global_levels;
+    double global_max_residual = 0.0;
+    double global_max_hermiticity_error = 0.0;
+    double global_max_product_spectrum_error = 0.0;
+    double w9 = 0.0;
+    double delta9 = 0.0;
+    double r9 = 0.0;
+    bool first_10_complete = false;
+    std::vector<SectorDimension> incomplete_sectors;
+};
+
 void write_slepc_report(const SlepcStageMetrics& metrics);
 void print_slepc_report(const SlepcStageMetrics& metrics);
 
@@ -115,8 +154,16 @@ std::filesystem::path output_dir() {
     return repo_path("analysis/spinful_Nphi12_preflight");
 }
 
+std::filesystem::path lambda0_output_dir() {
+    return repo_path("analysis/spinful_Nphi12_lambda0");
+}
+
 void ensure_output_dir() {
     std::filesystem::create_directories(output_dir());
+}
+
+void ensure_lambda0_output_dir() {
+    std::filesystem::create_directories(lambda0_output_dir());
 }
 
 long current_rss_kb() {
@@ -611,13 +658,289 @@ void print_lambda1_slepc_report(const Lambda1SlepcMetrics& metrics) {
     std::cout << "report=analysis/spinful_Nphi12_preflight/one_sector_lambda1_slepc.txt\n";
 }
 
+SectorLambda0Result solve_lambda0_sector(
+    const Inputs& inputs,
+    const std::map<Momentum, std::vector<double>>& spinless_spectra,
+    const SpinfulBasis& basis,
+    const SectorDimension& selected,
+    int nev
+) {
+    const SpinfulMomentumSector sector(basis, selected.K1, selected.K2);
+    if (sector.size() != selected.dimension) {
+        throw std::runtime_error("selected spinful sector dimension changed");
+    }
+    if (nev <= 0 || nev >= static_cast<int>(sector.size())) {
+        throw std::runtime_error("invalid nev for selected spinful sector");
+    }
+
+    const SpinfulDecoupledHamiltonian decoupled_builder(sector, Norb);
+    const auto build_start = Clock::now();
+    auto Hdec = decoupled_builder.build_sparse(
+        inputs.same_spin_terms.one_body_terms,
+        inputs.same_spin_terms.two_body_terms
+    );
+    const auto build_stop = Clock::now();
+    if (Hdec.nrows() != static_cast<int>(sector.size()) ||
+        Hdec.ncols() != static_cast<int>(sector.size())) {
+        throw std::runtime_error("lambda=0 sector matrix dimension mismatch");
+    }
+    const double hermiticity = max_sparse_hermiticity_error(Hdec);
+    if (hermiticity > SparseHermiticityTolerance) {
+        throw std::runtime_error("all-sector lambda=0 matrix exceeded Hermiticity tolerance");
+    }
+
+    const int slepc_nev = std::min(static_cast<int>(sector.size()) - 1, nev + 12);
+    const auto solve_start = Clock::now();
+    const auto slepc = solve_hermitian_smallest_eigenvalues_with_slepc(Hdec, slepc_nev, 1e-12, 10000);
+    const auto solve_stop = Clock::now();
+    if (slepc.num_converged < nev) {
+        throw std::runtime_error("SLEPc converged fewer eigenpairs than requested");
+    }
+    if (slepc.eigenvalues.size() < static_cast<size_t>(nev)) {
+        throw std::runtime_error("SLEPc returned too few eigenvalues");
+    }
+
+    const auto product = expected_product_spectrum(spinless_spectra, selected.K1, selected.K2);
+    if (product.size() != sector.size()) {
+        throw std::runtime_error("product spectrum size does not match spinful sector dimension");
+    }
+
+    SectorLambda0Result result;
+    result.sector = selected;
+    result.nev_requested = nev;
+    result.nev_converged = slepc.num_converged;
+    result.nnz_dec = Hdec.entries().size();
+    result.hermiticity_dec = hermiticity;
+    result.max_residual = slepc.max_residual;
+    result.max_imaginary_part = 0.0;
+    result.seconds_build = elapsed_seconds(build_start, build_stop);
+    result.seconds_solve = elapsed_seconds(solve_start, solve_stop);
+    result.rss_kb_after_sector = current_rss_kb();
+    result.eigenvalues.assign(slepc.eigenvalues.begin(), slepc.eigenvalues.begin() + nev);
+    result.product_reference.assign(product.begin(), product.begin() + nev);
+
+    for (size_t i = 0; i < result.eigenvalues.size(); ++i) {
+        if (!std::isfinite(result.eigenvalues[i])) {
+            result.all_eigenvalues_finite = false;
+        }
+        result.max_product_spectrum_error = std::max(
+            result.max_product_spectrum_error,
+            std::abs(result.eigenvalues[i] - result.product_reference[i])
+        );
+    }
+    if (!result.all_eigenvalues_finite) {
+        throw std::runtime_error("SLEPc returned a non-finite eigenvalue");
+    }
+    if (result.max_product_spectrum_error > ProductSpectrumTolerance) {
+        throw std::runtime_error("all-sector lambda=0 product-spectrum comparison exceeded tolerance");
+    }
+    return result;
+}
+
+void write_sector_lambda0_levels(const SectorLambda0Result& result) {
+    ensure_lambda0_output_dir();
+    const std::string filename =
+        "sector_K1_" + std::to_string(result.sector.K1) +
+        "_K2_" + std::to_string(result.sector.K2) + "_levels.csv";
+    std::ofstream levels(lambda0_output_dir() / filename);
+    if (!levels) {
+        throw std::runtime_error("failed to write sector lambda=0 levels");
+    }
+    levels << std::setprecision(17);
+    levels << "# system=N1xN2_3x4_Nup4_Ndown4\n";
+    levels << "# lambda=0\n";
+    levels << "# K1=" << result.sector.K1 << "\n";
+    levels << "# K2=" << result.sector.K2 << "\n";
+    levels << "# sector_dimension=" << result.sector.dimension << "\n";
+    levels << "# nev_requested=" << result.nev_requested << "\n";
+    levels << "# nev_converged=" << result.nev_converged << "\n";
+    levels << "# max_residual=" << result.max_residual << "\n";
+    levels << "# hermiticity_error=" << result.hermiticity_dec << "\n";
+    levels << "# product_spectrum_error=" << result.max_product_spectrum_error << "\n";
+    levels << "sector_rank,energy,product_reference,difference,residual\n";
+    for (size_t i = 0; i < result.eigenvalues.size(); ++i) {
+        levels << i << ","
+               << result.eigenvalues[i] << ","
+               << result.product_reference[i] << ","
+               << result.eigenvalues[i] - result.product_reference[i] << ","
+               << result.max_residual << "\n";
+    }
+}
+
+AllSectorLambda0Metrics run_all_sector_lambda0_stage(
+    const Inputs& inputs,
+    const SpinfulBasis& basis,
+    const DimensionSummary& dimensions,
+    int nev
+) {
+    ensure_lambda0_output_dir();
+    const auto spinless_spectra = build_spinless_spectra(inputs.same_spin_terms);
+
+    AllSectorLambda0Metrics metrics;
+    metrics.nev_requested = nev;
+    for (const auto& sector : dimensions.sectors) {
+        SectorLambda0Result result = solve_lambda0_sector(inputs, spinless_spectra, basis, sector, nev);
+        write_sector_lambda0_levels(result);
+
+        metrics.global_max_residual = std::max(metrics.global_max_residual, result.max_residual);
+        metrics.global_max_hermiticity_error = std::max(metrics.global_max_hermiticity_error, result.hermiticity_dec);
+        metrics.global_max_product_spectrum_error =
+            std::max(metrics.global_max_product_spectrum_error, result.max_product_spectrum_error);
+
+        for (size_t i = 0; i < result.eigenvalues.size(); ++i) {
+            metrics.global_levels.push_back({
+                result.eigenvalues[i],
+                result.sector.K1,
+                result.sector.K2,
+                static_cast<int>(i),
+                result.max_residual,
+            });
+        }
+        metrics.sectors.push_back(std::move(result));
+    }
+
+    std::sort(metrics.global_levels.begin(), metrics.global_levels.end(), [](const auto& lhs, const auto& rhs) {
+        return std::tie(lhs.energy, lhs.K2, lhs.K1, lhs.sector_rank) <
+               std::tie(rhs.energy, rhs.K2, rhs.K1, rhs.sector_rank);
+    });
+    if (metrics.global_levels.size() >= 10) {
+        metrics.w9 = metrics.global_levels[8].energy - metrics.global_levels[0].energy;
+        metrics.delta9 = metrics.global_levels[9].energy - metrics.global_levels[8].energy;
+        metrics.r9 = metrics.w9 > 0.0 ? metrics.delta9 / metrics.w9 : std::numeric_limits<double>::infinity();
+        const double cutoff = metrics.global_levels[9].energy + 1e-8;
+        metrics.first_10_complete = true;
+        for (const auto& sector : metrics.sectors) {
+            if (sector.eigenvalues.empty() || sector.eigenvalues.back() <= cutoff) {
+                metrics.first_10_complete = false;
+                metrics.incomplete_sectors.push_back(sector.sector);
+            }
+        }
+    }
+    return metrics;
+}
+
+void write_global_lambda0_levels(const AllSectorLambda0Metrics& metrics) {
+    ensure_lambda0_output_dir();
+    std::ofstream levels(lambda0_output_dir() / "global_lowest_levels.csv");
+    if (!levels) {
+        throw std::runtime_error("failed to write global lambda=0 levels");
+    }
+    levels << std::setprecision(17);
+    levels << "global_rank,energy,K1,K2,sector_rank,residual\n";
+    const size_t n = std::min<size_t>(30, metrics.global_levels.size());
+    for (size_t i = 0; i < n; ++i) {
+        const auto& level = metrics.global_levels[i];
+        levels << i << ","
+               << level.energy << ","
+               << level.K1 << ","
+               << level.K2 << ","
+               << level.sector_rank << ","
+               << level.residual << "\n";
+    }
+}
+
+void write_all_sector_lambda0_summary(
+    const AllSectorLambda0Metrics& metrics,
+    const DimensionSummary& dimensions
+) {
+    ensure_lambda0_output_dir();
+    std::ofstream summary(lambda0_output_dir() / "all_sector_lambda0_summary.txt");
+    if (!summary) {
+        throw std::runtime_error("failed to write all-sector lambda=0 summary");
+    }
+    summary << std::setprecision(17);
+    summary << "stage=all-sector-lambda0\n";
+    summary << "note=all-sector decoupled regression only; not a physical lambda-scan\n";
+    summary << "system=N1xN2_3x4_Nup4_Ndown4\n";
+    summary << "lambda=0\n";
+    summary << "nev_requested=" << metrics.nev_requested << "\n";
+    summary << "total_momentum_sectors=" << dimensions.sectors.size() << "\n";
+    summary << "dimension_sum=" << dimensions.total_dimension << "\n";
+    summary << "max_sector_dimension=" << dimensions.max_sector_dimension << "\n";
+    summary << "global_max_residual=" << metrics.global_max_residual << "\n";
+    summary << "global_max_hermiticity_error=" << metrics.global_max_hermiticity_error << "\n";
+    summary << "global_max_product_spectrum_error=" << metrics.global_max_product_spectrum_error << "\n";
+    summary << "w9=" << metrics.w9 << "\n";
+    summary << "delta9=" << metrics.delta9 << "\n";
+    summary << "R9=" << metrics.r9 << "\n";
+    summary << "first_10_complete_with_nev_24=" << (metrics.first_10_complete ? "true" : "false") << "\n";
+    if (!metrics.first_10_complete) {
+        summary << "sectors_needing_larger_nev=";
+        for (size_t i = 0; i < metrics.incomplete_sectors.size(); ++i) {
+            if (i != 0) {
+                summary << ";";
+            }
+            summary << "(" << metrics.incomplete_sectors[i].K1 << "," << metrics.incomplete_sectors[i].K2 << ")";
+        }
+        summary << "\n";
+    }
+    summary << "sector_diagnostics=K1,K2,dimension,nev_converged,nnz,hermiticity,max_residual,product_error,seconds_build,seconds_solve,rss_kb\n";
+    for (const auto& sector : metrics.sectors) {
+        summary << sector.sector.K1 << ","
+                << sector.sector.K2 << ","
+                << sector.sector.dimension << ","
+                << sector.nev_converged << ","
+                << sector.nnz_dec << ","
+                << sector.hermiticity_dec << ","
+                << sector.max_residual << ","
+                << sector.max_product_spectrum_error << ","
+                << sector.seconds_build << ","
+                << sector.seconds_solve << ","
+                << sector.rss_kb_after_sector << "\n";
+    }
+    summary << "lowest_30_global_levels=rank,energy,K1,K2,sector_rank,residual\n";
+    const size_t n = std::min<size_t>(30, metrics.global_levels.size());
+    for (size_t i = 0; i < n; ++i) {
+        const auto& level = metrics.global_levels[i];
+        summary << i << ","
+                << level.energy << ","
+                << level.K1 << ","
+                << level.K2 << ","
+                << level.sector_rank << ","
+                << level.residual << "\n";
+    }
+}
+
+void print_all_sector_lambda0_summary(const AllSectorLambda0Metrics& metrics) {
+    std::cout << std::setprecision(17);
+    std::cout << "stage=all-sector-lambda0\n";
+    std::cout << "nev_requested=" << metrics.nev_requested << "\n";
+    for (const auto& sector : metrics.sectors) {
+        std::cout << "sector_K=(" << sector.sector.K1 << "," << sector.sector.K2 << ")"
+                  << " dimension=" << sector.sector.dimension
+                  << " nev_converged=" << sector.nev_converged
+                  << " hermiticity=" << sector.hermiticity_dec
+                  << " max_residual=" << sector.max_residual
+                  << " product_error=" << sector.max_product_spectrum_error << "\n";
+    }
+    std::cout << "global_max_residual=" << metrics.global_max_residual << "\n";
+    std::cout << "global_max_hermiticity_error=" << metrics.global_max_hermiticity_error << "\n";
+    std::cout << "global_max_product_spectrum_error=" << metrics.global_max_product_spectrum_error << "\n";
+    std::cout << "w9=" << metrics.w9 << "\n";
+    std::cout << "delta9=" << metrics.delta9 << "\n";
+    std::cout << "R9=" << metrics.r9 << "\n";
+    std::cout << "first_10_complete_with_nev_24=" << (metrics.first_10_complete ? "true" : "false") << "\n";
+    if (!metrics.first_10_complete) {
+        std::cout << "sectors_needing_larger_nev=";
+        for (size_t i = 0; i < metrics.incomplete_sectors.size(); ++i) {
+            if (i != 0) {
+                std::cout << ";";
+            }
+            std::cout << "(" << metrics.incomplete_sectors[i].K1 << "," << metrics.incomplete_sectors[i].K2 << ")";
+        }
+        std::cout << "\n";
+    }
+    std::cout << "summary=analysis/spinful_Nphi12_lambda0/all_sector_lambda0_summary.txt\n";
+    std::cout << "global_levels=analysis/spinful_Nphi12_lambda0/global_lowest_levels.csv\n";
+}
+
 std::string parse_stage(int argc, char** argv) {
     for (int i = 1; i + 1 < argc; ++i) {
         if (std::string(argv[i]) == "--stage") {
             return argv[i + 1];
         }
     }
-    throw std::runtime_error("usage: preflight_spinful_Nphi12 --stage dimension|matrix|lambda0-slepc|lambda1-slepc [--nev 12]");
+    throw std::runtime_error("usage: preflight_spinful_Nphi12 --stage dimension|matrix|lambda0-slepc|lambda1-slepc|all-sector-lambda0 [--nev 12]");
 }
 
 int parse_nev(int argc, char** argv) {
@@ -670,6 +993,11 @@ int main(int argc, char** argv) {
             const Lambda1SlepcMetrics metrics = run_lambda1_slepc_stage(inputs, basis, dimensions.selected_sector, nev);
             write_lambda1_slepc_report(metrics);
             print_lambda1_slepc_report(metrics);
+        } else if (stage == "all-sector-lambda0") {
+            const AllSectorLambda0Metrics metrics = run_all_sector_lambda0_stage(inputs, basis, dimensions, nev);
+            write_global_lambda0_levels(metrics);
+            write_all_sector_lambda0_summary(metrics, dimensions);
+            print_all_sector_lambda0_summary(metrics);
         } else {
             throw std::runtime_error("unknown --stage value: " + stage);
         }
