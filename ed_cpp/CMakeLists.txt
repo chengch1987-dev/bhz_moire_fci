@@ -4,6 +4,12 @@ project(bhz_moire_fci_ed_cpp LANGUAGES CXX)
 
 find_package(Eigen3 REQUIRED)
 
+option(USE_SLEPC "Enable PETSc/SLEPc eigensolver backend" OFF)
+message(STATUS "USE_SLEPC=${USE_SLEPC}")
+message(STATUS "PETSC_DIR=$ENV{PETSC_DIR}")
+message(STATUS "PETSC_ARCH=$ENV{PETSC_ARCH}")
+message(STATUS "SLEPC_DIR=$ENV{SLEPC_DIR}")
+
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../external/spectra/include/Spectra/HermEigsSolver.h")
     set(ED_SPECTRA_DEFAULT ON)
 else()
@@ -15,6 +21,54 @@ if(ED_USE_SPECTRA)
     set(ED_SPECTRA_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../external/spectra/include")
     if(NOT EXISTS "${ED_SPECTRA_INCLUDE_DIR}/Spectra/HermEigsSolver.h")
         message(FATAL_ERROR "ED_USE_SPECTRA=ON but Spectra headers were not found under external/spectra/include")
+    endif()
+endif()
+
+if(USE_SLEPC)
+    find_package(PkgConfig QUIET)
+    set(ED_SLEPC_INCLUDE_DIRS "")
+    set(ED_SLEPC_LIBRARY_DIRS "")
+    set(ED_SLEPC_LIBRARIES "")
+    set(ED_SLEPC_COMPILE_OPTIONS "")
+    set(ED_SLEPC_LINK_OPTIONS "")
+
+    if(PkgConfig_FOUND)
+        pkg_check_modules(ED_PKG_PETSC QUIET PETSc)
+        pkg_check_modules(ED_PKG_SLEPC QUIET SLEPc)
+        if(ED_PKG_PETSC_FOUND AND ED_PKG_SLEPC_FOUND)
+            message(STATUS "Found PETSc/SLEPc via pkg-config")
+            set(ED_SLEPC_INCLUDE_DIRS ${ED_PKG_PETSC_INCLUDE_DIRS} ${ED_PKG_SLEPC_INCLUDE_DIRS})
+            set(ED_SLEPC_LIBRARY_DIRS ${ED_PKG_PETSC_LIBRARY_DIRS} ${ED_PKG_SLEPC_LIBRARY_DIRS})
+            set(ED_SLEPC_LIBRARIES ${ED_PKG_SLEPC_LIBRARIES} ${ED_PKG_PETSC_LIBRARIES})
+            set(ED_SLEPC_COMPILE_OPTIONS ${ED_PKG_PETSC_CFLAGS_OTHER} ${ED_PKG_SLEPC_CFLAGS_OTHER})
+            set(ED_SLEPC_LINK_OPTIONS ${ED_PKG_PETSC_LDFLAGS_OTHER} ${ED_PKG_SLEPC_LDFLAGS_OTHER})
+        endif()
+    endif()
+
+    if(NOT ED_SLEPC_LIBRARIES)
+        if("$ENV{PETSC_DIR}" STREQUAL "" OR "$ENV{PETSC_ARCH}" STREQUAL "" OR "$ENV{SLEPC_DIR}" STREQUAL "")
+            message(FATAL_ERROR "USE_SLEPC=ON requires PETSC_DIR, PETSC_ARCH, and SLEPC_DIR if pkg-config is unavailable")
+        endif()
+        set(ED_PETSC_ARCH_DIR "$ENV{PETSC_DIR}/$ENV{PETSC_ARCH}")
+        set(ED_SLEPC_ARCH_DIR "$ENV{SLEPC_DIR}/$ENV{PETSC_ARCH}")
+        if(NOT EXISTS "${ED_PETSC_ARCH_DIR}/include/petsc.h")
+            message(FATAL_ERROR "PETSc headers not found at ${ED_PETSC_ARCH_DIR}/include")
+        endif()
+        if(NOT EXISTS "$ENV{SLEPC_DIR}/include/slepceps.h" AND NOT EXISTS "${ED_SLEPC_ARCH_DIR}/include/slepceps.h")
+            message(FATAL_ERROR "SLEPc headers not found under SLEPC_DIR=$ENV{SLEPC_DIR}")
+        endif()
+        message(STATUS "Using PETSc/SLEPc from environment variables")
+        set(ED_SLEPC_INCLUDE_DIRS
+            "$ENV{PETSC_DIR}/include"
+            "${ED_PETSC_ARCH_DIR}/include"
+            "$ENV{SLEPC_DIR}/include"
+            "${ED_SLEPC_ARCH_DIR}/include"
+        )
+        set(ED_SLEPC_LIBRARY_DIRS
+            "${ED_SLEPC_ARCH_DIR}/lib"
+            "${ED_PETSC_ARCH_DIR}/lib"
+        )
+        set(ED_SLEPC_LIBRARIES slepc petsc)
     endif()
 endif()
 
@@ -36,6 +90,8 @@ add_library(ed_basis
     src/PhysicalManyBodyOverlap.cpp
     src/SectorHamiltonianBuilder.cpp
     src/SpinfulBasis.cpp
+    src/SpinfulDecoupledHamiltonian.cpp
+    src/SpinfulFermionOps.cpp
     src/SpinfulMomentumSector.cpp
     src/SparseDiagonalization.cpp
     src/SparseEigenMatrix.cpp
@@ -56,6 +112,22 @@ endif()
 
 enable_testing()
 
+if(USE_SLEPC)
+    add_library(ed_slepc_solver
+        src/SlepcSolver.cpp
+    )
+    target_include_directories(ed_slepc_solver
+        PUBLIC
+            ${CMAKE_CURRENT_SOURCE_DIR}/include
+        PRIVATE
+            ${ED_SLEPC_INCLUDE_DIRS}
+    )
+    target_compile_options(ed_slepc_solver PRIVATE ${ED_SLEPC_COMPILE_OPTIONS})
+    target_link_directories(ed_slepc_solver PRIVATE ${ED_SLEPC_LIBRARY_DIRS})
+    target_link_options(ed_slepc_solver PRIVATE ${ED_SLEPC_LINK_OPTIONS})
+    target_link_libraries(ed_slepc_solver PUBLIC ed_basis PRIVATE ${ED_SLEPC_LIBRARIES})
+endif()
+
 add_executable(test_orbital tests/test_orbital.cpp)
 target_link_libraries(test_orbital PRIVATE ed_basis)
 add_test(NAME test_orbital COMMAND test_orbital)
@@ -75,6 +147,19 @@ add_test(NAME test_spinful_basis COMMAND test_spinful_basis)
 add_executable(test_spinful_momentum_sector tests/test_spinful_momentum_sector.cpp)
 target_link_libraries(test_spinful_momentum_sector PRIVATE ed_basis)
 add_test(NAME test_spinful_momentum_sector COMMAND test_spinful_momentum_sector)
+
+add_executable(test_spinful_fermion_ops tests/test_spinful_fermion_ops.cpp)
+target_link_libraries(test_spinful_fermion_ops PRIVATE ed_basis)
+add_test(NAME test_spinful_fermion_ops COMMAND test_spinful_fermion_ops)
+
+add_executable(test_spinful_decoupled_hamiltonian tests/test_spinful_decoupled_hamiltonian.cpp)
+target_link_libraries(test_spinful_decoupled_hamiltonian PRIVATE ed_basis)
+add_test(NAME test_spinful_decoupled_hamiltonian COMMAND test_spinful_decoupled_hamiltonian)
+
+add_executable(test_spinful_lambda0_realdata tests/test_spinful_lambda0_realdata.cpp)
+target_link_libraries(test_spinful_lambda0_realdata PRIVATE ed_basis)
+target_compile_definitions(test_spinful_lambda0_realdata PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+add_test(NAME test_spinful_lambda0_realdata COMMAND test_spinful_lambda0_realdata)
 
 add_executable(test_fermion_ops tests/test_fermion_ops.cpp)
 target_link_libraries(test_fermion_ops PRIVATE ed_basis)
@@ -155,4 +240,22 @@ if(ED_USE_SPECTRA)
     target_link_libraries(test_sparse_diagonalization PRIVATE ed_basis)
     target_compile_definitions(test_sparse_diagonalization PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
     add_test(NAME test_sparse_diagonalization COMMAND test_sparse_diagonalization)
+endif()
+
+if(USE_SLEPC)
+    add_executable(test_slepc_smoke tests/test_slepc_smoke.cpp)
+    target_include_directories(test_slepc_smoke PRIVATE ${ED_SLEPC_INCLUDE_DIRS})
+    target_compile_options(test_slepc_smoke PRIVATE ${ED_SLEPC_COMPILE_OPTIONS})
+    target_link_directories(test_slepc_smoke PRIVATE ${ED_SLEPC_LIBRARY_DIRS})
+    target_link_options(test_slepc_smoke PRIVATE ${ED_SLEPC_LINK_OPTIONS})
+    target_link_libraries(test_slepc_smoke PRIVATE ${ED_SLEPC_LIBRARIES})
+    add_test(NAME test_slepc_smoke COMMAND test_slepc_smoke)
+
+    add_executable(test_slepc_ed_matrix_adapter tests/test_slepc_ed_matrix_adapter.cpp)
+    target_include_directories(test_slepc_ed_matrix_adapter PRIVATE ${ED_SLEPC_INCLUDE_DIRS})
+    target_compile_options(test_slepc_ed_matrix_adapter PRIVATE ${ED_SLEPC_COMPILE_OPTIONS})
+    target_link_directories(test_slepc_ed_matrix_adapter PRIVATE ${ED_SLEPC_LIBRARY_DIRS})
+    target_link_options(test_slepc_ed_matrix_adapter PRIVATE ${ED_SLEPC_LINK_OPTIONS})
+    target_link_libraries(test_slepc_ed_matrix_adapter PRIVATE ed_slepc_solver ${ED_SLEPC_LIBRARIES})
+    add_test(NAME test_slepc_ed_matrix_adapter COMMAND test_slepc_ed_matrix_adapter)
 endif()
