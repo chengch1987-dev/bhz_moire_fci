@@ -1,0 +1,8 @@
+python_reference_spectrum_available=true
+python_reference_path=/home/cc/work/bhz_moire_fci/ed_cpp/../figures/ed/scan_qwz_projected/spectra/3x6_Ne6_flat_gaussian_alpha10_g1_spectrum.csv
+compared_levels=180
+max_abs_energy_difference=4.4519943287468777e-14
+sector_labels_match=true
+python_w3=0.00050512545898451222
+python_delta3=0.020557357669712117
+python_R3=40.697528315123854

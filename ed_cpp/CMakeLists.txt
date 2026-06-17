@@ -233,6 +233,14 @@ add_executable(scan_spinful_lambda_small apps/scan_spinful_lambda_small.cpp)
 target_link_libraries(scan_spinful_lambda_small PRIVATE ed_basis)
 target_compile_definitions(scan_spinful_lambda_small PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
 
+add_executable(analyze_spinless_parent_Nphi12 apps/analyze_spinless_parent_Nphi12.cpp)
+target_link_libraries(analyze_spinless_parent_Nphi12 PRIVATE ed_basis)
+target_compile_definitions(analyze_spinless_parent_Nphi12 PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+
+add_executable(analyze_spinless_parent_Nphi18 apps/analyze_spinless_parent_Nphi18.cpp)
+target_link_libraries(analyze_spinless_parent_Nphi18 PRIVATE ed_basis)
+target_compile_definitions(analyze_spinless_parent_Nphi18 PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+
 add_executable(test_manybody_chern_helpers tests/test_manybody_chern_helpers.cpp)
 target_link_libraries(test_manybody_chern_helpers PRIVATE ed_basis)
 add_test(NAME test_manybody_chern_helpers COMMAND test_manybody_chern_helpers)
