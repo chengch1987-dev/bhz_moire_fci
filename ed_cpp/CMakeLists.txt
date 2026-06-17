@@ -92,6 +92,7 @@ add_library(ed_basis
     src/SpinfulBasis.cpp
     src/SpinfulDecoupledHamiltonian.cpp
     src/SpinfulFermionOps.cpp
+    src/SpinfulInterspinHamiltonian.cpp
     src/SpinfulMomentumSector.cpp
     src/SparseDiagonalization.cpp
     src/SparseEigenMatrix.cpp
@@ -155,6 +156,11 @@ add_test(NAME test_spinful_fermion_ops COMMAND test_spinful_fermion_ops)
 add_executable(test_spinful_decoupled_hamiltonian tests/test_spinful_decoupled_hamiltonian.cpp)
 target_link_libraries(test_spinful_decoupled_hamiltonian PRIVATE ed_basis)
 add_test(NAME test_spinful_decoupled_hamiltonian COMMAND test_spinful_decoupled_hamiltonian)
+
+add_executable(test_spinful_interspin_hamiltonian tests/test_spinful_interspin_hamiltonian.cpp)
+target_link_libraries(test_spinful_interspin_hamiltonian PRIVATE ed_basis)
+target_compile_definitions(test_spinful_interspin_hamiltonian PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+add_test(NAME test_spinful_interspin_hamiltonian COMMAND test_spinful_interspin_hamiltonian)
 
 add_executable(test_spinful_lambda0_realdata tests/test_spinful_lambda0_realdata.cpp)
 target_link_libraries(test_spinful_lambda0_realdata PRIVATE ed_basis)
