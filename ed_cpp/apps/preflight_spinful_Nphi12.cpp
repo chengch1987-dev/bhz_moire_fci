@@ -89,6 +89,21 @@ struct SlepcStageMetrics {
     std::vector<double> expected_product_eigenvalues;
 };
 
+struct Lambda1SlepcMetrics {
+    SectorDimension sector{0, 0, 0};
+    int nev_requested = 0;
+    int nev_converged = 0;
+    size_t nnz_total_lambda1 = 0;
+    double hermiticity_total_lambda1 = 0.0;
+    double max_residual = 0.0;
+    double max_imaginary_part = 0.0;
+    bool all_eigenvalues_finite = true;
+    double seconds_build = 0.0;
+    double seconds_solve = 0.0;
+    long rss_kb_after_solve = -1;
+    std::vector<double> eigenvalues;
+};
+
 void write_slepc_report(const SlepcStageMetrics& metrics);
 void print_slepc_report(const SlepcStageMetrics& metrics);
 
@@ -211,6 +226,28 @@ void add_entries(SparseMatrixBuilder& target, const SparseMatrixBuilder& source,
     for (const auto& entry : source.entries()) {
         target.add(entry.row, entry.col, scale * entry.value);
     }
+}
+
+SparseMatrixBuilder build_total_lambda1_matrix(
+    const Inputs& inputs,
+    const SpinfulMomentumSector& sector
+) {
+    const SpinfulDecoupledHamiltonian decoupled_builder(sector, Norb);
+    const SpinfulInterspinHamiltonian interspin_builder(sector, Norb);
+    SparseMatrixBuilder total(static_cast<int>(sector.size()), static_cast<int>(sector.size()));
+    {
+        const auto Hdec = decoupled_builder.build_sparse(
+            inputs.same_spin_terms.one_body_terms,
+            inputs.same_spin_terms.two_body_terms
+        );
+        add_entries(total, Hdec, {1.0, 0.0});
+    }
+    {
+        const auto Hud = interspin_builder.build_sparse(inputs.interspin_terms);
+        add_entries(total, Hud, {1.0, 0.0});
+    }
+    total.finalize();
+    return total;
 }
 
 MatrixBuildMetrics run_matrix_stage(const Inputs& inputs, const SpinfulBasis& basis, const SectorDimension& selected) {
@@ -469,13 +506,118 @@ void print_slepc_report(const SlepcStageMetrics& metrics) {
     std::cout << "report=analysis/spinful_Nphi12_preflight/one_sector_lambda0_slepc.txt\n";
 }
 
+Lambda1SlepcMetrics run_lambda1_slepc_stage(
+    const Inputs& inputs,
+    const SpinfulBasis& basis,
+    const SectorDimension& selected,
+    int nev
+) {
+    const SpinfulMomentumSector sector(basis, selected.K1, selected.K2);
+    if (sector.size() != selected.dimension) {
+        throw std::runtime_error("selected spinful sector dimension changed");
+    }
+    if (nev <= 0 || nev >= static_cast<int>(sector.size())) {
+        throw std::runtime_error("invalid nev for selected spinful sector");
+    }
+
+    const auto build_start = Clock::now();
+    auto Htotal = build_total_lambda1_matrix(inputs, sector);
+    const auto build_stop = Clock::now();
+    const double hermiticity = max_sparse_hermiticity_error(Htotal);
+    if (hermiticity > SparseHermiticityTolerance) {
+        throw std::runtime_error("lambda=1 SLEPc preflight matrix exceeded Hermiticity tolerance");
+    }
+
+    const auto solve_start = Clock::now();
+    const auto slepc = solve_hermitian_smallest_eigenvalues_with_slepc(Htotal, nev, 1e-12, 10000);
+    const auto solve_stop = Clock::now();
+    if (slepc.num_converged < nev) {
+        throw std::runtime_error("SLEPc converged fewer eigenpairs than requested");
+    }
+    if (slepc.eigenvalues.size() != static_cast<size_t>(nev)) {
+        throw std::runtime_error("SLEPc returned an unexpected number of eigenvalues");
+    }
+
+    Lambda1SlepcMetrics metrics;
+    metrics.sector = selected;
+    metrics.nev_requested = nev;
+    metrics.nev_converged = slepc.num_converged;
+    metrics.nnz_total_lambda1 = Htotal.entries().size();
+    metrics.hermiticity_total_lambda1 = hermiticity;
+    metrics.max_residual = slepc.max_residual;
+    metrics.max_imaginary_part = 0.0;
+    metrics.seconds_build = elapsed_seconds(build_start, build_stop);
+    metrics.seconds_solve = elapsed_seconds(solve_start, solve_stop);
+    metrics.rss_kb_after_solve = current_rss_kb();
+    metrics.eigenvalues = slepc.eigenvalues;
+    for (const double value : metrics.eigenvalues) {
+        if (!std::isfinite(value)) {
+            metrics.all_eigenvalues_finite = false;
+        }
+    }
+    if (!metrics.all_eigenvalues_finite) {
+        throw std::runtime_error("SLEPc returned a non-finite eigenvalue");
+    }
+    return metrics;
+}
+
+void write_lambda1_slepc_report(const Lambda1SlepcMetrics& metrics) {
+    ensure_output_dir();
+    std::ofstream report(output_dir() / "one_sector_lambda1_slepc.txt");
+    if (!report) {
+        throw std::runtime_error("failed to write lambda=1 SLEPc report");
+    }
+    report << std::setprecision(17);
+    report << "stage=lambda1-slepc\n";
+    report << "note=one-sector preflight only; not a physical all-sector result\n";
+    report << "system=N1xN2_3x4_Nup4_Ndown4\n";
+    report << "lambda=1\n";
+    report << "selected_sector_K1=" << metrics.sector.K1 << "\n";
+    report << "selected_sector_K2=" << metrics.sector.K2 << "\n";
+    report << "sector_dimension=" << metrics.sector.dimension << "\n";
+    report << "nnz_H_lambda1=" << metrics.nnz_total_lambda1 << "\n";
+    report << "hermiticity_H_lambda1=" << metrics.hermiticity_total_lambda1 << "\n";
+    report << "nev_requested=" << metrics.nev_requested << "\n";
+    report << "nev_converged=" << metrics.nev_converged << "\n";
+    report << "max_slepc_residual=" << metrics.max_residual << "\n";
+    report << "all_eigenvalues_finite=" << (metrics.all_eigenvalues_finite ? "true" : "false") << "\n";
+    report << "max_imaginary_part=" << metrics.max_imaginary_part << "\n";
+    report << "seconds_build_H_lambda1=" << metrics.seconds_build << "\n";
+    report << "seconds_solve=" << metrics.seconds_solve << "\n";
+    report << "rss_kb_after_solve=" << metrics.rss_kb_after_solve << "\n";
+    report << "memory_note=peak RSS is measured externally with /usr/bin/time -v\n";
+    report << "build_note=H_dec and H_ud are not kept simultaneously; each is copied into H_lambda1 in a separate scope\n";
+    report << "eigenvalues=index,slepc\n";
+    for (size_t i = 0; i < metrics.eigenvalues.size(); ++i) {
+        report << i << "," << metrics.eigenvalues[i] << "\n";
+    }
+}
+
+void print_lambda1_slepc_report(const Lambda1SlepcMetrics& metrics) {
+    std::cout << std::setprecision(17);
+    std::cout << "stage=lambda1-slepc\n";
+    std::cout << "selected_sector=(" << metrics.sector.K1 << "," << metrics.sector.K2 << ")\n";
+    std::cout << "sector_dimension=" << metrics.sector.dimension << "\n";
+    std::cout << "nnz_H_lambda1=" << metrics.nnz_total_lambda1 << "\n";
+    std::cout << "hermiticity_H_lambda1=" << metrics.hermiticity_total_lambda1 << "\n";
+    std::cout << "nev_requested=" << metrics.nev_requested << "\n";
+    std::cout << "nev_converged=" << metrics.nev_converged << "\n";
+    std::cout << "max_slepc_residual=" << metrics.max_residual << "\n";
+    std::cout << "all_eigenvalues_finite=" << (metrics.all_eigenvalues_finite ? "true" : "false") << "\n";
+    std::cout << "max_imaginary_part=" << metrics.max_imaginary_part << "\n";
+    for (size_t i = 0; i < metrics.eigenvalues.size(); ++i) {
+        std::cout << "eigenvalue_" << i << "=" << metrics.eigenvalues[i] << "\n";
+    }
+    std::cout << "report=analysis/spinful_Nphi12_preflight/one_sector_lambda1_slepc.txt\n";
+}
+
 std::string parse_stage(int argc, char** argv) {
     for (int i = 1; i + 1 < argc; ++i) {
         if (std::string(argv[i]) == "--stage") {
             return argv[i + 1];
         }
     }
-    throw std::runtime_error("usage: preflight_spinful_Nphi12 --stage dimension|matrix|lambda0-slepc [--nev 12]");
+    throw std::runtime_error("usage: preflight_spinful_Nphi12 --stage dimension|matrix|lambda0-slepc|lambda1-slepc [--nev 12]");
 }
 
 int parse_nev(int argc, char** argv) {
@@ -524,6 +666,10 @@ int main(int argc, char** argv) {
             const SlepcStageMetrics metrics = run_lambda0_slepc_stage(inputs, basis, dimensions.selected_sector, nev);
             write_slepc_report(metrics);
             print_slepc_report(metrics);
+        } else if (stage == "lambda1-slepc") {
+            const Lambda1SlepcMetrics metrics = run_lambda1_slepc_stage(inputs, basis, dimensions.selected_sector, nev);
+            write_lambda1_slepc_report(metrics);
+            print_lambda1_slepc_report(metrics);
         } else {
             throw std::runtime_error("unknown --stage value: " + stage);
         }

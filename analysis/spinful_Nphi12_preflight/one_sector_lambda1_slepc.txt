@@ -1,0 +1,32 @@
+stage=lambda1-slepc
+note=one-sector preflight only; not a physical all-sector result
+system=N1xN2_3x4_Nup4_Ndown4
+lambda=1
+selected_sector_K1=0
+selected_sector_K2=0
+sector_dimension=20439
+nnz_H_lambda1=2620599
+hermiticity_H_lambda1=3.9754079657801831e-17
+nev_requested=12
+nev_converged=12
+max_slepc_residual=7.3373102937954254e-12
+all_eigenvalues_finite=true
+max_imaginary_part=0
+seconds_build_H_lambda1=1.5391223949999999
+seconds_solve=2.4370312780000001
+rss_kb_after_solve=214260
+memory_note=peak RSS is measured externally with /usr/bin/time -v
+build_note=H_dec and H_ud are not kept simultaneously; each is copied into H_lambda1 in a separate scope
+eigenvalues=index,slepc
+0,7.8161296070797999
+1,7.8594904819557678
+2,7.8622487221459041
+3,7.8703429968181391
+4,7.8736140513721073
+5,7.8805001739099403
+6,7.8807395794338255
+7,7.8817476111247196
+8,7.8818352897827646
+9,7.8819060930005049
+10,7.8843126805372172
+11,7.8899205619941339
