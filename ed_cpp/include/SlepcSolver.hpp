@@ -7,6 +7,7 @@
 struct SlepcEigenResult {
     std::vector<double> eigenvalues;
     double max_residual;
+    int num_converged;
 };
 
 SlepcEigenResult solve_hermitian_smallest_eigenvalues_with_slepc(

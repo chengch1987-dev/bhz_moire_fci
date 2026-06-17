@@ -105,7 +105,11 @@ SlepcEigenResult solve_hermitian_smallest_eigenvalues_with_slepc(
         check_petsc(EPSSetOperators(eps, matrix, nullptr), "EPSSetOperators");
         check_petsc(EPSSetProblemType(eps, EPS_HEP), "EPSSetProblemType(EPS_HEP)");
         check_petsc(EPSSetWhichEigenpairs(eps, EPS_SMALLEST_REAL), "EPSSetWhichEigenpairs(EPS_SMALLEST_REAL)");
-        check_petsc(EPSSetDimensions(eps, to_petsc_int(num_eigs, "num_eigs"), PETSC_DECIDE, PETSC_DECIDE), "EPSSetDimensions");
+        const int ncv = std::min(builder.nrows(), std::max(num_eigs + 20, 3 * num_eigs));
+        check_petsc(
+            EPSSetDimensions(eps, to_petsc_int(num_eigs, "num_eigs"), to_petsc_int(ncv, "ncv"), PETSC_DECIDE),
+            "EPSSetDimensions"
+        );
         check_petsc(EPSSetTolerances(eps, tolerance, to_petsc_int(max_iter, "max_iter")), "EPSSetTolerances");
         check_petsc(EPSSetFromOptions(eps), "EPSSetFromOptions");
         check_petsc(EPSSolve(eps), "EPSSolve");
@@ -134,6 +138,7 @@ SlepcEigenResult solve_hermitian_smallest_eigenvalues_with_slepc(
 
         SlepcEigenResult result;
         result.max_residual = 0.0;
+        result.num_converged = static_cast<int>(nconv);
         result.eigenvalues.reserve(eigenvalue_residuals.size());
         for (const auto& item : eigenvalue_residuals) {
             result.eigenvalues.push_back(item.first);

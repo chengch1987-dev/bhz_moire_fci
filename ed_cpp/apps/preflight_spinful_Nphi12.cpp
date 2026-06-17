@@ -1,0 +1,541 @@
+#include "Basis.hpp"
+#include "DenseDiagonalization.hpp"
+#include "HamiltonianTermInput.hpp"
+#include "MomentumSector.hpp"
+#include "SectorHamiltonianBuilder.hpp"
+#include "SlepcSolver.hpp"
+#include "SparseDiagonalization.hpp"
+#include "SparseMatrixBuilder.hpp"
+#include "SpinfulBasis.hpp"
+#include "SpinfulDecoupledHamiltonian.hpp"
+#include "SpinfulInterspinHamiltonian.hpp"
+#include "SpinfulMomentumSector.hpp"
+
+#include <slepceps.h>
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <complex>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <map>
+#include <stdexcept>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
+
+namespace {
+
+constexpr int N1 = 3;
+constexpr int N2 = 4;
+constexpr int Np = 4;
+constexpr int Norb = N1 * N2;
+constexpr size_t ExpectedSpinfulDimension = 245025;
+constexpr double SparseHermiticityTolerance = 1e-10;
+constexpr double ProductSpectrumTolerance = 1e-8;
+
+using Momentum = std::pair<int, int>;
+using Clock = std::chrono::steady_clock;
+
+struct Inputs {
+    HamiltonianTermInput same_spin_terms;
+    std::vector<InterspinDensityTransferTerm> raw_interspin_terms;
+    std::vector<InterspinDensityTransferTerm> interspin_terms;
+};
+
+struct SectorDimension {
+    int K1;
+    int K2;
+    size_t dimension;
+};
+
+struct DimensionSummary {
+    std::vector<SectorDimension> sectors;
+    size_t total_dimension = 0;
+    size_t max_sector_dimension = 0;
+    SectorDimension selected_sector{0, 0, 0};
+};
+
+struct MatrixBuildMetrics {
+    SectorDimension sector{0, 0, 0};
+    size_t nnz_dec = 0;
+    size_t nnz_ud = 0;
+    size_t nnz_total_lambda1 = 0;
+    double hermiticity_dec = 0.0;
+    double hermiticity_ud = 0.0;
+    double hermiticity_total_lambda1 = 0.0;
+    double seconds_dec = 0.0;
+    double seconds_ud = 0.0;
+    double seconds_total_lambda1 = 0.0;
+    long rss_kb_after_dec = -1;
+    long rss_kb_after_ud = -1;
+    long rss_kb_after_total = -1;
+};
+
+struct SlepcStageMetrics {
+    SectorDimension sector{0, 0, 0};
+    int nev_requested = 0;
+    int nev_converged = 0;
+    size_t nnz_dec = 0;
+    double hermiticity_dec = 0.0;
+    double max_residual = 0.0;
+    double max_product_spectrum_error = 0.0;
+    long rss_kb_after_solve = -1;
+    std::vector<double> eigenvalues;
+    std::vector<double> expected_product_eigenvalues;
+};
+
+void write_slepc_report(const SlepcStageMetrics& metrics);
+void print_slepc_report(const SlepcStageMetrics& metrics);
+
+std::string repo_path(const std::string& relative) {
+    return std::string(ED_CPP_REPO_ROOT) + "/" + relative;
+}
+
+std::filesystem::path output_dir() {
+    return repo_path("analysis/spinful_Nphi12_preflight");
+}
+
+void ensure_output_dir() {
+    std::filesystem::create_directories(output_dir());
+}
+
+long current_rss_kb() {
+    std::ifstream status("/proc/self/status");
+    std::string key;
+    while (status >> key) {
+        if (key == "VmRSS:") {
+            long value = -1;
+            std::string unit;
+            status >> value >> unit;
+            return value;
+        }
+        std::string rest;
+        std::getline(status, rest);
+    }
+    return -1;
+}
+
+double elapsed_seconds(Clock::time_point start, Clock::time_point stop) {
+    return std::chrono::duration<double>(stop - start).count();
+}
+
+Inputs load_inputs() {
+    const std::string prefix =
+        "data/ed_inputs/qwz_projected_m-1p3_aM8_V0p85_b83_N1xN2_3x4";
+    Inputs inputs{
+        HamiltonianTermInput::read(
+            repo_path(prefix + "_one_body.csv"),
+            repo_path(prefix + "_two_body.csv"),
+            Norb
+        ),
+        read_interspin_density_transfer_csv(repo_path(prefix + "_interspin_ud.csv"), Norb),
+        {},
+    };
+    inputs.interspin_terms = hermitian_interspin_density_terms(inputs.raw_interspin_terms);
+    return inputs;
+}
+
+DimensionSummary compute_dimension_summary(const SpinfulBasis& basis) {
+    DimensionSummary summary;
+    for (int K2 = 0; K2 < N2; ++K2) {
+        for (int K1 = 0; K1 < N1; ++K1) {
+            const SpinfulMomentumSector sector(basis, K1, K2);
+            const SectorDimension dim{K1, K2, sector.size()};
+            summary.sectors.push_back(dim);
+            summary.total_dimension += dim.dimension;
+            if (dim.dimension > summary.max_sector_dimension) {
+                summary.max_sector_dimension = dim.dimension;
+                summary.selected_sector = dim;
+            }
+        }
+    }
+    return summary;
+}
+
+void assert_dimension_summary(const DimensionSummary& summary) {
+    if (summary.total_dimension != ExpectedSpinfulDimension) {
+        throw std::runtime_error("spinful sector dimensions do not sum to expected full dimension");
+    }
+    if (summary.sectors.size() != static_cast<size_t>(N1 * N2)) {
+        throw std::runtime_error("unexpected number of spinful total momentum sectors");
+    }
+}
+
+void write_dimension_report(const DimensionSummary& summary, const Inputs& inputs) {
+    ensure_output_dir();
+    std::ofstream report(output_dir() / "dimension_dry_run.txt");
+    if (!report) {
+        throw std::runtime_error("failed to write dimension dry-run report");
+    }
+    report << "system=N1xN2_3x4_Nup4_Ndown4\n";
+    report << "Nphi=12\n";
+    report << "expected_full_spinful_dimension=245025\n";
+    report << "total_momentum_sectors=" << summary.sectors.size() << "\n";
+    report << "dimension_sum=" << summary.total_dimension << "\n";
+    report << "max_sector_dimension=" << summary.max_sector_dimension << "\n";
+    report << "selected_sector_K1=" << summary.selected_sector.K1 << "\n";
+    report << "selected_sector_K2=" << summary.selected_sector.K2 << "\n";
+    report << "selected_sector_dimension=" << summary.selected_sector.dimension << "\n";
+    report << "one_body_rows_loaded=" << inputs.same_spin_terms.one_body_terms.size() << "\n";
+    report << "two_body_rows_loaded=" << inputs.same_spin_terms.two_body_terms.size() << "\n";
+    report << "direct_interspin_raw_rows_loaded=" << inputs.raw_interspin_terms.size() << "\n";
+    report << "direct_interspin_hermitian_completed_terms=" << inputs.interspin_terms.size() << "\n";
+    report << "sector_dimensions=K1,K2,dimension\n";
+    for (const auto& sector : summary.sectors) {
+        report << sector.K1 << "," << sector.K2 << "," << sector.dimension << "\n";
+    }
+}
+
+void print_dimension_report(const DimensionSummary& summary, const Inputs& inputs) {
+    std::cout << "stage=dimension\n";
+    std::cout << "system=N1xN2_3x4_Nup4_Ndown4\n";
+    std::cout << "dimension_sum=" << summary.total_dimension << "\n";
+    std::cout << "max_sector_dimension=" << summary.max_sector_dimension << "\n";
+    std::cout << "selected_sector=(" << summary.selected_sector.K1 << "," << summary.selected_sector.K2 << ")\n";
+    std::cout << "selected_sector_dimension=" << summary.selected_sector.dimension << "\n";
+    std::cout << "one_body_rows_loaded=" << inputs.same_spin_terms.one_body_terms.size() << "\n";
+    std::cout << "two_body_rows_loaded=" << inputs.same_spin_terms.two_body_terms.size() << "\n";
+    std::cout << "direct_interspin_raw_rows_loaded=" << inputs.raw_interspin_terms.size() << "\n";
+    for (const auto& sector : summary.sectors) {
+        std::cout << "sector_K=(" << sector.K1 << "," << sector.K2 << ") dimension=" << sector.dimension << "\n";
+    }
+    std::cout << "report=analysis/spinful_Nphi12_preflight/dimension_dry_run.txt\n";
+}
+
+void add_entries(SparseMatrixBuilder& target, const SparseMatrixBuilder& source, std::complex<double> scale) {
+    for (const auto& entry : source.entries()) {
+        target.add(entry.row, entry.col, scale * entry.value);
+    }
+}
+
+MatrixBuildMetrics run_matrix_stage(const Inputs& inputs, const SpinfulBasis& basis, const SectorDimension& selected) {
+    MatrixBuildMetrics metrics;
+    metrics.sector = selected;
+    const SpinfulMomentumSector sector(basis, selected.K1, selected.K2);
+    if (sector.size() != selected.dimension) {
+        throw std::runtime_error("selected spinful sector dimension changed");
+    }
+    const SpinfulDecoupledHamiltonian decoupled_builder(sector, Norb);
+    const SpinfulInterspinHamiltonian interspin_builder(sector, Norb);
+
+    {
+        const auto start = Clock::now();
+        const auto Hdec = decoupled_builder.build_sparse(
+            inputs.same_spin_terms.one_body_terms,
+            inputs.same_spin_terms.two_body_terms
+        );
+        const auto stop = Clock::now();
+        metrics.seconds_dec = elapsed_seconds(start, stop);
+        metrics.nnz_dec = Hdec.entries().size();
+        metrics.hermiticity_dec = max_sparse_hermiticity_error(Hdec);
+        metrics.rss_kb_after_dec = current_rss_kb();
+    }
+
+    {
+        const auto start = Clock::now();
+        const auto Hud = interspin_builder.build_sparse(inputs.interspin_terms);
+        const auto stop = Clock::now();
+        metrics.seconds_ud = elapsed_seconds(start, stop);
+        metrics.nnz_ud = Hud.entries().size();
+        metrics.hermiticity_ud = max_sparse_hermiticity_error(Hud);
+        metrics.rss_kb_after_ud = current_rss_kb();
+    }
+
+    {
+        SparseMatrixBuilder total(static_cast<int>(sector.size()), static_cast<int>(sector.size()));
+        const auto start = Clock::now();
+        {
+            const auto Hdec = decoupled_builder.build_sparse(
+                inputs.same_spin_terms.one_body_terms,
+                inputs.same_spin_terms.two_body_terms
+            );
+            add_entries(total, Hdec, {1.0, 0.0});
+        }
+        {
+            const auto Hud = interspin_builder.build_sparse(inputs.interspin_terms);
+            add_entries(total, Hud, {1.0, 0.0});
+        }
+        total.finalize();
+        const auto stop = Clock::now();
+        metrics.seconds_total_lambda1 = elapsed_seconds(start, stop);
+        metrics.nnz_total_lambda1 = total.entries().size();
+        metrics.hermiticity_total_lambda1 = max_sparse_hermiticity_error(total);
+        metrics.rss_kb_after_total = current_rss_kb();
+    }
+
+    if (metrics.hermiticity_dec > SparseHermiticityTolerance ||
+        metrics.hermiticity_ud > SparseHermiticityTolerance ||
+        metrics.hermiticity_total_lambda1 > SparseHermiticityTolerance) {
+        throw std::runtime_error("one-sector sparse matrix preflight exceeded Hermiticity tolerance");
+    }
+    return metrics;
+}
+
+void write_matrix_report(const MatrixBuildMetrics& metrics) {
+    ensure_output_dir();
+    std::ofstream report(output_dir() / "one_sector_matrix_build.txt");
+    if (!report) {
+        throw std::runtime_error("failed to write matrix build report");
+    }
+    report << std::setprecision(17);
+    report << "stage=matrix\n";
+    report << "system=N1xN2_3x4_Nup4_Ndown4\n";
+    report << "selected_sector_K1=" << metrics.sector.K1 << "\n";
+    report << "selected_sector_K2=" << metrics.sector.K2 << "\n";
+    report << "sector_dimension=" << metrics.sector.dimension << "\n";
+    report << "nnz_H_dec=" << metrics.nnz_dec << "\n";
+    report << "nnz_H_ud=" << metrics.nnz_ud << "\n";
+    report << "nnz_H_total_lambda1=" << metrics.nnz_total_lambda1 << "\n";
+    report << "hermiticity_H_dec=" << metrics.hermiticity_dec << "\n";
+    report << "hermiticity_H_ud=" << metrics.hermiticity_ud << "\n";
+    report << "hermiticity_H_total_lambda1=" << metrics.hermiticity_total_lambda1 << "\n";
+    report << "seconds_H_dec=" << metrics.seconds_dec << "\n";
+    report << "seconds_H_ud=" << metrics.seconds_ud << "\n";
+    report << "seconds_H_total_lambda1=" << metrics.seconds_total_lambda1 << "\n";
+    report << "rss_kb_after_H_dec=" << metrics.rss_kb_after_dec << "\n";
+    report << "rss_kb_after_H_ud=" << metrics.rss_kb_after_ud << "\n";
+    report << "rss_kb_after_H_total_lambda1=" << metrics.rss_kb_after_total << "\n";
+    report << "memory_note=peak RSS is measured externally with /usr/bin/time -v\n";
+    report << "total_build_note=H_dec and H_ud are not kept simultaneously; each is copied into H_total in a separate scope\n";
+}
+
+void print_matrix_report(const MatrixBuildMetrics& metrics) {
+    std::cout << std::setprecision(17);
+    std::cout << "stage=matrix\n";
+    std::cout << "selected_sector=(" << metrics.sector.K1 << "," << metrics.sector.K2 << ")\n";
+    std::cout << "sector_dimension=" << metrics.sector.dimension << "\n";
+    std::cout << "nnz_H_dec=" << metrics.nnz_dec << "\n";
+    std::cout << "nnz_H_ud=" << metrics.nnz_ud << "\n";
+    std::cout << "nnz_H_total_lambda1=" << metrics.nnz_total_lambda1 << "\n";
+    std::cout << "hermiticity_H_dec=" << metrics.hermiticity_dec << "\n";
+    std::cout << "hermiticity_H_ud=" << metrics.hermiticity_ud << "\n";
+    std::cout << "hermiticity_H_total_lambda1=" << metrics.hermiticity_total_lambda1 << "\n";
+    std::cout << "report=analysis/spinful_Nphi12_preflight/one_sector_matrix_build.txt\n";
+}
+
+std::map<Momentum, std::vector<double>> build_spinless_spectra(const HamiltonianTermInput& terms) {
+    const FullBasis basis(N1, N2, Np);
+    std::map<Momentum, std::vector<double>> spectra;
+    for (int K2 = 0; K2 < N2; ++K2) {
+        for (int K1 = 0; K1 < N1; ++K1) {
+            const MomentumSector sector(basis, K1, K2);
+            const SectorHamiltonianBuilder builder(sector, Norb);
+            const auto matrix = builder.build_sparse(terms.one_body_terms, terms.two_body_terms);
+            spectra[{K1, K2}] = diagonalize_dense_hermitian(matrix, -1, 1e-12).eigenvalues;
+        }
+    }
+    return spectra;
+}
+
+std::vector<double> expected_product_spectrum(
+    const std::map<Momentum, std::vector<double>>& spinless_spectra,
+    int total_K1,
+    int total_K2
+) {
+    std::vector<double> expected;
+    for (int up_K2 = 0; up_K2 < N2; ++up_K2) {
+        for (int up_K1 = 0; up_K1 < N1; ++up_K1) {
+            const int down_K1 = (total_K1 - up_K1 + N1) % N1;
+            const int down_K2 = (total_K2 - up_K2 + N2) % N2;
+            const auto& up = spinless_spectra.at({up_K1, up_K2});
+            const auto& down = spinless_spectra.at({down_K1, down_K2});
+            for (const double up_energy : up) {
+                for (const double down_energy : down) {
+                    expected.push_back(up_energy + down_energy);
+                }
+            }
+        }
+    }
+    std::sort(expected.begin(), expected.end());
+    return expected;
+}
+
+SlepcStageMetrics run_lambda0_slepc_stage(
+    const Inputs& inputs,
+    const SpinfulBasis& basis,
+    const SectorDimension& selected,
+    int nev
+) {
+    const SpinfulMomentumSector sector(basis, selected.K1, selected.K2);
+    if (sector.size() != selected.dimension) {
+        throw std::runtime_error("selected spinful sector dimension changed");
+    }
+    if (nev <= 0 || nev >= static_cast<int>(sector.size())) {
+        throw std::runtime_error("invalid nev for selected spinful sector");
+    }
+
+    const SpinfulDecoupledHamiltonian decoupled_builder(sector, Norb);
+    const auto Hdec = decoupled_builder.build_sparse(
+        inputs.same_spin_terms.one_body_terms,
+        inputs.same_spin_terms.two_body_terms
+    );
+    const double hermiticity = max_sparse_hermiticity_error(Hdec);
+    if (hermiticity > SparseHermiticityTolerance) {
+        throw std::runtime_error("lambda=0 SLEPc preflight matrix exceeded Hermiticity tolerance");
+    }
+
+    const int slepc_nev = std::min(static_cast<int>(sector.size()) - 1, nev + 12);
+    const auto slepc = solve_hermitian_smallest_eigenvalues_with_slepc(Hdec, slepc_nev, 1e-12, 10000);
+    if (slepc.num_converged < nev) {
+        throw std::runtime_error("SLEPc converged fewer eigenpairs than requested");
+    }
+    if (slepc.eigenvalues.size() < static_cast<size_t>(nev)) {
+        throw std::runtime_error("SLEPc returned an unexpected number of eigenvalues");
+    }
+
+    for (const double value : slepc.eigenvalues) {
+        if (!std::isfinite(value)) {
+            throw std::runtime_error("SLEPc returned a non-finite eigenvalue");
+        }
+    }
+
+    const auto spinless_spectra = build_spinless_spectra(inputs.same_spin_terms);
+    const auto product = expected_product_spectrum(spinless_spectra, selected.K1, selected.K2);
+    if (product.size() != sector.size()) {
+        throw std::runtime_error("product spectrum size does not match selected spinful sector dimension");
+    }
+
+    double max_product_error = 0.0;
+    for (int i = 0; i < nev; ++i) {
+        max_product_error = std::max(
+            max_product_error,
+            std::abs(slepc.eigenvalues[static_cast<size_t>(i)] - product[static_cast<size_t>(i)])
+        );
+    }
+    SlepcStageMetrics metrics;
+    metrics.sector = selected;
+    metrics.nev_requested = nev;
+    metrics.nev_converged = slepc.num_converged;
+    metrics.nnz_dec = Hdec.entries().size();
+    metrics.hermiticity_dec = hermiticity;
+    metrics.max_residual = slepc.max_residual;
+    metrics.max_product_spectrum_error = max_product_error;
+    metrics.rss_kb_after_solve = current_rss_kb();
+    metrics.eigenvalues.assign(slepc.eigenvalues.begin(), slepc.eigenvalues.begin() + nev);
+    metrics.expected_product_eigenvalues.assign(product.begin(), product.begin() + nev);
+    if (max_product_error > ProductSpectrumTolerance) {
+        write_slepc_report(metrics);
+        print_slepc_report(metrics);
+        throw std::runtime_error("lambda=0 product-spectrum comparison exceeded tolerance");
+    }
+    return metrics;
+}
+
+void write_slepc_report(const SlepcStageMetrics& metrics) {
+    ensure_output_dir();
+    std::ofstream report(output_dir() / "one_sector_lambda0_slepc.txt");
+    if (!report) {
+        throw std::runtime_error("failed to write lambda=0 SLEPc report");
+    }
+    report << std::setprecision(17);
+    report << "stage=lambda0-slepc\n";
+    report << "system=N1xN2_3x4_Nup4_Ndown4\n";
+    report << "selected_sector_K1=" << metrics.sector.K1 << "\n";
+    report << "selected_sector_K2=" << metrics.sector.K2 << "\n";
+    report << "sector_dimension=" << metrics.sector.dimension << "\n";
+    report << "nev_requested=" << metrics.nev_requested << "\n";
+    report << "nev_converged=" << metrics.nev_converged << "\n";
+    report << "nnz_H_dec=" << metrics.nnz_dec << "\n";
+    report << "hermiticity_H_dec=" << metrics.hermiticity_dec << "\n";
+    report << "max_slepc_residual=" << metrics.max_residual << "\n";
+    report << "max_lambda0_product_spectrum_error=" << metrics.max_product_spectrum_error << "\n";
+    report << "rss_kb_after_solve=" << metrics.rss_kb_after_solve << "\n";
+    report << "memory_note=peak RSS is measured externally with /usr/bin/time -v\n";
+    report << "eigenvalues=index,slepc,product_reference\n";
+    for (size_t i = 0; i < metrics.eigenvalues.size(); ++i) {
+        report << i << "," << metrics.eigenvalues[i] << ","
+               << metrics.expected_product_eigenvalues[i] << "\n";
+    }
+}
+
+void print_slepc_report(const SlepcStageMetrics& metrics) {
+    std::cout << std::setprecision(17);
+    std::cout << "stage=lambda0-slepc\n";
+    std::cout << "selected_sector=(" << metrics.sector.K1 << "," << metrics.sector.K2 << ")\n";
+    std::cout << "sector_dimension=" << metrics.sector.dimension << "\n";
+    std::cout << "nev_requested=" << metrics.nev_requested << "\n";
+    std::cout << "nev_converged=" << metrics.nev_converged << "\n";
+    std::cout << "max_slepc_residual=" << metrics.max_residual << "\n";
+    std::cout << "max_lambda0_product_spectrum_error=" << metrics.max_product_spectrum_error << "\n";
+    for (size_t i = 0; i < metrics.eigenvalues.size(); ++i) {
+        std::cout << "eigenvalue_" << i << "=" << metrics.eigenvalues[i]
+                  << " product_reference=" << metrics.expected_product_eigenvalues[i] << "\n";
+    }
+    std::cout << "report=analysis/spinful_Nphi12_preflight/one_sector_lambda0_slepc.txt\n";
+}
+
+std::string parse_stage(int argc, char** argv) {
+    for (int i = 1; i + 1 < argc; ++i) {
+        if (std::string(argv[i]) == "--stage") {
+            return argv[i + 1];
+        }
+    }
+    throw std::runtime_error("usage: preflight_spinful_Nphi12 --stage dimension|matrix|lambda0-slepc [--nev 12]");
+}
+
+int parse_nev(int argc, char** argv) {
+    int nev = 12;
+    for (int i = 1; i + 1 < argc; ++i) {
+        if (std::string(argv[i]) == "--nev") {
+            nev = std::stoi(argv[i + 1]);
+        }
+    }
+    return nev;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+#if !defined(PETSC_USE_COMPLEX)
+    SlepcInitialize(nullptr, nullptr, nullptr, nullptr);
+    PetscPrintf(PETSC_COMM_WORLD, "preflight_spinful_Nphi12 requires a complex PETSc/SLEPc build\n");
+    SlepcFinalize();
+    return 1;
+#else
+    bool slepc_initialized = false;
+    try {
+        const std::string stage = parse_stage(argc, argv);
+        const int nev = parse_nev(argc, argv);
+        SlepcInitialize(nullptr, nullptr, nullptr, nullptr);
+        slepc_initialized = true;
+
+        const Inputs inputs = load_inputs();
+        const SpinfulBasis basis(N1, N2, Np, Np);
+        if (basis.size() != ExpectedSpinfulDimension) {
+            throw std::runtime_error("unexpected full spinful basis dimension");
+        }
+
+        const DimensionSummary dimensions = compute_dimension_summary(basis);
+        assert_dimension_summary(dimensions);
+
+        if (stage == "dimension") {
+            write_dimension_report(dimensions, inputs);
+            print_dimension_report(dimensions, inputs);
+        } else if (stage == "matrix") {
+            const MatrixBuildMetrics metrics = run_matrix_stage(inputs, basis, dimensions.selected_sector);
+            write_matrix_report(metrics);
+            print_matrix_report(metrics);
+        } else if (stage == "lambda0-slepc") {
+            const SlepcStageMetrics metrics = run_lambda0_slepc_stage(inputs, basis, dimensions.selected_sector, nev);
+            write_slepc_report(metrics);
+            print_slepc_report(metrics);
+        } else {
+            throw std::runtime_error("unknown --stage value: " + stage);
+        }
+
+        SlepcFinalize();
+        return 0;
+    } catch (const std::exception& err) {
+        std::cerr << "preflight_spinful_Nphi12 error: " << err.what() << "\n";
+        if (slepc_initialized) {
+            SlepcFinalize();
+        }
+        return 1;
+    }
+#endif
+}
