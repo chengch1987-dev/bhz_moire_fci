@@ -162,6 +162,11 @@ target_link_libraries(test_spinful_interspin_hamiltonian PRIVATE ed_basis)
 target_compile_definitions(test_spinful_interspin_hamiltonian PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
 add_test(NAME test_spinful_interspin_hamiltonian COMMAND test_spinful_interspin_hamiltonian)
 
+add_executable(test_spinful_interspin_direct_data tests/test_spinful_interspin_direct_data.cpp)
+target_link_libraries(test_spinful_interspin_direct_data PRIVATE ed_basis)
+target_compile_definitions(test_spinful_interspin_direct_data PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
+add_test(NAME test_spinful_interspin_direct_data COMMAND test_spinful_interspin_direct_data)
+
 add_executable(test_spinful_lambda0_realdata tests/test_spinful_lambda0_realdata.cpp)
 target_link_libraries(test_spinful_lambda0_realdata PRIVATE ed_basis)
 target_compile_definitions(test_spinful_lambda0_realdata PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -214,6 +219,10 @@ target_link_libraries(run_structure_factor PRIVATE ed_basis)
 
 add_executable(run_manybody_chern apps/run_manybody_chern.cpp)
 target_link_libraries(run_manybody_chern PRIVATE ed_basis)
+
+add_executable(export_interspin_direct_matrix apps/export_interspin_direct_matrix.cpp)
+target_link_libraries(export_interspin_direct_matrix PRIVATE ed_basis)
+target_compile_definitions(export_interspin_direct_matrix PRIVATE ED_CPP_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_executable(test_manybody_chern_helpers tests/test_manybody_chern_helpers.cpp)
 target_link_libraries(test_manybody_chern_helpers PRIVATE ed_basis)
