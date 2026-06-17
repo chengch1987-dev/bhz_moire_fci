@@ -1,0 +1,1095 @@
+\documentclass[aps,prb,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\graphicspath{{../figures/paper_note/}}
+
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\mBZ}{\mathrm{mBZ}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\ii}{\mathrm{i}}
+
+\begin{document}
+
+\title{Superlattice-engineered fractional Chern physics in a minimal lattice QWZ/BHZ model}
+
+\author{Internal project note}
+\affiliation{QWZ/BHZ moire FCI project}
+\date{\today}
+
+\begin{abstract}
+We use a scalar superlattice to engineer minibands in a minimal lattice
+Qi-Wu-Zhang (QWZ) model.  The ordinary QWZ Chern band has nonzero Chern number,
+but in our finite-size controls it is a weak fractional Chern insulator (FCI)
+platform.  By contrast, a superlattice miniband at filling
+$\nu=1/3$ gives a robust spinless FCI benchmark in exact diagonalization.
+The strongest diagnostic is the physical-overlap-corrected non-Abelian
+many-body Chern number, for which the three-state ground manifold has
+$C_{\rm MB}=1$ within numerical precision.  The natural next direction is the
+spinful lattice Bernevig-Hughes-Zhang (BHZ) extension, where two time-reversed
+QWZ-like blocks can be used to test fractional-topological-insulator-like
+physics.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and motivation}
+
+Fractional Chern insulators are lattice analogues of fractional quantum Hall
+states that do not require an external magnetic field
+\cite{NeupertSantosChamonMudry2011,RegnaultBernevig2011,TangMeiWen2011,SunGuKatsuraDasSarma2011}.
+The starting point is a partially filled isolated band with nonzero
+single-particle Chern number $C$.  However, $C\ne0$ is necessary rather than
+sufficient.  The projected many-body problem also depends on the bandwidth,
+the band gaps to neighboring bands, the distribution of Berry curvature, the
+quantum metric, and the form factors that enter projected interactions
+\cite{ParameswaranRoySondhi2013,BergholtzLiu2013}.
+
+The question addressed here is whether a simple scalar superlattice can improve
+a minimal QWZ/BHZ lattice model into a robust fractional-topology platform.
+The point of the construction is not to propose a direct material realization.
+It is a controlled lattice toy model in which the topology, geometry, projected
+interaction, flux insertion, and many-body Chern diagnostics can all be tested
+cleanly.  Continuum BHZ calculations are useful context for the broader
+project, but they are not the focus of this note.
+
+\subsection{Core idea and scope}
+
+This project is not claiming that FCIs in Chern bands are new, and it is not a
+direct material proposal.  The core idea is narrower: a scalar superlattice can
+act as a controlled miniband-engineering tool for a minimal QWZ/BHZ lattice
+model.  Schematically, the mechanism is
+\begin{center}
+\begin{minipage}{0.92\columnwidth}
+\centering
+superlattice folding + controlled hybridization\\
+$\rightarrow$ improved flatness, isolation, Berry geometry, and form factors.
+\end{minipage}
+\end{center}
+The nontrivial claim is therefore not merely that a $C=1$ band can host an
+FCI.  It is that the scalar superlattice strongly improves the finite-size FCI
+diagnostics relative to the ordinary QWZ control.  The toy-model value is that
+all stages can be checked explicitly: single-particle topology and geometry,
+projected form factors, exact diagonalization, flux insertion, and the
+physical-overlap many-body Chern number.
+
+\subsection{Novelty relative to standard FCI and moiré-FCI constructions}
+
+Generic FCIs in flat Chern bands are already known, and moiré or electrostatic
+superlattices are already known routes to topological flat minibands.  This
+note should not claim novelty at that broad level.  The specific contribution
+is a controlled toy-model mechanism and finite-size benchmark: a scalar
+superlattice converts an ordinary QWZ Chern model, which is weak in our
+finite-size FCI controls, into a robust projected-ED FCI benchmark.  The next
+intended contribution is the spinful lattice-BHZ extension, where the same
+superlattice-engineered mechanism will be tested for an FTI-like nine-state
+manifold in a time-reversal-paired model with interspin density-density
+coupling.
+
+\section{Lattice QWZ model and scalar superlattice}
+
+The spinless parent model is the two-orbital QWZ Hamiltonian
+\cite{QiWuZhang2006}
+\begin{align}
+h_{\rm QWZ}(\bk)
+&=
+\sin k_x\,\sigma_x
++
+\sin k_y\,\sigma_y
+\nonumber\\
+&\quad+
+\left(m+\cos k_x+\cos k_y\right)\sigma_z .
+\label{eq:qwz}
+\end{align}
+Here $\bk=(k_x,k_y)$ is the crystal momentum in the microscopic lattice
+Brillouin zone, $\sigma_{x,y,z}$ are Pauli matrices acting in the two-orbital
+QWZ space, and $m$ controls the band inversion and Chern phase of the parent
+band.
+
+We add a scalar superlattice potential
+\begin{equation}
+V_{\rm SL}(\br)
+=
+2V_0\left[
+\cos(\mathbf{G}_1\cdot\br)
++
+\cos(\mathbf{G}_2\cdot\br)
+\right],
+\label{eq:vsl}
+\end{equation}
+with reciprocal superlattice vectors
+\begin{equation}
+\mathbf{G}_1=\left(\frac{2\pi}{a_M},0\right),
+\qquad
+\mathbf{G}_2=\left(0,\frac{2\pi}{a_M}\right).
+\label{eq:gvecs}
+\end{equation}
+The integer $a_M$ is the superlattice period measured in microscopic lattice
+units, and $V_0$ is the scalar modulation strength.  The potential folds the
+original QWZ bands into a mini-Brillouin zone (mBZ) and hybridizes folded
+copies.  The folded-momentum construction and its pseudo-site notation are
+described in Appendix~\ref{app:folding}.
+
+The physical mechanism is simple but useful.  First, folding reduces the
+kinetic scale of each miniband.  Second, the scalar modulation opens mini-gaps
+where folded copies cross.  Third, the hybridization redistributes Berry
+curvature and quantum geometry across the minibands.  An intermediate $V_0$
+can therefore produce a miniband that is simultaneously narrow, isolated, and
+topological.
+
+\section{Single-particle topology and quantum geometry}
+
+For an isolated miniband with normalized Bloch state $|u_{\bk}\rangle$, the
+Chern number is
+\begin{equation}
+C=\frac{1}{2\pi}\int_{\mBZ} d^2k\,\Omega(\bk),
+\label{eq:chern}
+\end{equation}
+where $\Omega(\bk)$ is the Berry curvature.  With the convention used here,
+\begin{equation}
+\Omega(\bk)
+=
+2\,{\rm Im}\,
+\langle \partial_{k_x}u_{\bk}|
+\partial_{k_y}u_{\bk}\rangle .
+\label{eq:berry}
+\end{equation}
+The quantum metric is
+\begin{equation}
+g_{\mu\nu}(\bk)
+=
+{\rm Re}\,
+\langle \partial_{k_\mu}u_{\bk}|
+\left[1-|u_{\bk}\rangle\langle u_{\bk}|\right]
+|\partial_{k_\nu}u_{\bk}\rangle ,
+\label{eq:metric}
+\end{equation}
+where $\mu,\nu\in\{x,y\}$.  The trace of the metric is
+\begin{equation}
+\Tr\,g(\bk)=g_{xx}(\bk)+g_{yy}(\bk),
+\end{equation}
+and we define the local ideal-geometry violation
+\begin{equation}
+T(\bk)=\Tr\,g(\bk)-|\Omega(\bk)|.
+\label{eq:ideal}
+\end{equation}
+The Berry curvature $\Omega(\bk)$ measures local Berry flux.  The tensor
+$g_{\mu\nu}(\bk)$ measures quantum distance between nearby Bloch states.  The
+quantity $T(\bk)$ measures deviation from the Landau-level-like ideal
+condition $\Tr\,g(\bk)\simeq|\Omega(\bk)|$.
+
+Large Berry curvature in a superlattice miniband is not itself surprising.  The
+total flux is fixed to $2\pi C$, while the mBZ area is reduced.  For
+$a_M=8$, the mBZ area is $(2\pi/8)^2$, so the average curvature for $C=1$ is
+$2\pi/(2\pi/8)^2\simeq10.2$.
+
+The final spinless candidate used in the ED benchmark is
+\begin{equation}
+\begin{gathered}
+m=-1.3,\qquad a_M=8,\qquad V_0=0.85,\\
+b=83,\qquad C=+1,
+\end{gathered}
+\label{eq:candidate}
+\end{equation}
+where $b$ is the miniband index.  Its high-resolution single-particle
+diagnostics are
+\begin{align}
+W &= 1.075260\times10^{-2},\\
+\Delta &= 6.184494\times10^{-2},\\
+\Delta/W &= 5.75163,\\
+\delta\Omega/|\bar{\Omega}| &= 0.27072,\\
+\langle T\rangle/|\bar{\Omega}| &= 0.242171.
+\end{align}
+Here $W$ is the miniband bandwidth, $\Delta$ is the relevant isolation gap,
+$\bar{\Omega}$ is the mBZ average Berry curvature, and
+$\delta\Omega$ is the root-mean-square Berry-curvature fluctuation.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig1_single_particle_candidate.png}
+\caption{
+Single-particle diagnostics for the final superlattice QWZ candidate
+$m=-1.3$, $a_M=8$, $V_0=0.85$, band $b=83$, and Chern number $C=+1$.
+The bandwidth $W$ is the active-miniband energy spread, and $\Delta$ is the
+gap isolating it from neighboring minibands.  The Berry curvature
+$\Omega(\bk)$ integrates to $2\pi C$ over the mBZ; $\bar{\Omega}$ is its mBZ
+average.  The quantum metric $g_{\mu\nu}(\bk)$ defines
+$\Tr\,g(\bk)=g_{xx}(\bk)+g_{yy}(\bk)$, and
+$T(\bk)=\Tr\,g(\bk)-|\Omega(\bk)|$ measures local deviation from ideal
+Landau-level-like geometry.  Values of $\Omega(\bk)$ of order $10$ are natural
+for $a_M=8$ because the $2\pi C$ Berry flux is compressed into an mBZ of area
+$(2\pi/8)^2$.
+}
+\label{fig:single_particle}
+\end{figure*}
+
+\section{Projected interaction and many-body ED}
+
+We project interactions into the active miniband.  Let
+$d^\dagger_{\bk}$ create an electron in that miniband at momentum $\bk$.
+The projected density is
+\begin{equation}
+\bar{\rho}_{\bq}
+=
+\sum_{\bk}
+\lambda(\bk,\bq)
+d^\dagger_{\bk+\bq}d_{\bk},
+\label{eq:rho}
+\end{equation}
+where $\lambda(\bk,\bq)$ is the active-band form factor.  The projected
+two-body Hamiltonian is
+\begin{equation}
+H_{\rm int}
+=
+\frac{1}{2}
+\sum_{\bq}
+V(\bq)
+:\bar{\rho}_{-\bq}\bar{\rho}_{\bq}: .
+\label{eq:hint}
+\end{equation}
+The benchmark uses a flat active band and the Gaussian model repulsion
+\begin{equation}
+V(\bq)=\exp(-\alpha |\bq|^2),
+\qquad
+\alpha=10,
+\label{eq:gaussian}
+\end{equation}
+with the $\bq=0$ term removed.  This is a controlled model interaction, not a
+material Coulomb interaction.  Its purpose is to test whether the
+superlattice-engineered band can support FCI physics.
+The active-band form factors and projected four-fermion interaction are
+summarized in Appendices~\ref{app:form_factors} and \ref{app:projected_interaction}.
+
+The ED system is a torus with
+\begin{equation}
+N_1\times N_2=3\times 6,\qquad
+N_\phi=N_1N_2=18,
+\end{equation}
+and
+\begin{equation}
+N_e=6,\qquad \nu=\frac{N_e}{N_\phi}=\frac{1}{3}.
+\end{equation}
+For the many-body spectrum sorted by energy, define
+\begin{equation}
+w_3=E_2-E_0,\qquad
+\Delta_3=E_3-E_2,\qquad
+R_3=\frac{\Delta_3}{w_3}.
+\label{eq:gaps}
+\end{equation}
+Here $w_3$ is the width of the three-state ground manifold, $\Delta_3$ is the
+gap above that manifold, and $R_3$ is a dimensionless measure of manifold
+isolation.  A $\nu=1/3$ FCI on a torus is expected to have a threefold
+low-energy manifold.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig2_ed_spectrum.pdf}
+\caption{
+Projected ED spectrum for $N_1\times N_2=3\times6$, $N_\phi=18$,
+$N_e=6$, and $\nu=N_e/N_\phi=1/3$.  The horizontal axis labels momentum
+sectors by the index $K_1N_2+K_2$, where $(K_1,K_2)$ is the conserved
+many-body lattice momentum.  The vertical axis is $E-E_0$, the energy relative
+to the absolute ground-state energy $E_0$.  A threefold low-energy manifold is
+expected for a $\nu=1/3$ FCI on a torus.  The red marker in the main panel
+contains three nearly degenerate states in the $(K_1,K_2)=(0,3)$ sector; the
+inset zoom resolves these three levels.  The observed isolated triplet is
+therefore suggestive, but a spectrum at zero flux is not conclusive without
+flux insertion and many-body Chern diagnostics.  The finite-torus basis and
+momentum-sector reduction are summarized in Appendices~\ref{app:torus_basis}
+and \ref{app:momentum_reduction}.
+}
+\label{fig:ed}
+\end{figure}
+
+\section{Flux insertion and spectral stability}
+
+Twisted boundary conditions are parameterized by phases
+\begin{equation}
+\theta_1,\theta_2\in[0,2\pi).
+\end{equation}
+Flux insertion tests whether the low-energy manifold remains isolated under
+adiabatic boundary twists.  A topological FCI manifold should remain separated
+from excited states over the full twist torus.
+
+For $\theta_1$ flux insertion, the existing diagnostics give
+\begin{align}
+\min_{\theta_1}\Delta_3 &= 0.014844288837743691,\\
+\max_{\theta_1}w_3 &= 0.0025857899128818307,\\
+\min_{\theta_1}R_3 &= 5.740717280933282.
+\end{align}
+For $\theta_2$ flux insertion,
+\begin{equation}
+\min_{\theta_2}R_3=40.475071551897607.
+\end{equation}
+
+\begin{figure*}[t]
+\includegraphics[width=0.92\textwidth]{fig3_flux_gap_ratios.pdf}
+\caption{
+Flux-stability diagnostics for twists $\theta_1$ and $\theta_2$.  In each
+panel, $\theta_\mu/2\pi$ is the boundary twist in direction $\mu=1,2$ measured
+in units of one flux quantum.  The plotted ratio
+$R_3=\Delta_3/w_3$ compares the gap $\Delta_3=E_3-E_2$ above the three-state
+manifold with its width $w_3=E_2-E_0$.  The dashed line marks $R_3=1$.
+Maintaining $R_3>1$ throughout flux insertion supports isolation of the
+three-state manifold.
+}
+\label{fig:flux}
+\end{figure*}
+
+\section{Physical-overlap non-Abelian many-body Chern number}
+
+The coefficient-basis many-body Chern number is insufficient in a projected
+Chern band.  The active one-particle orbitals depend on the twist angles, so
+many-body overlaps between different twists require physical orbital overlaps,
+not only coefficient overlaps in a fixed occupation-label basis.
+
+For many-body states $|\Psi_a(\theta)\rangle$ and
+$|\Psi_b(\theta')\rangle$, the physical overlap has the form
+\begin{equation}
+\langle \Psi_a(\theta)|\Psi_b(\theta')\rangle
+=
+\sum_{I,J}
+C^{a*}_{I}(\theta)C^b_J(\theta')
+\det S_{I,J}(\theta,\theta').
+\label{eq:physical_overlap}
+\end{equation}
+Here $I$ and $J$ label occupied-orbital configurations,
+$C_I^a(\theta)$ are ED eigenvector coefficients, and $S_{I,J}$ is the
+occupied-orbital overlap matrix between the two twist points.
+
+For a three-state manifold, define the non-Abelian Fukui-Hatsugai-Suzuki link
+\cite{FukuiHatsugaiSuzuki2005}
+\begin{equation}
+U_\mu(\theta)
+=
+\frac{\det M_\mu(\theta)}
+{|\det M_\mu(\theta)|},
+\label{eq:link}
+\end{equation}
+where $M_\mu(\theta)$ is the $3\times3$ physical-overlap matrix connecting the
+ground manifold at neighboring twists in direction $\mu$.  The plaquette phase
+is
+\begin{equation}
+F_{12}(\theta)
+=
+\arg\left[
+U_1(\theta)
+U_2(\theta+\hat{1})
+U_1(\theta+\hat{2})^{-1}
+U_2(\theta)^{-1}
+\right],
+\label{eq:plaquette}
+\end{equation}
+and the many-body Chern number is
+\begin{equation}
+C_{\rm MB}
+=
+\frac{1}{2\pi}
+\sum_{\theta}F_{12}(\theta).
+\label{eq:cmb}
+\end{equation}
+
+The physical-overlap calculation gives
+\begin{align}
+C_{\rm MB} &= 0.9999999999999999,\\
+\min |\det M_\mu| &= 0.85206581441904095,\\
+\max |F_{12}| &= 0.25206930824107476.
+\end{align}
+The plaquette phases are smooth and sum to $2\pi$.  The link determinants are
+well away from zero, so the gauge-invariant FHS calculation is well
+conditioned.  The coefficient-basis Chern number was approximately zero, which
+shows that the physical-overlap correction is essential.
+
+\begin{figure*}[t]
+\includegraphics[width=0.86\textwidth]{fig4_manybody_chern.pdf}
+\caption{
+Physical-overlap non-Abelian many-body Chern diagnostics.  The left panel
+shows the plaquette phase $F_{12}$ on the discrete twist-angle grid indexed by
+$(i,j)$.  The right panel shows the histogram of $|\det M_\mu|$, where
+$M_\mu$ is the physical-overlap matrix within the three-state manifold for a
+link in twist direction $\mu$.  Large values of $|\det M_\mu|$ indicate that
+neighboring-twist ground manifolds have healthy overlap, making the
+gauge-invariant FHS calculation stable.  The phases sum to
+$2\pi C_{\rm MB}$ with $C_{\rm MB}=1$.
+}
+\label{fig:chern}
+\end{figure*}
+
+\section{Standard-QWZ control and role of the superlattice}
+
+The ordinary QWZ control also has $|C|=1$, so topology alone is not the
+difference.  The difference is the quality of the projected many-body problem
+within the tested finite-size geometry and interaction scans.  We do not claim
+that an ordinary QWZ band can never host an FCI.  The controlled statement is
+that, under our tested conditions, it is much weaker than the superlattice
+miniband.
+
+\begin{table}[b]
+\caption{
+Comparison between the superlattice QWZ miniband and the ordinary QWZ control.
+$R_3=\Delta_3/w_3$ is the gap ratio defined in Eq.~\eqref{eq:gaps}.
+}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+diagnostic & superlattice QWZ & ordinary QWZ \\
+\hline
+zero-flux $R_3$ & $40.7$ & $3.60$ \\
+$\min_{\theta_1}R_3$ & $5.74$ & $0.164$ \\
+$\min_{\theta_2}R_3$ & $40.48$ & $3.11$ \\
+$C_{\rm MB}$ & $1$ & \begin{tabular}{@{}c@{}}not established\\not robust\end{tabular}
+\end{tabular}
+\end{ruledtabular}
+\label{tab:control}
+\end{table}
+
+The superlattice improves miniband isolation, flatness, and projected
+interaction geometry.  The most direct many-body manifestation is that the
+ordinary-QWZ gap ratio collapses under $\theta_1$ flux insertion, whereas the
+superlattice manifold remains isolated.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig5_standard_qwz_control.pdf}
+\caption{
+Ordinary-QWZ control under $\theta_1$ flux insertion.  The ordinary QWZ lower
+band has $|C|=1$, so the weak behavior is not caused by trivial band topology.
+The horizontal axis is $\theta_1/2\pi$, and the vertical axis is
+$R_3=\Delta_3/w_3$.  The collapse of $R_3$ below unity contrasts with the
+superlattice miniband in Fig.~\ref{fig:flux}, where $R_3>1$ throughout the
+tested flux insertion.
+}
+\label{fig:control}
+\end{figure}
+
+\subsection{What has been achieved}
+
+The completed spinless benchmark is centered on the superlattice QWZ miniband
+\begin{equation}
+m=-1.3,\quad a_M=8,\quad V_0=0.85,\quad b=83,\quad C=+1.
+\end{equation}
+Its single-particle diagnostics are
+\begin{align}
+\Delta/W&=5.75163,\\
+\delta\Omega/|\bar{\Omega}|&=0.27072,\\
+\langle T\rangle/|\bar{\Omega}|&=0.242171.
+\end{align}
+The ED setup is
+\begin{equation}
+N_1\times N_2=3\times6,\quad
+N_\phi=18,\quad
+N_e=6,\quad
+\nu=1/3.
+\end{equation}
+The main many-body results are
+\begin{align}
+C_{\rm MB}&=0.9999999999999999,\\
+\min|\det M_\mu|&=0.85206581441904095,\\
+\min_\theta R_3&=5.8847186595351033.
+\end{align}
+Flux insertion remains stable, with
+\begin{align}
+\min_{\theta_1}R_3&=5.740717280933282,\\
+\min_{\theta_2}R_3&=40.475071551897607.
+\end{align}
+The ordinary-QWZ control has $|C|=1$, but it is much weaker in the tested
+finite-size diagnostics: zero-flux $R_3=3.60$ and
+$\min_{\theta_1}R_3=0.164$.
+
+\section{Physical intuition and parameter dependence}
+
+At $V_0=0$, the supercell description simply folds the parent QWZ bands into
+the mBZ.  Folded bands generally cross and are not isolated.  Increasing
+$V_0$ opens mini-gaps at crossings and redistributes spectral weight, Berry
+curvature, and form factors among the minibands.  At intermediate $V_0$, a
+miniband can become narrow while remaining isolated and topological.  If
+$V_0$ is too large, the same hybridization can overmix bands, broaden the
+active miniband, or worsen the geometry relevant to projected interactions.
+
+The superlattice period $a_M$ introduces a second tradeoff.  Larger $a_M$
+shrinks the mBZ and can reduce bandwidths, but it also increases the miniband
+density and makes isolation harder.  The mass $m$ controls the parent band
+inversion and the distribution of Berry curvature before folding.  The result
+is a structured landscape with local optima.  It is neither a monotonic
+flatness law nor a random search over unrelated bands.
+
+The main mechanism can be summarized as
+\begin{center}
+\fbox{\begin{minipage}{0.88\columnwidth}
+\centering
+superlattice folding + controlled hybridization redistributes Berry curvature
+and form factors into a more FCI-favorable miniband.
+\end{minipage}}
+\end{center}
+
+\section{Outlook: spinful lattice BHZ}
+
+The next coding target is a spinful lattice-BHZ extension: two time-reversed
+QWZ-like blocks \cite{BernevigHughesZhang2006},
+\begin{equation}
+H_{\rm BHZ}(\bk)
+=
+\begin{pmatrix}
+h_{\rm QWZ}(\bk) & 0\\
+0 & h_{\rm QWZ}^*(-\bk)
+\end{pmatrix}.
+\label{eq:bhz}
+\end{equation}
+The scalar superlattice acts as
+\begin{equation}
+V_{\rm SL}(\br)\otimes s_0,
+\end{equation}
+where $s_0$ is the identity in spin space.  The target spin-Chern structure is
+\begin{equation}
+C_\uparrow=+1,\qquad C_\downarrow=-1,
+\end{equation}
+with
+\begin{equation}
+\nu_\uparrow=\nu_\downarrow=\frac{1}{3}.
+\end{equation}
+In the decoupled limit $\lambda=0$, the expected manifold is the product of
+two $\nu=1/3$ FCI manifolds,
+\begin{equation}
+3\times3=9.
+\end{equation}
+This decoupled point is a validation point, not the final physics.
+
+The interaction scan can be parameterized as
+\begin{equation}
+V_{\uparrow\uparrow}=V_{\downarrow\downarrow}=V(q),
+\qquad
+V_{\uparrow\downarrow}=\lambda V(q),
+\qquad
+0\le \lambda\le 1.
+\label{eq:lambda}
+\end{equation}
+The key physics is whether the nine-state manifold survives when
+$V_{\uparrow\downarrow}=\lambda V(q)$ is turned on.  The physically relevant
+spin-independent density-density limit is approximately $\lambda=1$.  If the
+manifold remains isolated near $\lambda=1$, the result would support a
+superlattice-engineered FTI-like phase in a controlled lattice-BHZ model.  If
+it collapses quickly for small $\lambda$, the spinful extension is mostly two
+decoupled FCI copies and is less interesting
+\cite{NeupertSantosRyuChamonMudry2011FTI,RepellinBernevigRegnault2014}.
+
+The zero-flux $\lambda$ scan should track the nine-state manifold width,
+\begin{equation}
+w_9=E_8-E_0,
+\end{equation}
+the gap above it,
+\begin{equation}
+\Delta_9=E_9-E_8,
+\end{equation}
+and the isolation ratio
+\begin{equation}
+R_9=\frac{\Delta_9}{w_9}.
+\end{equation}
+Here $E_i$ denotes the many-body energy level sorted in ascending order.  After
+the zero-flux scan, later-stage diagnostics should include charge flux,
+\begin{equation}
+\theta_\uparrow=\theta_\downarrow,
+\end{equation}
+and spin flux,
+\begin{equation}
+\theta_\uparrow=-\theta_\downarrow.
+\end{equation}
+Charge/spin flux insertion and many-body spin/charge response diagnostics are
+therefore later-stage tests after the zero-flux $\lambda$ scan.
+
+\subsection{Expected outcome and decision rule}
+
+The first target is
+\begin{equation}
+N_\phi=12,\quad N_\uparrow=N_\downarrow=4,
+\quad
+\binom{12}{4}^2=245025.
+\end{equation}
+A practical success criterion is a well-isolated nine-state manifold at
+$\lambda=0$, followed by survival of $R_9>1$ over a substantial range of
+$\lambda$, especially near $\lambda\sim1$.  A practical failure criterion is
+that the nine-state manifold exists only at $\lambda=0$ and collapses
+immediately for $\lambda>0$.  If the target succeeds, the next step is
+charge/spin flux insertion and spin/charge Chern response.  If it fails, the
+project should reconsider whether the spinful toy model adds enough beyond two
+decoupled copies.
+
+\section{Conclusion}
+
+The spinless lattice-QWZ superlattice result is a robust toy FCI benchmark.
+The scalar superlattice dramatically improves the ordinary QWZ Chern-band
+control in finite-size ED diagnostics, flux stability, and the
+physical-overlap many-body Chern calculation.  The physical-overlap
+non-Abelian FHS invariant confirms $C_{\rm MB}=1$ for the three-state
+$\nu=1/3$ manifold.  The natural next direction is the spinful lattice-BHZ
+extension and the search for FTI-like physics in a controlled, time-reversal
+paired lattice model.
+
+\appendix
+
+\section{Superlattice folding and momentum-space pseudo-sites}
+\label{app:folding}
+
+This appendix spells out the single-particle supercell construction used in
+the main text.  The microscopic lattice QWZ Hamiltonian is
+\begin{align}
+h_{\rm QWZ}(\bk)
+&=
+\sin k_x\,\sigma_x
++
+\sin k_y\,\sigma_y
+\nonumber\\
+&\quad+
+(m+\cos k_x+\cos k_y)\sigma_z .
+\end{align}
+For an integer square superlattice period $a_M$, a microscopic momentum
+$\mathbf{K}$ can be decomposed into a mini-Brillouin-zone momentum
+$\bk\in\mBZ$ and a folded reciprocal offset.  We define
+\begin{equation}
+\mathbf{G}_{\mathbf{n}}
+=
+\frac{2\pi}{a_M}(n_1,n_2),
+\qquad
+n_1,n_2=0,\ldots,a_M-1,
+\label{eq:app_gn}
+\end{equation}
+so that
+\begin{equation}
+\mathbf{K}=\bk+\mathbf{G}_{\mathbf{n}}.
+\end{equation}
+The index $\mathbf{n}=(n_1,n_2)$ is not a real-space site.  It is a
+folded-momentum index, or ``pseudo-site,'' in the supercell momentum-space
+representation.  For fixed $\bk$, the single-particle basis is
+\begin{equation}
+|\bk;\mathbf{n},\alpha\rangle
+=
+|\bk+\mathbf{G}_{\mathbf{n}},\alpha\rangle,
+\label{eq:app_basis}
+\end{equation}
+where $\alpha=1,2$ labels the two QWZ orbitals.  The spinless supercell
+Hamiltonian at fixed $\bk$ therefore has dimension $2a_M^2$.
+
+In this basis, the folded Hamiltonian matrix is
+\begin{equation}
+H_{\mathbf{n}\alpha,\mathbf{n}'\beta}(\bk)
+=
+h_{\alpha\beta}(\bk+\mathbf{G}_{\mathbf{n}})
+\delta_{\mathbf{n},\mathbf{n}'}
++
+V_{\mathbf{n}-\mathbf{n}'}
+\delta_{\alpha\beta}.
+\label{eq:app_folded_h}
+\end{equation}
+The first term is diagonal in the pseudo-site index and contains the parent
+QWZ Hamiltonian evaluated at the folded microscopic momentum.  The second term
+comes from the scalar superlattice potential.  For
+\begin{equation}
+V_{\rm SL}(\br)
+=
+2V_0\left[
+\cos(\mathbf{G}_1\cdot\br)
++
+\cos(\mathbf{G}_2\cdot\br)
+\right],
+\end{equation}
+with
+\begin{equation}
+\mathbf{G}_1=\frac{2\pi}{a_M}(1,0),
+\qquad
+\mathbf{G}_2=\frac{2\pi}{a_M}(0,1),
+\end{equation}
+the nonzero Fourier components are
+\begin{equation}
+V_{\pm\mathbf{G}_1}=V_0,\qquad
+V_{\pm\mathbf{G}_2}=V_0.
+\end{equation}
+Therefore, in pseudo-site notation,
+\begin{align}
+V_{\mathbf{n},\mathbf{n}'}
+&=
+V_0
+\big[
+\delta_{\mathbf{n}',\mathbf{n}+\hat{x}}
++
+\delta_{\mathbf{n}',\mathbf{n}-\hat{x}}
+\nonumber\\
+&\quad+
+\delta_{\mathbf{n}',\mathbf{n}+\hat{y}}
++
+\delta_{\mathbf{n}',\mathbf{n}-\hat{y}}
+\big],
+\label{eq:app_pseudosite_hopping}
+\end{align}
+where addition of $\mathbf{n}$ is modulo $a_M$ in each direction.  Thus
+$h_{\rm QWZ}(\bk+\mathbf{G}_{\mathbf{n}})$ gives the energies and orbital
+structure of folded parent-band copies, while $V_0$ couples neighboring
+pseudo-sites in folded-momentum space.  This pseudo-site hopping is a
+momentum-space coupling between folded copies, not physical hopping between
+real-space sites.  Mini-gaps open where folded copies cross, and the
+eigenvectors become coherent mixtures of pseudo-sites.  This mixing reshapes
+Berry curvature, quantum metric, and projected-interaction form factors.
+
+\section{Active miniband eigenvectors and form factors}
+\label{app:form_factors}
+
+The supercell eigenproblem is
+\begin{equation}
+\sum_{\mathbf{n}'\beta}
+H_{\mathbf{n}\alpha,\mathbf{n}'\beta}(\bk)
+u^{(b)}_{\mathbf{n}'\beta}(\bk)
+=
+\varepsilon_b(\bk)
+u^{(b)}_{\mathbf{n}\alpha}(\bk).
+\label{eq:app_eigenproblem}
+\end{equation}
+Here $b$ is the miniband index, $\varepsilon_b(\bk)$ is the miniband
+dispersion, $u^{(b)}_{\mathbf{n}\alpha}(\bk)$ is the normalized eigenvector,
+$\mathbf{n}$ is the folded-momentum pseudo-site, and $\alpha$ is the QWZ
+orbital index.
+
+The active-band creation operator is
+\begin{equation}
+d^\dagger_{\bk}
+=
+\sum_{\mathbf{n},\alpha}
+u^{(b)}_{\mathbf{n}\alpha}(\bk)
+c^\dagger_{\bk+\mathbf{G}_{\mathbf{n}},\alpha},
+\label{eq:app_d_create}
+\end{equation}
+where $c^\dagger_{\mathbf{K},\alpha}$ creates an electron with microscopic
+momentum $\mathbf{K}$ and orbital $\alpha$.  Equivalently, after projection to
+the active band $b$,
+\begin{equation}
+c^\dagger_{\bk+\mathbf{G}_{\mathbf{n}},\alpha}
+\rightarrow
+u^{(b)*}_{\mathbf{n}\alpha}(\bk)d^\dagger_{\bk}.
+\label{eq:app_projection_rule}
+\end{equation}
+
+The active-band form factor entering the projected density is
+\begin{equation}
+\lambda(\bk,\bq)
+=
+\sum_{\mathbf{n},\alpha}
+u^{(b)*}_{\mathbf{n}+\mathbf{s},\alpha}(\bk+\bq)
+u^{(b)}_{\mathbf{n}\alpha}(\bk).
+\label{eq:app_form_factor}
+\end{equation}
+Here $\bq$ is an allowed finite-size momentum transfer in the mBZ, and
+$\mathbf{s}$ is the folded reciprocal-lattice shift required to map
+\begin{equation}
+\bk+\bq+\mathbf{G}_{\mathbf{n}+\mathbf{s}}
+\end{equation}
+back to the same microscopic momentum sector as
+\begin{equation}
+\bk+\mathbf{G}_{\mathbf{n}}+\bq .
+\end{equation}
+This notation emphasizes the concept rather than a particular storage layout:
+the form factor measures the overlap between active-band Bloch states before
+and after a momentum transfer $\bq$, including the sewing of folded momentum
+indices when the final momentum crosses the mBZ boundary.  The shift
+$\mathbf{s}$ appears precisely because a finite momentum transfer $\bq$ can
+move $\bk+\bq$ outside the chosen mBZ representative and require folding back
+into the mBZ.  Even for a simple bare interaction, the projected interaction
+is nontrivial because these form factors encode the pseudo-site and orbital
+texture of the active miniband.
+
+\section{Projected two-body interaction in the active band}
+\label{app:projected_interaction}
+
+Begin from a density-density interaction
+\begin{equation}
+H_{\rm int}
+=
+\frac{1}{2A}
+\sum_{\bq}
+V(\bq)
+\rho_{-\bq}\rho_{\bq},
+\label{eq:app_micro_int}
+\end{equation}
+where $A$ is the system area or number of unit cells depending on
+normalization, $V(\bq)$ is the interaction in momentum space, and
+$\rho_{\bq}$ is the microscopic density operator.  The precise normalization
+of $A$ is convention-dependent and does not affect the finite-size ED
+structure once a fixed convention is chosen.  After projection,
+\begin{equation}
+\bar{\rho}_{\bq}
+=
+\sum_{\bk}
+\lambda(\bk,\bq)
+d^\dagger_{\bk+\bq}d_{\bk}.
+\label{eq:app_projected_density}
+\end{equation}
+The projected interaction is
+\begin{equation}
+H_{\rm int}^{\rm proj}
+=
+\frac{1}{2A}
+\sum_{\bq}
+V(\bq)
+:\bar{\rho}_{-\bq}\bar{\rho}_{\bq}: .
+\label{eq:app_projected_int}
+\end{equation}
+Equivalently, up to the fermionic operator-ordering convention used by the
+code,
+\begin{align}
+H_{\rm int}^{\rm proj}
+&=
+\frac{1}{2A}
+\sum_{\bk_1,\bk_2,\bq}
+V(\bq)
+\lambda(\bk_1,\bq)
+\lambda(\bk_2,-\bq)
+\nonumber\\
+&\quad\times
+d^\dagger_{\bk_1+\bq}
+d^\dagger_{\bk_2-\bq}
+d_{\bk_2}
+d_{\bk_1}.
+\label{eq:app_four_fermion}
+\end{align}
+Total mBZ momentum is conserved:
+\begin{equation}
+\bk_1+\bk_2
+=
+(\bk_1+\bq)+(\bk_2-\bq)
+\quad \mathrm{mod}\ \mathbf{G}_{\mBZ},
+\label{eq:app_momentum_conservation}
+\end{equation}
+where $\mathbf{G}_{\mBZ}$ denotes a reciprocal vector of the mini-Brillouin
+zone.  This conservation is why many-body momentum sectors are valid.  In the
+benchmark, the $\bq=0$ term is removed to eliminate the uniform
+background/Hartree contribution, and the model interaction is
+\begin{equation}
+V(\bq)=\exp(-\alpha|\bq|^2),
+\qquad
+\alpha=10.
+\end{equation}
+This Gaussian interaction is a controlled pseudopotential-like model
+interaction, not a realistic Coulomb interaction.
+
+\section{Finite torus, momentum grid, and many-body basis}
+\label{app:torus_basis}
+
+The finite ED torus has dimensions
+\begin{equation}
+N_1\times N_2,
+\qquad
+N_\phi=N_1N_2.
+\end{equation}
+Allowed active-band momenta are
+\begin{equation}
+\bk_{\ell_1,\ell_2}
+=
+\frac{\ell_1}{N_1}\mathbf{b}_1
++
+\frac{\ell_2}{N_2}\mathbf{b}_2,
+\label{eq:app_grid}
+\end{equation}
+where $\ell_1=0,\ldots,N_1-1$, $\ell_2=0,\ldots,N_2-1$, and
+$\mathbf{b}_1,\mathbf{b}_2$ are the reciprocal vectors of the mBZ.  The code
+labels each active-band orbital by
+\begin{equation}
+p=\ell_1+N_1\ell_2.
+\label{eq:app_orbital_index}
+\end{equation}
+A spinless many-body occupation basis state is
+\begin{equation}
+|I\rangle
+=
+d^\dagger_{p_1}
+d^\dagger_{p_2}
+\cdots
+d^\dagger_{p_{N_e}}
+|0\rangle,
+\qquad
+p_1<p_2<\cdots<p_{N_e}.
+\label{eq:app_manybody_basis}
+\end{equation}
+The Hilbert-space size before momentum reduction is
+\begin{equation}
+D=\binom{N_\phi}{N_e}.
+\end{equation}
+For the completed spinless ED benchmark,
+\begin{equation}
+N_\phi=18,\qquad N_e=6,\qquad
+D=\binom{18}{6}=18564.
+\end{equation}
+
+\section{Momentum-sector reduction in spinless ED}
+\label{app:momentum_reduction}
+
+For a basis configuration $I$, define the many-body total momentum by
+\begin{equation}
+K_1(I)=\sum_{p\in I}\ell_1(p)\ \mathrm{mod}\ N_1,
+\end{equation}
+\begin{equation}
+K_2(I)=\sum_{p\in I}\ell_2(p)\ \mathrm{mod}\ N_2.
+\end{equation}
+The state belongs to the momentum sector
+\begin{equation}
+\mathbf{K}=(K_1,K_2).
+\end{equation}
+Because the projected interaction conserves total mBZ momentum, the
+Hamiltonian is block diagonal in $\mathbf{K}$:
+\begin{equation}
+\langle I'|H_{\rm int}^{\rm proj}|I\rangle\ne0
+\quad\Rightarrow\quad
+\mathbf{K}(I')=\mathbf{K}(I).
+\end{equation}
+ED can therefore diagonalize each $\mathbf{K}$ block separately, reducing both
+memory and time.  The low-energy FCI manifold may appear across several
+momentum sectors rather than in a single sector.  In the spectrum figure,
+$(K_1,K_2)$ are integers modulo $(N_1,N_2)$, the plotted sector index is
+$K_1N_2+K_2$, and $E-E_0$ is the energy relative to the absolute
+ground-state energy.
+
+\section{Momentum reduction for spinful lattice BHZ}
+\label{app:spinful_momentum}
+
+For the spinful lattice-BHZ extension, introduce active orbitals in the two
+spin sectors,
+\begin{equation}
+d_{\bk,\uparrow},
+\qquad
+d_{\bk,\downarrow}.
+\end{equation}
+At fixed particle numbers $N_\uparrow$ and $N_\downarrow$, a basis state is
+\begin{equation}
+|I_\uparrow,I_\downarrow\rangle
+=
+\left(
+\prod_{p\in I_\uparrow}d^\dagger_{p,\uparrow}
+\right)
+\left(
+\prod_{p\in I_\downarrow}d^\dagger_{p,\downarrow}
+\right)
+|0\rangle.
+\label{eq:app_spinful_basis}
+\end{equation}
+The full Hilbert-space size is
+\begin{equation}
+D_{\rm spinful}
+=
+\binom{N_\phi}{N_\uparrow}
+\binom{N_\phi}{N_\downarrow}.
+\label{eq:app_spinful_dim}
+\end{equation}
+The total momentum is
+\begin{equation}
+K_\mu
+=
+K_{\mu,\uparrow}
++
+K_{\mu,\downarrow}
+\quad \mathrm{mod}\ N_\mu,
+\qquad
+\mu=1,2,
+\end{equation}
+where
+\begin{equation}
+K_{\mu,\sigma}
+=
+\sum_{p\in I_\sigma}\ell_\mu(p)
+\quad \mathrm{mod}\ N_\mu.
+\end{equation}
+The intraspin interactions $H_{\uparrow\uparrow}$ and
+$H_{\downarrow\downarrow}$ and the interspin interaction
+$H_{\uparrow\downarrow}$ all conserve total momentum when the interaction is
+translationally invariant.  The interspin density interaction can transfer
+momentum $\bq$ between spin sectors, but it conserves the total
+$(K_1,K_2)$ because the momentum gained by one spin sector is lost by the
+other.  Spinful ED can therefore still be block diagonalized by total
+momentum.  At $\lambda=0$, the spinful spectrum should equal sums of
+independent spin-up and spin-down spectra; this is the first validation check.
+
+The first target is
+\begin{equation}
+N_\phi=12,
+\qquad
+N_\uparrow=N_\downarrow=4,
+\end{equation}
+with
+\begin{equation}
+D_{\rm spinful}
+=
+\binom{12}{4}^2
+=
+245025.
+\end{equation}
+Typical momentum-sector sizes are roughly $D_{\rm spinful}/N_\phi$, up to
+nonuniform finite-size distribution.
+
+\section{Symbol glossary}
+\label{app:glossary}
+
+\clearpage
+\onecolumngrid
+
+The following tables summarize the main single-particle, interaction,
+many-body, and spinful-extension symbols used in the main text and appendices.
+
+\begin{center}
+\textbf{Single-particle and projected-interaction symbols}
+
+\begin{tabular}{p{0.18\textwidth}p{0.74\textwidth}}
+\toprule
+symbol & definition \\
+\midrule
+$a_M$ & Square superlattice period in microscopic lattice units. \\
+$V_0$ & Scalar superlattice modulation strength. \\
+$m$ & QWZ mass parameter controlling parent-band inversion. \\
+$\mathbf{G}_{1,2}$ & Fundamental superlattice reciprocal vectors. \\
+$\mathbf{G}_{\mathbf{n}}$ & Folded reciprocal offset $(2\pi/a_M)(n_1,n_2)$. \\
+$\mathbf{n}$ & Folded-momentum pseudo-site index, not a real-space site. \\
+$\alpha$ & QWZ orbital index, $\alpha=1,2$. \\
+$b$ & Miniband index. \\
+$W$ & Active-miniband bandwidth. \\
+$\Delta$ & Single-particle gap isolating the active miniband. \\
+$\Omega(\bk)$ & Berry curvature of the active miniband. \\
+$\bar{\Omega}$ & mBZ average of $\Omega(\bk)$. \\
+$g_{\mu\nu}$ & Quantum metric tensor. \\
+$\Tr\,g$ & Metric trace $g_{xx}+g_{yy}$. \\
+$T(\bk)$ & Ideal-geometry violation $\Tr\,g(\bk)-|\Omega(\bk)|$. \\
+$\bk$ & Crystal momentum in the mBZ unless otherwise specified. \\
+$\bq$ & Momentum transfer. \\
+$\lambda(\bk,\bq)$ & Active-band form factor for projected density. \\
+$V(\bq)$ & Momentum-space interaction. \\
+$d^\dagger_{\bk}$ & Creation operator projected into the active miniband. \\
+$\bar{\rho}_{\bq}$ & Projected density operator. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\textbf{Finite-size ED, Chern, and spinful-extension symbols}
+
+\begin{tabular}{p{0.18\textwidth}p{0.74\textwidth}}
+\toprule
+symbol & definition \\
+\midrule
+$N_1,N_2$ & Number of active-band momentum orbitals along the two torus directions. \\
+$N_\phi$ & Number of active-band orbitals, $N_\phi=N_1N_2$. \\
+$N_e$ & Number of spinless electrons. \\
+$\nu$ & Filling fraction, $\nu=N_e/N_\phi$. \\
+$K_1,K_2$ & Many-body total momentum quantum numbers modulo $N_1,N_2$. \\
+$w_3$ & Width of the three-state ground manifold, $E_2-E_0$. \\
+$\Delta_3$ & Gap above the three-state manifold, $E_3-E_2$. \\
+$R_3$ & Manifold isolation ratio $\Delta_3/w_3$. \\
+$\theta_1,\theta_2$ & Twisted boundary phases. \\
+$M_\mu$ & Physical-overlap matrix between neighboring twists in direction $\mu$. \\
+$F_{12}$ & Non-Abelian FHS plaquette phase on the twist grid. \\
+$C_{\rm MB}$ & Many-body Chern number from the sum of $F_{12}/2\pi$. \\
+$N_\uparrow,N_\downarrow$ & Spin-up and spin-down particle numbers for spinful BHZ ED. \\
+$\lambda$ & Interspin interaction strength in $V_{\uparrow\downarrow}=\lambda V(q)$. \\
+$D_{\rm spinful}$ & Spinful Hilbert-space dimension before momentum reduction. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\twocolumngrid
+
+\bibliographystyle{apsrev4-2}
+\bibliography{qwz_lattice_superlattice_fci_paper_note}
+
+\end{document}
