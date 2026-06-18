@@ -21,7 +21,9 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <map>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <tuple>
@@ -143,6 +145,40 @@ struct AllSectorLambda0Metrics {
     std::vector<SectorDimension> incomplete_sectors;
 };
 
+struct AllSectorLambda1Metrics {
+    double lambda_value = 1.0;
+    int nev_requested = 0;
+    std::vector<Lambda1SlepcMetrics> sectors;
+    std::vector<GlobalLevel> global_levels;
+    double global_max_residual = 0.0;
+    double global_max_hermiticity_error = 0.0;
+    double global_max_imaginary_part = 0.0;
+    double w9 = 0.0;
+    double delta9 = 0.0;
+    double r9 = 0.0;
+    bool first_10_complete = false;
+    std::vector<SectorDimension> incomplete_sectors;
+    bool lambda0_summary_found = false;
+    double lambda0_w9 = 0.0;
+    double lambda0_delta9 = 0.0;
+    double lambda0_r9 = 0.0;
+};
+
+struct LambdaScanPointMetrics {
+    double lambda_value = 0.0;
+    AllSectorLambda1Metrics spectrum;
+    double wall_time_sec = -1.0;
+    long peak_rss_kb = -1;
+};
+
+struct LambdaScanMetrics {
+    int nev_requested = 0;
+    std::vector<LambdaScanPointMetrics> points;
+    double global_max_residual = 0.0;
+    double global_max_hermiticity_error = 0.0;
+    double global_max_imaginary_part = 0.0;
+};
+
 void write_slepc_report(const SlepcStageMetrics& metrics);
 void print_slepc_report(const SlepcStageMetrics& metrics);
 
@@ -158,12 +194,28 @@ std::filesystem::path lambda0_output_dir() {
     return repo_path("analysis/spinful_Nphi12_lambda0");
 }
 
+std::filesystem::path lambda1_output_dir() {
+    return repo_path("analysis/spinful_Nphi12_lambda1");
+}
+
+std::filesystem::path lambda_scan_output_dir() {
+    return repo_path("analysis/spinful_Nphi12_lambda_scan");
+}
+
 void ensure_output_dir() {
     std::filesystem::create_directories(output_dir());
 }
 
 void ensure_lambda0_output_dir() {
     std::filesystem::create_directories(lambda0_output_dir());
+}
+
+void ensure_lambda1_output_dir() {
+    std::filesystem::create_directories(lambda1_output_dir());
+}
+
+void ensure_lambda_scan_output_dir() {
+    std::filesystem::create_directories(lambda_scan_output_dir());
 }
 
 long current_rss_kb() {
@@ -275,9 +327,10 @@ void add_entries(SparseMatrixBuilder& target, const SparseMatrixBuilder& source,
     }
 }
 
-SparseMatrixBuilder build_total_lambda1_matrix(
+SparseMatrixBuilder build_total_lambda_matrix(
     const Inputs& inputs,
-    const SpinfulMomentumSector& sector
+    const SpinfulMomentumSector& sector,
+    double lambda
 ) {
     const SpinfulDecoupledHamiltonian decoupled_builder(sector, Norb);
     const SpinfulInterspinHamiltonian interspin_builder(sector, Norb);
@@ -289,12 +342,19 @@ SparseMatrixBuilder build_total_lambda1_matrix(
         );
         add_entries(total, Hdec, {1.0, 0.0});
     }
-    {
+    if (std::abs(lambda) > 0.0) {
         const auto Hud = interspin_builder.build_sparse(inputs.interspin_terms);
-        add_entries(total, Hud, {1.0, 0.0});
+        add_entries(total, Hud, {lambda, 0.0});
     }
     total.finalize();
     return total;
+}
+
+SparseMatrixBuilder build_total_lambda1_matrix(
+    const Inputs& inputs,
+    const SpinfulMomentumSector& sector
+) {
+    return build_total_lambda_matrix(inputs, sector, 1.0);
 }
 
 MatrixBuildMetrics run_matrix_stage(const Inputs& inputs, const SpinfulBasis& basis, const SectorDimension& selected) {
@@ -553,11 +613,12 @@ void print_slepc_report(const SlepcStageMetrics& metrics) {
     std::cout << "report=analysis/spinful_Nphi12_preflight/one_sector_lambda0_slepc.txt\n";
 }
 
-Lambda1SlepcMetrics run_lambda1_slepc_stage(
+Lambda1SlepcMetrics run_lambda_slepc_stage(
     const Inputs& inputs,
     const SpinfulBasis& basis,
     const SectorDimension& selected,
-    int nev
+    int nev,
+    double lambda
 ) {
     const SpinfulMomentumSector sector(basis, selected.K1, selected.K2);
     if (sector.size() != selected.dimension) {
@@ -568,11 +629,11 @@ Lambda1SlepcMetrics run_lambda1_slepc_stage(
     }
 
     const auto build_start = Clock::now();
-    auto Htotal = build_total_lambda1_matrix(inputs, sector);
+    auto Htotal = build_total_lambda_matrix(inputs, sector, lambda);
     const auto build_stop = Clock::now();
     const double hermiticity = max_sparse_hermiticity_error(Htotal);
     if (hermiticity > SparseHermiticityTolerance) {
-        throw std::runtime_error("lambda=1 SLEPc preflight matrix exceeded Hermiticity tolerance");
+        throw std::runtime_error("lambda SLEPc preflight matrix exceeded Hermiticity tolerance");
     }
 
     const auto solve_start = Clock::now();
@@ -608,6 +669,15 @@ Lambda1SlepcMetrics run_lambda1_slepc_stage(
     return metrics;
 }
 
+Lambda1SlepcMetrics run_lambda1_slepc_stage(
+    const Inputs& inputs,
+    const SpinfulBasis& basis,
+    const SectorDimension& selected,
+    int nev
+) {
+    return run_lambda_slepc_stage(inputs, basis, selected, nev, 1.0);
+}
+
 void write_lambda1_slepc_report(const Lambda1SlepcMetrics& metrics) {
     ensure_output_dir();
     std::ofstream report(output_dir() / "one_sector_lambda1_slepc.txt");
@@ -617,6 +687,8 @@ void write_lambda1_slepc_report(const Lambda1SlepcMetrics& metrics) {
     report << std::setprecision(17);
     report << "stage=lambda1-slepc\n";
     report << "note=one-sector preflight only; not a physical all-sector result\n";
+    report << "data_convention=corrected flat-band Gaussian alpha=10\n";
+    report << "supersedes_note=This supersedes the previous lambda=1 one-sector result generated with the old dispersive alpha=1 data.\n";
     report << "system=N1xN2_3x4_Nup4_Ndown4\n";
     report << "lambda=1\n";
     report << "selected_sector_K1=" << metrics.sector.K1 << "\n";
@@ -934,13 +1006,465 @@ void print_all_sector_lambda0_summary(const AllSectorLambda0Metrics& metrics) {
     std::cout << "global_levels=analysis/spinful_Nphi12_lambda0/global_lowest_levels.csv\n";
 }
 
+std::string lambda_label(double lambda) {
+    std::ostringstream label;
+    label << std::fixed << std::setprecision(3) << lambda;
+    std::string value = label.str();
+    for (char& ch : value) {
+        if (ch == '.') {
+            ch = 'p';
+        } else if (ch == '-') {
+            ch = 'm';
+        }
+    }
+    return "lambda_" + value;
+}
+
+void write_sector_lambda_levels(
+    const Lambda1SlepcMetrics& result,
+    double lambda,
+    const std::filesystem::path& directory
+) {
+    std::filesystem::create_directories(directory);
+    const std::string filename =
+        "sector_K1_" + std::to_string(result.sector.K1) +
+        "_K2_" + std::to_string(result.sector.K2) + "_levels.csv";
+    std::ofstream levels(directory / filename);
+    if (!levels) {
+        throw std::runtime_error("failed to write sector lambda levels");
+    }
+    levels << std::setprecision(17);
+    levels << "# system=N1xN2_3x4_Nup4_Ndown4\n";
+    levels << "# lambda=" << lambda << "\n";
+    levels << "# data_convention=corrected flat-band Gaussian alpha=10\n";
+    levels << "# channel_note=two identical QWZ spin channels; not physical BHZ time-reversed down-channel data\n";
+    levels << "# K1=" << result.sector.K1 << "\n";
+    levels << "# K2=" << result.sector.K2 << "\n";
+    levels << "# sector_dimension=" << result.sector.dimension << "\n";
+    levels << "# nnz_H_lambda=" << result.nnz_total_lambda1 << "\n";
+    levels << "# nev_requested=" << result.nev_requested << "\n";
+    levels << "# nev_converged=" << result.nev_converged << "\n";
+    levels << "# max_residual=" << result.max_residual << "\n";
+    levels << "# hermiticity_error=" << result.hermiticity_total_lambda1 << "\n";
+    levels << "# max_imaginary_part=" << result.max_imaginary_part << "\n";
+    levels << "# all_eigenvalues_finite=" << (result.all_eigenvalues_finite ? "true" : "false") << "\n";
+    levels << "sector_rank,energy,residual\n";
+    for (size_t i = 0; i < result.eigenvalues.size(); ++i) {
+        levels << i << ","
+               << result.eigenvalues[i] << ","
+               << result.max_residual << "\n";
+    }
+}
+
+void write_sector_lambda1_levels(const Lambda1SlepcMetrics& result) {
+    write_sector_lambda_levels(result, 1.0, lambda1_output_dir());
+}
+
+bool read_lambda0_summary_value(const std::string& key, double& value) {
+    std::ifstream summary(lambda0_output_dir() / "all_sector_lambda0_summary.txt");
+    std::string line;
+    const std::string prefix = key + "=";
+    while (std::getline(summary, line)) {
+        if (line.rfind(prefix, 0) == 0) {
+            value = std::stod(line.substr(prefix.size()));
+            return true;
+        }
+    }
+    return false;
+}
+
+AllSectorLambda1Metrics run_all_sector_lambda_stage(
+    const Inputs& inputs,
+    const SpinfulBasis& basis,
+    const DimensionSummary& dimensions,
+    int nev,
+    double lambda,
+    const std::filesystem::path& directory
+) {
+    std::filesystem::create_directories(directory);
+
+    AllSectorLambda1Metrics metrics;
+    metrics.lambda_value = lambda;
+    metrics.nev_requested = nev;
+    for (const auto& sector : dimensions.sectors) {
+        Lambda1SlepcMetrics result = run_lambda_slepc_stage(inputs, basis, sector, nev, lambda);
+        write_sector_lambda_levels(result, lambda, directory);
+
+        metrics.global_max_residual = std::max(metrics.global_max_residual, result.max_residual);
+        metrics.global_max_hermiticity_error =
+            std::max(metrics.global_max_hermiticity_error, result.hermiticity_total_lambda1);
+        metrics.global_max_imaginary_part =
+            std::max(metrics.global_max_imaginary_part, result.max_imaginary_part);
+
+        for (size_t i = 0; i < result.eigenvalues.size(); ++i) {
+            metrics.global_levels.push_back({
+                result.eigenvalues[i],
+                result.sector.K1,
+                result.sector.K2,
+                static_cast<int>(i),
+                result.max_residual,
+            });
+        }
+        metrics.sectors.push_back(std::move(result));
+    }
+
+    std::sort(metrics.global_levels.begin(), metrics.global_levels.end(), [](const auto& lhs, const auto& rhs) {
+        return std::tie(lhs.energy, lhs.K2, lhs.K1, lhs.sector_rank) <
+               std::tie(rhs.energy, rhs.K2, rhs.K1, rhs.sector_rank);
+    });
+    if (metrics.global_levels.size() >= 10) {
+        metrics.w9 = metrics.global_levels[8].energy - metrics.global_levels[0].energy;
+        metrics.delta9 = metrics.global_levels[9].energy - metrics.global_levels[8].energy;
+        metrics.r9 = metrics.w9 > 0.0 ? metrics.delta9 / metrics.w9 : std::numeric_limits<double>::infinity();
+        const double cutoff = metrics.global_levels[9].energy + 1e-8;
+        metrics.first_10_complete = true;
+        for (const auto& sector : metrics.sectors) {
+            if (sector.eigenvalues.empty() || sector.eigenvalues.back() <= cutoff) {
+                metrics.first_10_complete = false;
+                metrics.incomplete_sectors.push_back(sector.sector);
+            }
+        }
+    }
+
+    metrics.lambda0_summary_found =
+        read_lambda0_summary_value("w9", metrics.lambda0_w9) &&
+        read_lambda0_summary_value("delta9", metrics.lambda0_delta9) &&
+        read_lambda0_summary_value("R9", metrics.lambda0_r9);
+    return metrics;
+}
+
+AllSectorLambda1Metrics run_all_sector_lambda1_stage(
+    const Inputs& inputs,
+    const SpinfulBasis& basis,
+    const DimensionSummary& dimensions,
+    int nev
+) {
+    return run_all_sector_lambda_stage(inputs, basis, dimensions, nev, 1.0, lambda1_output_dir());
+}
+
+void write_global_lambda_levels(
+    const AllSectorLambda1Metrics& metrics,
+    const std::filesystem::path& directory
+) {
+    std::filesystem::create_directories(directory);
+    std::ofstream levels(directory / "global_lowest_levels.csv");
+    if (!levels) {
+        throw std::runtime_error("failed to write global lambda levels");
+    }
+    levels << std::setprecision(17);
+    levels << "global_rank,energy,K1,K2,sector_rank,residual\n";
+    const size_t n = std::min<size_t>(30, metrics.global_levels.size());
+    for (size_t i = 0; i < n; ++i) {
+        const auto& level = metrics.global_levels[i];
+        levels << i << ","
+               << level.energy << ","
+               << level.K1 << ","
+               << level.K2 << ","
+               << level.sector_rank << ","
+               << level.residual << "\n";
+    }
+}
+
+void write_global_lambda1_levels(const AllSectorLambda1Metrics& metrics) {
+    write_global_lambda_levels(metrics, lambda1_output_dir());
+}
+
+void write_all_sector_lambda1_summary(
+    const AllSectorLambda1Metrics& metrics,
+    const DimensionSummary& dimensions
+) {
+    ensure_lambda1_output_dir();
+    std::ofstream summary(lambda1_output_dir() / "all_sector_lambda1_summary.txt");
+    if (!summary) {
+        throw std::runtime_error("failed to write all-sector lambda=1 summary");
+    }
+    summary << std::setprecision(17);
+    summary << "stage=all-sector-lambda1\n";
+    summary << "note=corrected 3x4 interacting finite-size benchmark; not a physical lambda-scan\n";
+    summary << "data_convention=corrected flat-band Gaussian alpha=10\n";
+    summary << "system=N1xN2_3x4_Nup4_Ndown4\n";
+    summary << "lambda=1\n";
+    summary << "nev_requested=" << metrics.nev_requested << "\n";
+    summary << "total_momentum_sectors=" << dimensions.sectors.size() << "\n";
+    summary << "dimension_sum=" << dimensions.total_dimension << "\n";
+    summary << "max_sector_dimension=" << dimensions.max_sector_dimension << "\n";
+    summary << "global_max_residual=" << metrics.global_max_residual << "\n";
+    summary << "global_max_hermiticity_error=" << metrics.global_max_hermiticity_error << "\n";
+    summary << "global_max_imaginary_part=" << metrics.global_max_imaginary_part << "\n";
+    summary << "w9=" << metrics.w9 << "\n";
+    summary << "delta9=" << metrics.delta9 << "\n";
+    summary << "R9=" << metrics.r9 << "\n";
+    if (metrics.lambda0_summary_found) {
+        summary << "lambda0_w9=" << metrics.lambda0_w9 << "\n";
+        summary << "lambda0_delta9=" << metrics.lambda0_delta9 << "\n";
+        summary << "lambda0_R9=" << metrics.lambda0_r9 << "\n";
+    } else {
+        summary << "lambda0_summary_found=false\n";
+    }
+    summary << "first_10_complete_with_nev_24=" << (metrics.first_10_complete ? "true" : "false") << "\n";
+    if (!metrics.first_10_complete) {
+        summary << "sectors_needing_larger_nev=";
+        for (size_t i = 0; i < metrics.incomplete_sectors.size(); ++i) {
+            if (i != 0) {
+                summary << ";";
+            }
+            summary << "(" << metrics.incomplete_sectors[i].K1 << "," << metrics.incomplete_sectors[i].K2 << ")";
+        }
+        summary << "\n";
+    }
+    summary << "lowest_nine_sectors=rank,K1,K2,sector_rank,energy\n";
+    for (size_t i = 0; i < std::min<size_t>(9, metrics.global_levels.size()); ++i) {
+        const auto& level = metrics.global_levels[i];
+        summary << i << ","
+                << level.K1 << ","
+                << level.K2 << ","
+                << level.sector_rank << ","
+                << level.energy << "\n";
+    }
+    if (metrics.global_levels.size() >= 10) {
+        const auto& level = metrics.global_levels[9];
+        summary << "first_above_nine_state_manifold=9,"
+                << level.K1 << ","
+                << level.K2 << ","
+                << level.sector_rank << ","
+                << level.energy << "\n";
+    }
+    summary << "sector_diagnostics=K1,K2,dimension,nev_converged,nnz,hermiticity,max_residual,max_imaginary_part,seconds_build,seconds_solve,rss_kb\n";
+    for (const auto& sector : metrics.sectors) {
+        summary << sector.sector.K1 << ","
+                << sector.sector.K2 << ","
+                << sector.sector.dimension << ","
+                << sector.nev_converged << ","
+                << sector.nnz_total_lambda1 << ","
+                << sector.hermiticity_total_lambda1 << ","
+                << sector.max_residual << ","
+                << sector.max_imaginary_part << ","
+                << sector.seconds_build << ","
+                << sector.seconds_solve << ","
+                << sector.rss_kb_after_solve << "\n";
+    }
+    summary << "lowest_30_global_levels=rank,energy,K1,K2,sector_rank,residual\n";
+    const size_t n = std::min<size_t>(30, metrics.global_levels.size());
+    for (size_t i = 0; i < n; ++i) {
+        const auto& level = metrics.global_levels[i];
+        summary << i << ","
+                << level.energy << ","
+                << level.K1 << ","
+                << level.K2 << ","
+                << level.sector_rank << ","
+                << level.residual << "\n";
+    }
+}
+
+void print_all_sector_lambda1_summary(const AllSectorLambda1Metrics& metrics) {
+    std::cout << std::setprecision(17);
+    std::cout << "stage=all-sector-lambda1\n";
+    std::cout << "data_convention=corrected flat-band Gaussian alpha=10\n";
+    std::cout << "nev_requested=" << metrics.nev_requested << "\n";
+    for (const auto& sector : metrics.sectors) {
+        std::cout << "sector_K=(" << sector.sector.K1 << "," << sector.sector.K2 << ")"
+                  << " dimension=" << sector.sector.dimension
+                  << " nev_converged=" << sector.nev_converged
+                  << " nnz=" << sector.nnz_total_lambda1
+                  << " hermiticity=" << sector.hermiticity_total_lambda1
+                  << " max_residual=" << sector.max_residual
+                  << " max_imaginary_part=" << sector.max_imaginary_part << "\n";
+    }
+    std::cout << "global_max_residual=" << metrics.global_max_residual << "\n";
+    std::cout << "global_max_hermiticity_error=" << metrics.global_max_hermiticity_error << "\n";
+    std::cout << "global_max_imaginary_part=" << metrics.global_max_imaginary_part << "\n";
+    std::cout << "w9=" << metrics.w9 << "\n";
+    std::cout << "delta9=" << metrics.delta9 << "\n";
+    std::cout << "R9=" << metrics.r9 << "\n";
+    if (metrics.lambda0_summary_found) {
+        std::cout << "lambda0_w9=" << metrics.lambda0_w9 << "\n";
+        std::cout << "lambda0_delta9=" << metrics.lambda0_delta9 << "\n";
+        std::cout << "lambda0_R9=" << metrics.lambda0_r9 << "\n";
+    } else {
+        std::cout << "lambda0_summary_found=false\n";
+    }
+    std::cout << "first_10_complete_with_nev_24=" << (metrics.first_10_complete ? "true" : "false") << "\n";
+    if (!metrics.first_10_complete) {
+        std::cout << "sectors_needing_larger_nev=";
+        for (size_t i = 0; i < metrics.incomplete_sectors.size(); ++i) {
+            if (i != 0) {
+                std::cout << ";";
+            }
+            std::cout << "(" << metrics.incomplete_sectors[i].K1 << "," << metrics.incomplete_sectors[i].K2 << ")";
+        }
+        std::cout << "\n";
+    }
+    std::cout << "summary=analysis/spinful_Nphi12_lambda1/all_sector_lambda1_summary.txt\n";
+    std::cout << "global_levels=analysis/spinful_Nphi12_lambda1/global_lowest_levels.csv\n";
+}
+
+std::vector<double> default_scan_lambdas() {
+    return {0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.0};
+}
+
+std::vector<double> parse_lambdas(int argc, char** argv) {
+    for (int i = 1; i + 1 < argc; ++i) {
+        if (std::string(argv[i]) == "--lambdas") {
+            std::vector<double> values;
+            std::string text = argv[i + 1];
+            size_t start = 0;
+            while (start <= text.size()) {
+                const size_t comma = text.find(',', start);
+                const std::string token = text.substr(start, comma == std::string::npos ? std::string::npos : comma - start);
+                if (!token.empty()) {
+                    values.push_back(std::stod(token));
+                }
+                if (comma == std::string::npos) {
+                    break;
+                }
+                start = comma + 1;
+            }
+            if (values.empty()) {
+                throw std::runtime_error("--lambdas did not contain any values");
+            }
+            return values;
+        }
+    }
+    return default_scan_lambdas();
+}
+
+LambdaScanMetrics run_lambda_scan_stage(
+    const Inputs& inputs,
+    const SpinfulBasis& basis,
+    const DimensionSummary& dimensions,
+    int nev,
+    const std::vector<double>& lambdas
+) {
+    ensure_lambda_scan_output_dir();
+    LambdaScanMetrics scan;
+    scan.nev_requested = nev;
+    for (const double lambda : lambdas) {
+        const auto start = Clock::now();
+        const auto directory = lambda_scan_output_dir() / lambda_label(lambda);
+        AllSectorLambda1Metrics point = run_all_sector_lambda_stage(inputs, basis, dimensions, nev, lambda, directory);
+        write_global_lambda_levels(point, directory);
+        const auto stop = Clock::now();
+
+        LambdaScanPointMetrics point_metrics;
+        point_metrics.lambda_value = lambda;
+        point_metrics.wall_time_sec = elapsed_seconds(start, stop);
+        point_metrics.spectrum = std::move(point);
+
+        scan.global_max_residual = std::max(scan.global_max_residual, point_metrics.spectrum.global_max_residual);
+        scan.global_max_hermiticity_error =
+            std::max(scan.global_max_hermiticity_error, point_metrics.spectrum.global_max_hermiticity_error);
+        scan.global_max_imaginary_part =
+            std::max(scan.global_max_imaginary_part, point_metrics.spectrum.global_max_imaginary_part);
+        scan.points.push_back(std::move(point_metrics));
+    }
+    return scan;
+}
+
+void write_lambda_scan_summary_csv(const LambdaScanMetrics& scan) {
+    ensure_lambda_scan_output_dir();
+    std::ofstream csv(lambda_scan_output_dir() / "lambda_scan_summary.csv");
+    if (!csv) {
+        throw std::runtime_error("failed to write lambda scan CSV summary");
+    }
+    csv << std::setprecision(17);
+    csv << "lambda,w9,Delta9,R9,E0,E8,E9,first10_complete,max_residual,max_hermiticity_error,max_imag_part,peak_rss_kb_or_minus1,wall_time_sec_or_minus1\n";
+    for (const auto& point : scan.points) {
+        const auto& spectrum = point.spectrum;
+        const double e0 = spectrum.global_levels.size() > 0 ? spectrum.global_levels[0].energy : std::numeric_limits<double>::quiet_NaN();
+        const double e8 = spectrum.global_levels.size() > 8 ? spectrum.global_levels[8].energy : std::numeric_limits<double>::quiet_NaN();
+        const double e9 = spectrum.global_levels.size() > 9 ? spectrum.global_levels[9].energy : std::numeric_limits<double>::quiet_NaN();
+        csv << point.lambda_value << ","
+            << spectrum.w9 << ","
+            << spectrum.delta9 << ","
+            << spectrum.r9 << ","
+            << e0 << ","
+            << e8 << ","
+            << e9 << ","
+            << (spectrum.first_10_complete ? "true" : "false") << ","
+            << spectrum.global_max_residual << ","
+            << spectrum.global_max_hermiticity_error << ","
+            << spectrum.global_max_imaginary_part << ","
+            << point.peak_rss_kb << ","
+            << point.wall_time_sec << "\n";
+    }
+}
+
+void write_lambda_scan_summary_txt(const LambdaScanMetrics& scan) {
+    ensure_lambda_scan_output_dir();
+    std::ofstream summary(lambda_scan_output_dir() / "lambda_scan_summary.txt");
+    if (!summary) {
+        throw std::runtime_error("failed to write lambda scan text summary");
+    }
+    summary << std::setprecision(17);
+    summary << "stage=lambda-scan\n";
+    summary << "data_convention=corrected flat-band Gaussian alpha=10\n";
+    summary << "channel_note=This is still the two-identical-QWZ-channel spinful benchmark, not the final physical BHZ time-reversed down-channel calculation.\n";
+    summary << "warning=corrected 3x4 finite-size scan only; not a final FTI claim\n";
+    summary << "system=N1xN2_3x4_Nup4_Ndown4\n";
+    summary << "nev_requested=" << scan.nev_requested << "\n";
+    summary << "global_max_residual_over_scan=" << scan.global_max_residual << "\n";
+    summary << "global_max_hermiticity_error_over_scan=" << scan.global_max_hermiticity_error << "\n";
+    summary << "global_max_imaginary_part_over_scan=" << scan.global_max_imaginary_part << "\n";
+
+    bool collapse_found = false;
+    double collapse_lambda = 0.0;
+    for (const auto& point : scan.points) {
+        if (!collapse_found && point.spectrum.r9 < 1.0) {
+            collapse_found = true;
+            collapse_lambda = point.lambda_value;
+        }
+    }
+    if (collapse_found) {
+        summary << "approx_R9_collapse_lambda_first_R9_below_1=" << collapse_lambda << "\n";
+    } else {
+        summary << "approx_R9_collapse_lambda_first_R9_below_1=not_found\n";
+    }
+
+    summary << "lambda_table=lambda,w9,Delta9,R9,first10_complete,max_residual,max_hermiticity_error,max_imag_part,wall_time_sec\n";
+    for (const auto& point : scan.points) {
+        const auto& spectrum = point.spectrum;
+        summary << point.lambda_value << ","
+                << spectrum.w9 << ","
+                << spectrum.delta9 << ","
+                << spectrum.r9 << ","
+                << (spectrum.first_10_complete ? "true" : "false") << ","
+                << spectrum.global_max_residual << ","
+                << spectrum.global_max_hermiticity_error << ","
+                << spectrum.global_max_imaginary_part << ","
+                << point.wall_time_sec << "\n";
+    }
+}
+
+void print_lambda_scan_summary(const LambdaScanMetrics& scan) {
+    std::cout << std::setprecision(17);
+    std::cout << "stage=lambda-scan\n";
+    std::cout << "data_convention=corrected flat-band Gaussian alpha=10\n";
+    std::cout << "nev_requested=" << scan.nev_requested << "\n";
+    std::cout << "global_max_residual_over_scan=" << scan.global_max_residual << "\n";
+    std::cout << "global_max_hermiticity_error_over_scan=" << scan.global_max_hermiticity_error << "\n";
+    std::cout << "global_max_imaginary_part_over_scan=" << scan.global_max_imaginary_part << "\n";
+    for (const auto& point : scan.points) {
+        const auto& spectrum = point.spectrum;
+        std::cout << "lambda=" << point.lambda_value
+                  << " w9=" << spectrum.w9
+                  << " delta9=" << spectrum.delta9
+                  << " R9=" << spectrum.r9
+                  << " first10_complete=" << (spectrum.first_10_complete ? "true" : "false")
+                  << " max_residual=" << spectrum.global_max_residual
+                  << " max_hermiticity=" << spectrum.global_max_hermiticity_error
+                  << " max_imaginary_part=" << spectrum.global_max_imaginary_part << "\n";
+    }
+    std::cout << "summary=analysis/spinful_Nphi12_lambda_scan/lambda_scan_summary.txt\n";
+    std::cout << "csv=analysis/spinful_Nphi12_lambda_scan/lambda_scan_summary.csv\n";
+}
+
 std::string parse_stage(int argc, char** argv) {
     for (int i = 1; i + 1 < argc; ++i) {
         if (std::string(argv[i]) == "--stage") {
             return argv[i + 1];
         }
     }
-    throw std::runtime_error("usage: preflight_spinful_Nphi12 --stage dimension|matrix|lambda0-slepc|lambda1-slepc|all-sector-lambda0 [--nev 12]");
+    throw std::runtime_error("usage: preflight_spinful_Nphi12 --stage dimension|matrix|lambda0-slepc|lambda1-slepc|all-sector-lambda0|all-sector-lambda1|lambda-scan [--nev 12] [--lambdas 0,0.05,...]");
 }
 
 int parse_nev(int argc, char** argv) {
@@ -998,6 +1522,17 @@ int main(int argc, char** argv) {
             write_global_lambda0_levels(metrics);
             write_all_sector_lambda0_summary(metrics, dimensions);
             print_all_sector_lambda0_summary(metrics);
+        } else if (stage == "all-sector-lambda1") {
+            const AllSectorLambda1Metrics metrics = run_all_sector_lambda1_stage(inputs, basis, dimensions, nev);
+            write_global_lambda1_levels(metrics);
+            write_all_sector_lambda1_summary(metrics, dimensions);
+            print_all_sector_lambda1_summary(metrics);
+        } else if (stage == "lambda-scan") {
+            const std::vector<double> lambdas = parse_lambdas(argc, argv);
+            const LambdaScanMetrics metrics = run_lambda_scan_stage(inputs, basis, dimensions, nev, lambdas);
+            write_lambda_scan_summary_csv(metrics);
+            write_lambda_scan_summary_txt(metrics);
+            print_lambda_scan_summary(metrics);
         } else {
             throw std::runtime_error("unknown --stage value: " + stage);
         }
