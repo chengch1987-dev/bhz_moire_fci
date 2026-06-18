@@ -50,6 +50,58 @@ void test_known_complex_hermitian_matrix() {
     assert(result.max_residual < 1e-10);
 }
 
+std::vector<std::complex<double>> apply_sparse(
+    const SparseMatrixBuilder& matrix,
+    const std::vector<std::complex<double>>& vector
+) {
+    std::vector<std::complex<double>> result(vector.size(), {0.0, 0.0});
+    for (const auto& entry : matrix.entries()) {
+        result[static_cast<size_t>(entry.row)] += entry.value * vector[static_cast<size_t>(entry.col)];
+    }
+    return result;
+}
+
+double vector_norm(const std::vector<std::complex<double>>& vector) {
+    double norm2 = 0.0;
+    for (const auto& value : vector) {
+        norm2 += std::norm(value);
+    }
+    return std::sqrt(norm2);
+}
+
+void test_known_complex_hermitian_eigenvectors() {
+    SparseMatrixBuilder matrix(2, 2);
+    matrix.add(0, 0, {1.0, 0.0});
+    matrix.add(0, 1, {0.0, 1.0});
+    matrix.add(1, 0, {0.0, -1.0});
+    matrix.add(1, 1, {2.0, 0.0});
+    matrix.finalize();
+
+    const auto result = solve_hermitian_smallest_eigenpairs_with_slepc(matrix, 2);
+    assert(result.eigenvalues.size() == 2);
+    assert(result.eigenvectors.size() == 2);
+
+    double max_norm_error = 0.0;
+    double max_equation_error = 0.0;
+    for (size_t eig = 0; eig < result.eigenvectors.size(); ++eig) {
+        const auto& vector = result.eigenvectors[eig];
+        assert(vector.size() == 2);
+        max_norm_error = std::max(max_norm_error, std::abs(vector_norm(vector) - 1.0));
+
+        const auto applied = apply_sparse(matrix, vector);
+        std::vector<std::complex<double>> residual(vector.size(), {0.0, 0.0});
+        for (size_t i = 0; i < vector.size(); ++i) {
+            residual[i] = applied[i] - result.eigenvalues[eig] * vector[i];
+        }
+        max_equation_error = std::max(max_equation_error, vector_norm(residual));
+    }
+
+    std::cout << "known_matrix_eigenvectors_max_norm_error=" << max_norm_error << "\n";
+    std::cout << "known_matrix_eigenvectors_max_equation_error=" << max_equation_error << "\n";
+    assert(max_norm_error < 1e-10);
+    assert(max_equation_error < 1e-10);
+}
+
 void test_small_ed_sector_against_dense_solver() {
     const int N1 = 2;
     const int N2 = 3;
@@ -112,6 +164,7 @@ int main(int argc, char** argv) {
     return 1;
 #else
     test_known_complex_hermitian_matrix();
+    test_known_complex_hermitian_eigenvectors();
     test_small_ed_sector_against_dense_solver();
 
     SlepcFinalize();

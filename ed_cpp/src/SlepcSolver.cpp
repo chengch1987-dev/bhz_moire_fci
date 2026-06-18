@@ -73,13 +73,19 @@ Mat create_petsc_matrix_from_sparse_builder(const SparseMatrixBuilder& builder) 
     return matrix;
 }
 
-}  // namespace
+struct RawEigenpair {
+    double eigenvalue = 0.0;
+    double residual = 0.0;
+    std::vector<std::complex<double>> eigenvector;
+};
 
-SlepcEigenResult solve_hermitian_smallest_eigenvalues_with_slepc(
+std::vector<RawEigenpair> solve_raw_hermitian_smallest_eigenpairs(
     const SparseMatrixBuilder& builder,
     int num_eigs,
     double tolerance,
-    int max_iter
+    int max_iter,
+    bool include_eigenvectors,
+    int& num_converged
 ) {
     if (builder.nrows() != builder.ncols()) {
         throw std::invalid_argument("SLEPc Hermitian diagonalization requires a square matrix");
@@ -99,6 +105,7 @@ SlepcEigenResult solve_hermitian_smallest_eigenvalues_with_slepc(
 
     Mat matrix = create_petsc_matrix_from_sparse_builder(builder);
     EPS eps = nullptr;
+    Vec xr = nullptr;
 
     try {
         check_petsc(EPSCreate(PETSC_COMM_SELF, &eps), "EPSCreate");
@@ -119,40 +126,116 @@ SlepcEigenResult solve_hermitian_smallest_eigenvalues_with_slepc(
         if (nconv < num_eigs) {
             throw std::runtime_error("SLEPc Hermitian eigensolver did not converge enough eigenpairs");
         }
+        num_converged = static_cast<int>(nconv);
 
-        std::vector<std::pair<double, double>> eigenvalue_residuals;
-        eigenvalue_residuals.reserve(static_cast<size_t>(num_eigs));
+        if (include_eigenvectors) {
+            check_petsc(MatCreateVecs(matrix, &xr, nullptr), "MatCreateVecs");
+        }
+
+        std::vector<RawEigenpair> eigenpairs;
+        eigenpairs.reserve(static_cast<size_t>(num_eigs));
         for (PetscInt i = 0; i < to_petsc_int(num_eigs, "num_eigs"); ++i) {
             PetscScalar kr = 0.0;
             PetscScalar ki = 0.0;
-            check_petsc(EPSGetEigenpair(eps, i, &kr, &ki, nullptr, nullptr), "EPSGetEigenpair");
+            check_petsc(EPSGetEigenpair(eps, i, &kr, &ki, xr, nullptr), "EPSGetEigenpair");
 
             PetscReal residual = 0.0;
             check_petsc(EPSComputeError(eps, i, EPS_ERROR_ABSOLUTE, &residual), "EPSComputeError");
-            eigenvalue_residuals.push_back({static_cast<double>(PetscRealPart(kr)), static_cast<double>(residual)});
+
+            RawEigenpair pair;
+            pair.eigenvalue = static_cast<double>(PetscRealPart(kr));
+            pair.residual = static_cast<double>(residual);
+            if (include_eigenvectors) {
+                const PetscScalar* values = nullptr;
+                check_petsc(VecGetArrayRead(xr, &values), "VecGetArrayRead");
+                pair.eigenvector.resize(static_cast<size_t>(builder.nrows()));
+                for (PetscInt row = 0; row < to_petsc_int(builder.nrows(), "matrix row dimension"); ++row) {
+                    pair.eigenvector[static_cast<size_t>(row)] = {
+                        static_cast<double>(PetscRealPart(values[row])),
+                        static_cast<double>(PetscImaginaryPart(values[row])),
+                    };
+                }
+                check_petsc(VecRestoreArrayRead(xr, &values), "VecRestoreArrayRead");
+            }
+            eigenpairs.push_back(std::move(pair));
         }
 
-        std::sort(eigenvalue_residuals.begin(), eigenvalue_residuals.end(), [](const auto& lhs, const auto& rhs) {
-            return lhs.first < rhs.first;
+        std::sort(eigenpairs.begin(), eigenpairs.end(), [](const auto& lhs, const auto& rhs) {
+            return lhs.eigenvalue < rhs.eigenvalue;
         });
 
-        SlepcEigenResult result;
-        result.max_residual = 0.0;
-        result.num_converged = static_cast<int>(nconv);
-        result.eigenvalues.reserve(eigenvalue_residuals.size());
-        for (const auto& item : eigenvalue_residuals) {
-            result.eigenvalues.push_back(item.first);
-            result.max_residual = std::max(result.max_residual, item.second);
+        if (xr != nullptr) {
+            VecDestroy(&xr);
         }
-
         EPSDestroy(&eps);
         MatDestroy(&matrix);
-        return result;
+        return eigenpairs;
     } catch (...) {
+        if (xr != nullptr) {
+            VecDestroy(&xr);
+        }
         if (eps != nullptr) {
             EPSDestroy(&eps);
         }
         MatDestroy(&matrix);
         throw;
     }
+}
+
+}  // namespace
+
+SlepcEigenResult solve_hermitian_smallest_eigenvalues_with_slepc(
+    const SparseMatrixBuilder& builder,
+    int num_eigs,
+    double tolerance,
+    int max_iter
+) {
+    int num_converged = 0;
+    const auto eigenpairs = solve_raw_hermitian_smallest_eigenpairs(
+        builder,
+        num_eigs,
+        tolerance,
+        max_iter,
+        false,
+        num_converged
+    );
+
+    SlepcEigenResult result;
+    result.max_residual = 0.0;
+    result.num_converged = num_converged;
+    result.eigenvalues.reserve(eigenpairs.size());
+    for (const auto& pair : eigenpairs) {
+        result.eigenvalues.push_back(pair.eigenvalue);
+        result.max_residual = std::max(result.max_residual, pair.residual);
+    }
+    return result;
+}
+
+SlepcEigenvectorResult solve_hermitian_smallest_eigenpairs_with_slepc(
+    const SparseMatrixBuilder& builder,
+    int num_eigs,
+    double tolerance,
+    int max_iter
+) {
+    int num_converged = 0;
+    const auto eigenpairs = solve_raw_hermitian_smallest_eigenpairs(
+        builder,
+        num_eigs,
+        tolerance,
+        max_iter,
+        true,
+        num_converged
+    );
+
+    SlepcEigenvectorResult result;
+    result.max_residual = 0.0;
+    result.num_converged = num_converged;
+    result.eigenvalues.reserve(eigenpairs.size());
+    result.eigenvectors.reserve(eigenpairs.size());
+    for (const auto& pair : eigenpairs) {
+        result.eigenvalues.push_back(pair.eigenvalue);
+        result.eigenvectors.push_back(pair.eigenvector);
+        result.max_residual = std::max(result.max_residual, pair.residual);
+    }
+    return result;
 }
